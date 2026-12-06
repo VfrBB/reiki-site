@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Карты Рэйки — Вдохновение</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a1628; overflow: hidden; font-family: sans-serif; }
+  #canvas-container { width: 100vw; height: 100vh; }
+  .controls {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 10;
+  }
+  .controls button {
+    padding: 10px 18px; background: rgba(232, 200, 124, 0.15);
+    color: #e8c87c; border: 1px solid #e8c87c; border-radius: 8px;
+    cursor: pointer; font-size: 14px; backdrop-filter: blur(4px);
+  }
+  .controls button:hover { background: rgba(232, 200, 124, 0.3); }
+  .back-link {
+    position: fixed; top: 20px; left: 20px; color: #7eb8da;
+    text-decoration: none; font-size: 14px; z-index: 10;
+    background: rgba(20, 40, 64, 0.8); padding: 8px 14px; border-radius: 8px;
+  }
+  .hint {
+    position: fixed; top: 20px; right: 20px; color: #7eb8da;
+    font-size: 12px; opacity: 0.6; z-index: 10; text-align: right;
+  }
+  #card-name {
+    position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+    color: #e8c87c; font-size: 16px; text-align: center;
+    text-shadow: 0 0 10px rgba(232,200,124,0.5); z-index: 10;
+  }
+</style>
+</head>
+<body>
+<a href="index.html" class="back-link">← На главную</a>
+<div class="hint">Вращайте мышью<br>Зум — колёсиком</div>
+<div id="canvas-container"></div>
+<div id="card-name">Карта 1</div>
+<div class="controls">
+  <button id="btn-prev">← Предыдущая</button>
+  <button id="btn-next">Следующая →</button>
+  <button id="btn-pause">⏸ Пауза</button>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+// ===== СЦЕНА =====
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a1628);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 180);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+container.appendChild(renderer.domElement);
+
+// ===== СВЕТ =====
+scene.add(new THREE.AmbientLight(0xffffff, 1.2));
+const light1 = new THREE.PointLight(0xffdd88, 2, 500);
+light1.position.set(50, 50, 100);
+scene.add(light1);
+const light2 = new THREE.PointLight(0x88aaff, 1.5, 500);
+light2.position.set(-50, -30, 80);
+scene.add(light2);
+
+// ===== УПРАВЛЕНИЕ =====
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.autoRotate = false;
+controls.enableZoom = true;
+controls.enablePan = false;
+
+// ===== КАРТА =====
+const CARD_COUNT = 22;
+let currentCardIndex = 1;
+let cardGroup = null;  
+let cardMesh = null;
+let isPaused = false;
+let clock = new THREE.Clock();
+
+const textureLoader = new THREE.TextureLoader();
+
+function loadCard(index) {
+  if (cardGroup) {
+    scene.remove(cardGroup);
+    cardGroup.traverse(child => {
+      if (child.geometry) child.geometry.dispose();
+      if (child.material) {
+        if (child.material.map) child.material.map.dispose();
+        child.material.dispose();
+      }
+    });
+  }
+
+  cardGroup = new THREE.Group();
+  scene.add(cardGroup);
+
+  // 1. Фон карты (плоская текстура)
+  const texturePath = `images/cards/card_${index}.jpg`;
+  textureLoader.load(texturePath, (texture) => {
+    // Уменьшили размер карты (было 100x140)
+    const bgGeometry = new THREE.PlaneGeometry(60, 84);
+    const bgMaterial = new THREE.MeshStandardMaterial({
+      map: texture,
+      side: THREE.DoubleSide,
+      metalness: 0.1,
+      roughness: 0.9,
+    });
+    const bgMesh = new THREE.Mesh(bgGeometry, bgMaterial);
+    bgMesh.position.z = 0;
+    cardGroup.add(bgMesh);
+
+    // 2. 3D-символ (только для карт 1, 6, 7, 8, 9)
+    const symbolPaths = {
+      1: 'courses/symbols/card_1-traced.svg',
+      6: 'courses/symbols/cho_ku_rei-traced.svg',
+      7: 'courses/symbols/sei_he_ki-traced.svg',
+      8: 'courses/symbols/hs-traced.svg',
+      9: 'courses/symbols/dai_ko_mio-traced.svg'
+    };
+
+    const isGold = (index <= 9);
+    const symbolColor = isGold ? 0xe8c87c : 0xffffff;
+
+    if (symbolPaths[index]) {
+      const loader = new SVGLoader();
+      loader.load(symbolPaths[index], (data) => {
+        const symbolGroup = new THREE.Group();
+
+        data.paths.forEach((path) => {
+          const shapes = SVGLoader.createShapes(path);
+          shapes.forEach((shape) => {
+            const points = shape.getPoints(100);
+            if (points.length < 2) return;
+            const vec = points.map(p => new THREE.Vector3(p.x, -p.y, 0));
+            const curve = new THREE.CatmullRomCurve3(vec);
+            const tubeGeo = new THREE.TubeGeometry(curve, 400, 4, 8, false);
+            const tubeMesh = new THREE.Mesh(tubeGeo, new THREE.MeshStandardMaterial({
+              color: symbolColor,
+              metalness: 0.8,
+              roughness: 0.2,
+              emissive: symbolColor,
+              emissiveIntensity: 0.3,
+            }));
+            symbolGroup.add(tubeMesh);
+          });
+        });
+
+        // Масштабируем и центрируем символ
+        const box = new THREE.Box3().setFromObject(symbolGroup);
+        const size = box.getSize(new THREE.Vector3());
+        const maxDim = Math.max(size.x, size.y);
+        const scale = 35 / maxDim;
+        symbolGroup.scale.setScalar(scale);
+
+        const boxScaled = new THREE.Box3().setFromObject(symbolGroup);
+        const center = boxScaled.getCenter(new THREE.Vector3());
+        symbolGroup.position.sub(center);
+        symbolGroup.position.z = 3; // выступает над картой
+
+        cardGroup.add(symbolGroup);
+      }, undefined, (err) => {
+        console.error(`Не удалось загрузить символ для карты ${index}:`, err);
+      });
+    }
+
+    document.getElementById('card-name').textContent = `Карта ${index}`;
+  }, undefined, (err) => {
+    console.error('Ошибка загрузки карты:', err);
+    document.getElementById('card-name').textContent = `Карта ${index} (не найдена)`;
+  });
+}
+
+// ===== АНИМАЦИЯ =====
+function animate() {
+  requestAnimationFrame(animate);
+
+  if (cardGroup && !isPaused) {
+    const t = performance.now() * 0.001;
+    cardGroup.position.y = Math.sin(t * 0.5) * 3;     // парение
+    cardGroup.rotation.y = Math.sin(t * 0.3) * 0.15;  // покачивание
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+// ===== КНОПКИ =====
+document.getElementById('btn-next').addEventListener('click', () => {
+  currentCardIndex = currentCardIndex % CARD_COUNT + 1;
+  loadCard(currentCardIndex);
+});
+
+document.getElementById('btn-prev').addEventListener('click', () => {
+  currentCardIndex = (currentCardIndex - 2 + CARD_COUNT) % CARD_COUNT + 1;
+  loadCard(currentCardIndex);
+});
+
+document.getElementById('btn-pause').addEventListener('click', () => {
+  isPaused = !isPaused;
+  document.getElementById('btn-pause').textContent = isPaused ? '▶ Продолжить' : '⏸ Пауза';
+});
+
+// ===== РЕСАЙЗ =====
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ===== СТАРТ =====
+loadCard(currentCardIndex);
+animate();
+</script>
+</body>
+</html>
