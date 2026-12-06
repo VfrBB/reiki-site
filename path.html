@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой путь Рэйки</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f5f0; color: #3a3a3a; padding: 20px; }
+  .container { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  h1 { color: #6b8e7b; text-align: center; margin-bottom: 10px; }
+  h2 { color: #6b8e7b; margin: 25px 0 10px; border-bottom: 1px solid #c8d8cf; padding-bottom: 5px; }
+  .step { background: #f5ede0; border-left: 4px solid #6b8e7b; padding: 15px; margin-bottom: 15px; border-radius: 0 8px 8px 0; }
+  .step h3 { color: #3a4a40; margin-bottom: 5px; }
+  .step p { font-size: 0.95em; color: #666; }
+  .lock { text-align: center; padding: 50px 20px; }
+  .lock input { padding: 10px; width: 200px; margin: 10px; border: 1px solid #ccc; border-radius: 8px; }
+  .lock button { padding: 10px 20px; background: #6b8e7b; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  .back-link { display: block; text-align: center; margin-top: 20px; color: #6b8e7b; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🌿 Мой путь Рэйки</h1>
+  
+  <div id="lock-screen" class="lock">
+    <h2>Доступ закрыт</h2>
+    <p>Введите секретный код, чтобы открыть личный план.</p>
+    <input type="password" id="secret-key" placeholder="Секретный код">
+    <button onclick="checkKey()">Войти</button>
+  </div>
+
+  <div id="content" style="display: none;">
+    <p style="text-align: center; color: #888; margin-bottom: 20px;">Личный план практики (только для вас)</p>
+
+    <h2>Этап 1: База (2–3 месяца)</h2>
+    <div class="step">
+      <h3>Хацу Рей Хо (5 минут)</h3>
+      <p>Каждое утро. <a href="practice.html">Открыть таймер</a></p>
+    </div>
+    <div class="step">
+      <h3>Позиции Усуи (8 позиций)</h3>
+      <p>2–3 раза в неделю. <a href="practice.html">Открыть таймер</a></p>
+    </div>
+    <div class="step">
+      <h3>Медитация на Чо Ку Рей (3D)</h3>
+      <p>1 раз в неделю. <a href="3d.html">Открыть 3D</a></p>
+    </div>
+
+    <h2>Этап 2: Углубление (2–3 месяца)</h2>
+    <div class="step">
+      <h3>Дыхание через чакры</h3>
+      <p>1 урок в день. <a href="courses/chakras.html">Открыть курс</a></p>
+    </div>
+    <div class="step">
+      <h3>Бёсен (сканирование)</h3>
+      <p>1 урок в день. <a href="courses/byosen.html">Открыть курс</a></p>
+    </div>
+    <div class="step">
+      <h3>Котодама</h3>
+      <p>3 раза в неделю. <a href="courses/kotodama.html">Открыть курс</a></p>
+    </div>
+
+    <h2>Этап 3: Синтез (1–2 месяца)</h2>
+    <div class="step">
+      <h3>Медитация на Хон Ша (3D)</h3>
+      <p>1 раз в неделю. <a href="3d.html">Открыть 3D</a></p>
+    </div>
+    <div class="step">
+      <h3>Ангелы</h3>
+      <p>1 урок в день. <a href="courses/angels.html">Открыть курс</a></p>
+    </div>
+    <div class="step">
+      <h3>Куб Метатрона</h3>
+      <p>1 урок в день. <a href="courses/metatron.html">Открыть курс</a></p>
+    </div>
+
+    <h2>Этап 4: Мастерство (постоянно)</h2>
+    <div class="step">
+      <h3>Путь Мастера</h3>
+      <p>1 урок в день. <a href="courses/master.html">Открыть курс</a></p>
+    </div>
+    <div class="step">
+      <h3>Поиск по книгам</h3>
+      <p>1 запрос в неделю. <a href="about.html">Открыть поиск</a></p>
+    </div>
+
+    <a href="index.html" class="back-link">← На главную</a>
+  </div>
+</div>
+
+<script>
+  // Секретный код (замените на свой)
+  const SECRET_CODE = "Htqrb2026";
+
+  function checkKey() {
+    const input = document.getElementById('secret-key').value;
+    if (input === SECRET_CODE) {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+      // Сохраняем в сессию, чтобы не вводить каждый раз
+      sessionStorage.setItem('reiki_path_access', 'true');
+    } else {
+      alert('Неверный код');
+    }
+  }
+
+  // Проверяем, входил ли уже пользователь
+  window.onload = () => {
+    if (sessionStorage.getItem('reiki_path_access') === 'true') {
+      document.getElementById('lock-screen').style.display = 'none';
+      document.getElementById('content').style.display = 'block';
+    }
+  };
+</script>
+</body>
+</html>
