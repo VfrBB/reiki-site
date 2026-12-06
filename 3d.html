@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Символы Рэйки — Медитация</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a1628; overflow: hidden; font-family: sans-serif; }
+  #canvas-container { width: 100vw; height: 100vh; }
+  .controls {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; z-index: 10;
+    max-width: 90vw;
+  }
+  .controls button {
+    padding: 8px 14px; background: rgba(232, 200, 124, 0.15);
+    color: #e8c87c; border: 1px solid #e8c87c; border-radius: 8px;
+    cursor: pointer; font-size: 13px; backdrop-filter: blur(4px);
+  }
+  .controls button:hover { background: rgba(232, 200, 124, 0.3); }
+  .controls button.active { background: #e8c87c; color: #0a1628; }
+  .back-link {
+    position: fixed; top: 20px; left: 20px; color: #7eb8da;
+    text-decoration: none; font-size: 14px; z-index: 10;
+    background: rgba(20, 40, 64, 0.8); padding: 8px 14px; border-radius: 8px;
+  }
+  .hint {
+    position: fixed; top: 20px; right: 20px; color: #7eb8da;
+    font-size: 12px; opacity: 0.6; z-index: 10; text-align: right;
+  }
+</style>
+</head>
+<body>
+<a href="about.html" class="back-link">← К странице мастера</a>← На главную</a>
+<div class="hint">Вращайте мышью<br>Зум — колёсиком</div>
+<div id="canvas-container"></div>
+<div class="controls">
+  <button id="btn-cr" class="active">Чо Ку Рей</button>
+  <button id="btn-shk">Сей Хе Ки</button>
+  <button id="btn-hs">Хон Ша Зэ Шо Нэн</button>
+<button id="btn-dkm">🔒 Дай Ко Мио (Мастер)</button>
+<button id="btn-dcw">🔒 Дай Чо Ва (Мастер)</button>
+<button id="btn-dfs">🔒 Дай Фа Шу (Мастер)</button>
+<button id="btn-rotate">⏸ Пауза</button>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+window.setActiveButton = function(id) {
+    // Убираем класс active у всех кнопок
+    const buttons = document.querySelectorAll('.controls button');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    // Добавляем класс active нужной кнопке
+    if (id) {
+        const target = document.getElementById(id);
+        if (target) target.classList.add('active');
+    }
+}
+
+// ===== СЦЕНА =====
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a1628);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 180);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
+container.appendChild(renderer.domElement);
+
+// ===== СВЕТ =====
+scene.add(new THREE.AmbientLight(0x404060, 1.5));
+const pointLight1 = new THREE.PointLight(0xffdd88, 2, 500);
+pointLight1.position.set(50, 50, 100);
+scene.add(pointLight1);
+const pointLight2 = new THREE.PointLight(0x88aaff, 1.5, 500);
+pointLight2.position.set(-50, -30, 80);
+scene.add(pointLight2);
+const light1 = new THREE.DirectionalLight(0xffdd88, 1.5);
+light1.position.set(0, 0, 100);
+scene.add(light1);
+
+// ===== УПРАВЛЕНИЕ =====
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.autoRotate = true;
+controls.autoRotateSpeed = 1.5;
+controls.enableZoom = true;
+controls.enablePan = false;
+
+// ===== МАТЕРИАЛ =====
+const material = new THREE.MeshStandardMaterial({
+  color: 0xe8c87c,
+  metalness: 0.8,
+  roughness: 0.2,
+  emissive: 0x442200,
+  emissiveIntensity: 0.3,
+});
+
+// ===== ГРУППА =====
+const symbolGroup = new THREE.Group();
+scene.add(symbolGroup);
+
+let currentMesh = null;
+let baseScale = 1;
+let isRotating = false;
+
+// ===== ЗАГРУЗКА SVG =====
+function loadSymbol(svgPath) {
+  if (currentMesh) {
+    symbolGroup.remove(currentMesh);
+    currentMesh.traverse((child) => {
+      if (child.geometry) child.geometry.dispose();
+    });
+  }
+
+  const loader = new SVGLoader();
+  loader.load(svgPath, (data) => {
+    const group = new THREE.Group();
+
+    data.paths.forEach((path) => {
+      const shapes = SVGLoader.createShapes(path);
+      shapes.forEach((shape) => {
+        const points = shape.getPoints(100);
+        if (points.length < 2) return;
+
+        // Инверсия Y, чтобы не было вверх ногами
+        const vectorPoints = points.map(p => new THREE.Vector3(p.x, -p.y, 0));
+        const curve = new THREE.CatmullRomCurve3(vectorPoints);
+
+        const tubeGeometry = new THREE.TubeGeometry(curve, 400, 10, 12, false);
+        const tubeMesh = new THREE.Mesh(tubeGeometry, material);
+        group.add(tubeMesh);
+      });
+    });
+
+    if (group.children.length === 0) {
+      console.error('Не удалось построить трубку');
+      return;
+    }
+
+    // 1. Масштабируем группу
+    const box = new THREE.Box3().setFromObject(group);
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z);
+    const scale = 80 / maxDim;
+    group.scale.setScalar(scale);
+
+    // 2. Только ТЕПЕРЬ центрируем (когда масштаб уже применён)
+    const boxScaled = new THREE.Box3().setFromObject(group);
+    const centerScaled = boxScaled.getCenter(new THREE.Vector3());
+    group.position.sub(centerScaled);
+
+    // 3. (Опционально) чуть поднимаем, если нужно
+    // group.position.y += 5;
+
+    // Камера смотрит на центр
+    camera.position.set(0, 0, 200);
+    camera.lookAt(0, 0, 0);
+
+    // Отключаем авто-вращение (чтобы не «проплывало»)
+    controls.autoRotate = false;
+
+    currentMesh = group;
+    baseScale = scale;
+    symbolGroup.add(currentMesh);
+
+    console.log('Символ загружен, трубок:', group.children.length);
+  }, undefined, (err) => {
+    console.error('Ошибка загрузки SVG:', err);
+  });
+}
+// ===== ДОСТУП К МАСТЕРСКИМ СИМВОЛАМ =====
+window.requestMaster = function(svgFile) {
+    const password = prompt('🔒 Введите пароль для доступа к мастерским символам:');
+    if (password === 'master2026') { // ← ЗАМЕНИТЕ НА СВОЙ ПАРОЛЬ
+        loadSymbol(`courses/symbols/${svgFile}`);
+    } else if (password !== null) {
+        alert('Неверный пароль');
+    }
+};
+
+// ===== АНИМАЦИЯ =====
+function animate() {
+  requestAnimationFrame(animate);
+  if (currentMesh && isRotating) {
+    const t = performance.now() * 0.001;
+    const pulse = 1 + Math.sin(t * 1.5) * 0.03;
+    currentMesh.scale.setScalar(baseScale * pulse);
+    currentMesh.rotation.y += 0.005; // медленное вращение символа
+  }
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+// ===== ОБЫЧНЫЕ СИМВОЛЫ (без пароля) =====
+document.getElementById('btn-cr').addEventListener('click', () => {
+    loadSymbol('courses/symbols/cho_ku_rei-traced.svg');
+    setActiveButton('btn-cr');
+});
+
+document.getElementById('btn-shk').addEventListener('click', () => {
+    loadSymbol('courses/symbols/sei_he_ki-traced.svg');
+    setActiveButton('btn-shk');
+});
+
+document.getElementById('btn-hs').addEventListener('click', () => {
+    loadSymbol('courses/symbols/hs-traced.svg');
+    setActiveButton('btn-hs');
+});
+
+// ===== МАСТЕРСКИЕ СИМВОЛЫ (с паролем) =====
+document.getElementById('btn-dkm').addEventListener('click', () => {
+    const password = prompt('🔒 Введите пароль для доступа к мастерским символам:');
+    if (password === 'master2026') { // ← ЗАМЕНИТЕ НА СВОЙ ПАРОЛЬ
+        loadSymbol('courses/symbols/dai_ko_mio-traced.svg');
+        setActiveButton('btn-dkm');
+    } else if (password !== null) {
+        alert('Неверный пароль');
+    }
+});
+
+document.getElementById('btn-dcw').addEventListener('click', () => {
+    const password = prompt('🔒 Введите пароль для доступа к мастерским символам:');
+    if (password === 'master2026') {
+        loadSymbol('courses/symbols/dai_cho_va-traced.svg');
+        setActiveButton('btn-dcw');
+    } else if (password !== null) {
+        alert('Неверный пароль');
+    }
+});
+
+document.getElementById('btn-dfs').addEventListener('click', () => {
+    const password = prompt('🔒 Введите пароль для доступа к мастерским символам:');
+    if (password === 'master2026') {
+        loadSymbol('courses/symbols/dai_fa_shu-traced.svg');
+        setActiveButton('btn-dfs');
+    } else if (password !== null) {
+        alert('Неверный пароль');
+    }
+});
+
+// ===== КНОПКА ПАУЗЫ =====
+
+document.getElementById('btn-rotate').addEventListener('click', () => {
+  isRotating = !isRotating;
+  controls.autoRotate = isRotating;
+  document.getElementById('btn-rotate').textContent = isRotating ? '⏸ Пауза' : '▶ Вращать';
+});
+
+// ===== РЕСАЙЗ =====
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ===== СТАРТ =====
+loadSymbol('courses/symbols/cho_ku_rei-traced.svg');
+document.querySelectorAll('button[disabled]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert('Этот символ доступен только на Мастерской ступени.');
+    });
+
+	document.getElementById('btn-rotate').addEventListener('click', () => {
+    isRotating = !isRotating;
+    controls.autoRotate = isRotating;
+    document.getElementById('btn-rotate').textContent = isRotating ? '⏸ Пауза' : '▶ Вращать';
+});
+});
+animate();
+</script>
+</body>
+</html>
