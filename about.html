@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рэйки: практика и путь</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f7f5f0;
+      color: #3a3a3a;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #6b8e7b, #8faa96);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    header h1 { font-size: 2.2em; margin-bottom: 10px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+    section { margin-bottom: 50px; }
+    section h2 {
+      color: #6b8e7b;
+      border-bottom: 2px solid #c8d8cf;
+      padding-bottom: 8px;
+      margin-bottom: 20px;
+      font-size: 1.6em;
+    }
+    .systems {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .system-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-left: 4px solid #6b8e7b;
+    }
+    .system-card h3 { color: #6b8e7b; margin-top: 0; }
+    .level {
+      display: inline-block;
+      background: #e8f0eb;
+      color: #6b8e7b;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.85em;
+      margin-bottom: 10px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: #6b8e7b;
+      color: white;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+    .btn-primary:hover { background: #5a7a68; }
+    footer {
+      background: #3a4a40;
+      color: #ccc;
+      text-align: center;
+      padding: 30px 20px;
+    }
+    footer .symbol {
+      font-size: 2em;
+      color: #e8c87c;
+      margin-bottom: 10px;
+    }
+	/* Стили для аккордеона */
+.accordion-header {
+    background: #e8f0eb; /* Светло-зеленый фон */
+    color: #3a4a40;
+    cursor: pointer;
+    padding: 18px 20px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    transition: 0.3s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.accordion-header:hover {
+    background: #dcebe2;
+}
+.accordion-header.active {
+    background: #6b8e7b;
+    color: white;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+}
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: transparent;
+    border-radius: 0 0 10px 10px;
+}
+.accordion-content-inner {
+    padding: 20px 0;
+}
+/* Иконка стрелочки */
+.accordion-header::after {
+    content: '▼';
+    font-size: 0.8em;
+    transition: transform 0.3s;
+}
+.accordion-header.active::after {
+    transform: rotate(180deg);
+}
+/* Стили для раскрытых новостей */
+.news-expanded {
+    grid-column: 1 / -1; /* Растягиваем карточку на всю ширину сетки */
+    background: #ffffff;
+    border-left: 4px solid #6b8e7b;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.news-expanded .news-text {
+    white-space: pre-wrap; /* Сохраняем переносы строк (абзацы) */
+    font-size: 0.95em;
+    line-height: 1.7;
+    color: #444;
+    text-align: justify; /* Красивое выравнивание текста по краям */
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+.news-expanded h3 {
+    color: #3a4a40 !important;
+    font-size: 1.3em;
+}
+.news-link {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 16px;
+    background: #e8f0eb;
+    color: #6b8e7b;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+.news-link:hover {
+    background: #6b8e7b;
+    color: white;
+}
+/* Стили для кнопок-подсказок */
+.word-chip {
+    display: inline-block;
+    background: #e8f0eb;
+    color: #6b8e7b;
+    padding: 4px 10px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    cursor: pointer;
+    margin: 2px;
+    transition: background 0.2s;
+}
+.word-chip:hover {
+    background: #6b8e7b;
+    color: white;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Рэйки: практика, путь, гармония</h1>
+    <p>Системы Рэйки · Настройки · Новости школ мира</p>
+    <div style="margin-top: 20px;">
+      <p style="color: #e0f2e8; font-size: 1.1em; margin-bottom: 15px;">Практикую и обучаю Рэйки более 5 лет. Работаю очно и онлайн — помогаю бережно войти в практику и освоить техники.</p>
+      <p style="color: #e0f2e8; font-size: 0.95em;">Связаться можно через Telegram-бот <strong>@My_JournsI_bot</strong></p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Блок 1 -->
+    <button class="accordion-header">🌿 Что такое сеанс Рэйки</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+            <div class="system-card">
+                <p style="font-size: 1.1em; margin-bottom: 15px;">С современной точки зрения, сеанс Рэйки — это <strong>управляемый процесс релаксации и саморегуляции</strong>.</p>
+                <div style="margin-bottom: 15px;">
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">На физическом уровне</h3>
+          <p>Когда вы кладете руки, активируется <strong>парасимпатическая нервная система</strong> (режим «отдыхай и восстанавливайся»). Снижается кортизол (гормон стресса), улучшается кровоток, снимаются мышечные зажимы. Тело само начинает процессы исцеления.</p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">На психологическом уровне</h3>
+          <p>Возникает <strong>безопасное пространство</strong>. Человек лежит, ничего не делает, его никто не трогает. Это состояние «здесь и сейчас», в котором ум перестает «жевать» тревоги.</p>
+        </div>
+
+        <div>
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">На энергетическом (метафорическом) уровне</h3>
+          <p>Практикующий становится <strong>«проводником»</strong> (не источником!). Он не «лечит» своей силой, а создает условия, в которых человек сам соприкасается со своим внутренним ресурсом.</p>
+                <div>
+                  <h3 style="color: #6b8e7b; margin-bottom: 5px;">На энергетическом уровне</h3>
+                  <p>Практикующий становится <strong>«проводником»</strong>...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок 2 -->
+    <button class="accordion-header">🧠 Расширение сознания — это результат</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+            <div class="system-card">
+               <p style="font-size: 1.1em; margin-bottom: 15px;">Когда тело расслаблено (сеанс), а ум натренирован (путь), происходит <strong>расширение сознания</strong>. Но что это значит на практике?</p>
+
+        <div style="margin-bottom: 15px;">
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">Выход за пределы «эго»</h3>
+          <p>Вы перестаете воспринимать себя как «отдельного» человека, который борется с миром. Вы начинаете чувствовать <strong>связь</strong> (с людьми, природой, Вселенной).</p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">Смена фокуса</h3>
+          <p>Вместо «Что со мной не так?» появляется «Что я могу сделать?». Это переход от <strong>жертвы</strong> к <strong>автору своей жизни</strong>.</p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">Интуиция</h3>
+          <p>Вы начинаете <strong>слышать себя</strong>. Не «угадывать», а <strong>чувствовать</strong> правильные решения (через тело, через ощущения).</p>
+        </div>
+
+        <div style="margin-bottom: 15px;">
+          <h3 style="color: #6b8e7b; margin-bottom: 5px;">Принятие неопределенности</h3>
+          <p>Вы перестаете требовать от жизни «гарантий» и начинаете <strong>доверять потоку</strong>.</p>
+        </div>
+
+        <div class="warning" style="background: rgba(232,200,124,0.1); border: 1px solid rgba(232,200,124,0.3); border-radius: 8px; padding: 15px; margin-top: 15px;">
+          <p><strong>Ключевой момент:</strong> Расширение сознания — это <strong>не «получение сверхспособностей»</strong>, а избавление от иллюзий (что вы контролируете всё, что вы отдельны, что вы — это только ваши мысли).</p>
+        </div>
+
+        <p style="margin-top: 15px; font-style: italic; color: #6b8e7b; text-align: center;">
+          ✨ Это придет <strong>само</strong> по мере выполнения практик. Не нужно ничего «форсировать».
+        </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок 3 -->
+    <button class="accordion-header">✨ Медитация — маленькая жизнь</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+            <div class="system-card">
+                        <p style="font-size: 1.1em; margin-bottom: 15px;">Принцип Учителя Рейки из Таиланда. Он говорил: <strong>«Meditation is a little life»</strong> (Медитация — маленькая жизнь).</p>
+        
+        <p>Это значит, что каждая медитация — это <strong>проживание целой жизни</strong> от начала до конца. Как будто перед ней ничего не было и за ней ничего не ждет. Вы садитесь, погружаетесь в практику, и это становится вашим <strong>отдельным измерением</strong>.</p>
+        
+        <p>Попробуйте прожить медитацию <strong>от и до</strong>. Не торопитесь. Не отвлекайтесь. Позвольте ей быть <strong>маленькой жизнью</strong>, которую вы проживаете здесь и сейчас.</p>
+        
+        <p style="font-style: italic; color: #6b8e7b; margin-top: 15px; text-align: center;">«Проживите медитацию от и до, как будто перед ней ничего не было и за ней ничего не ждет».</p>
+      </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок 4 -->
+    <button class="accordion-header">Системы Рэйки, в которых я учился</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+                    <div class="systems">
+                <div class="system-card">
+                  <span class="level">Западное направление</span>
+                  <h3>Усуи Шики Рёхо</h3>
+                  <p>Западная система, акцентирующая внимание на позициях рук, работе с чакрами и символах. Подходит для практики самоисцеления и проведения сеансов для других.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Восточное направление</span>
+                  <h3>Усуи Рэйки Рёхо</h3>
+                  <p>Японская система, сохраняющая оригинальные техники Усуи: работу с энергией через ладони (Бёсэн), интуитивное позиционирование рук (Рэйдзи-хо), медитации на принципы и Котодама.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Кундалини</span>
+                  <h3>Кундалини Рэйки Миллениум</h3>
+                  <p>Система, работающая с энергией Кундалини и чакрами. Направлена на пробуждение и гармонизацию энергетических центров.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Ангельское</span>
+                  <h3>Ангельское Рэйки</h3>
+                  <p>Работа с энергиями ангелов и архангелов. Практики защиты, исцеления и духовного guidance.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Духовное</span>
+                  <h3>Духовное Рэйки</h3>
+                  <p>Система, ориентированная на духовное развитие, связь с Высшим Я и трансформацию сознания.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Лингво</span>
+                  <h3>Лингво Рэйки</h3>
+                  <p>Работа со словом и звуком. Использует мантры, аффирмации и котодамы для исцеления.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Золотое</span>
+                  <h3>Золотое Рэйки</h3>
+                  <p>Система с энергией золотого света. Направлена на глубокое исцеление и наполнение.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Световое</span>
+                  <h3>Световое Рэйки Платинум</h3>
+                  <p>Работа со световыми энергиями высоких вибраций. Для трансформации и духовного роста.</p>
+                </div>
+                <div class="system-card">
+                  <span class="level">Котодама</span>
+                  <h3>Котодама</h3>
+                  <p>Учение о звуках и вибрациях. Практика пропевания котодам для гармонизации пространства и сознания.</p>
+                </div>
+            </div>
+   </div> <!-- Закрываем .accordion-content-inner -->
+    </div> <!-- Закрываем .accordion-content -->			
+
+    <!-- Блок 5 -->
+    <button class="accordion-header">🔮 Энергопсихограммы Рэйки</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+            <div class="system-card">
+                <p>Энергопсихограмма — это рисунок...</p>
+            </div>
+            <!-- Вставьте сюда галерею с картинками ступеней -->
+			<div class="system-card" style="margin-bottom: 20px;">
+    <p>Энергопсихограмма — это рисунок, графически отображающий протекание энергетических процессов в человеке и пространстве. Эти образы получены Тамарой Александровной Сокирка путём ченнелинга. Можно помедитировать над ними, чтобы увидеть суть ступеней Рэйки.</p>
+</div>
+
+<!-- 1 ступень -->
+<h3 style="color: #6b8e7b; margin: 20px 0 10px;">1 ступень</h3>
+<div class="systems" style="grid-template-columns: 1fr 1fr;">
+    <!-- Западный стиль -->
+    <div class="system-card" style="text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+        <span class="level">Западный стиль</span>
+        <img src="images/energy_1_west.jpg" alt="Энергопсихограмма 1 ступени" 
+             style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; margin: 10px 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+             onclick="openModal(this.src)" title="Нажмите, чтобы увеличить">
+        <a href="meditation-3d.html?img=images/energy_1_west.jpg" class="btn-primary" style="display: block;">🧘 3D Медитация</a>
+    </div>
+    <!-- Японский стиль -->
+    <div class="system-card" style="text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+        <span class="level">Японский стиль</span>
+        <img src="images/energy_1_east.jpg" alt="Энергопсихограмма 1 ступени (Японский)" 
+             style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; margin: 10px 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+             onclick="openModal(this.src)" title="Нажмите, чтобы увеличить">
+        <a href="meditation-3d.html?img=images/energy_1_east.jpg" class="btn-primary" style="display: block;">🧘 3D Медитация</a>
+    </div>
+</div>
+
+<!-- 2 ступень -->
+<h3 style="color: #6b8e7b; margin: 20px 0 10px;">2 ступень</h3>
+<div class="systems" style="grid-template-columns: 1fr 1fr;">
+    <!-- Западный стиль -->
+    <div class="system-card" style="text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+        <span class="level">Западный стиль</span>
+        <img src="images/energy_2_west.jpg" alt="Энергопсихограмма 2 ступени" 
+             style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; margin: 10px 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+             onclick="openModal(this.src)" title="Нажмите, чтобы увеличить">
+        <a href="meditation-3d.html?img=images/energy_2_west.jpg" class="btn-primary" style="display: block;">🧘 3D Медитация</a>
+    </div>
+    <!-- Японский стиль -->
+    <div class="system-card" style="text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+        <span class="level">Японский стиль</span>
+        <img src="images/energy_2_east.jpg" alt="Энергопсихограмма 2 ступени (Япония)" 
+             style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; margin: 10px 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+             onclick="openModal(this.src)" title="Нажмите, чтобы увеличить">
+        <a href="meditation-3d.html?img=images/energy_2_east.jpg" class="btn-primary" style="display: block;">🧘 3D Медитация</a>
+    </div>
+</div>
+
+<!-- 3 ступень -->
+<h3 style="color: #6b8e7b; margin: 20px 0 10px;">3 ступень</h3>
+<div class="systems" style="grid-template-columns: 1fr 1fr;">
+    <!-- Западный стиль -->
+    <div class="system-card" style="text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+        <span class="level">Западный стиль</span>
+        <img src="images/energy_3_west.jpg" alt="Энергопсихограмма 3 ступени" 
+             style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; margin: 10px 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+             onclick="openModal(this.src)" title="Нажмите, чтобы увеличить">
+        <a href="meditation-3d.html?img=images/energy_3_west.jpg" class="btn-primary" style="display: block;">🧘 3D Медитация</a>
+    </div>
+    <!-- Японский стиль -->
+    <div class="system-card" style="text-align: center; display: flex; flex-direction: column; justify-content: space-between;">
+        <span class="level">Японский стиль</span>
+        <img src="images/energy_3_east.jpg" alt="Энергопсихограмма 3 ступени (Япония)" 
+             style="width: 100%; max-height: 250px; object-fit: contain; border-radius: 8px; margin: 10px 0; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.1);" 
+             onclick="openModal(this.src)" title="Нажмите, чтобы увеличить">
+        <a href="meditation-3d.html?img=images/energy_3_east.jpg" class="btn-primary" style="display: block;">🧘 3D Медитация</a>
+    </div>
+</div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Модальное окно для увеличения картинки -->
+    <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.8); z-index:1000; justify-content:center; align-items:center; cursor:pointer;" onclick="closeModal()">
+      <img id="modalImage" src="" style="max-width:90%; max-height:90%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+    </div>
+	    <!-- Блок 6: Практики -->
+    <button class="accordion-header">🌅 Послание дня и Медитация недели</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+            
+            <!-- Послание дня -->
+            <div class="systems" style="grid-template-columns: 1fr 1fr;">
+                <div class="system-card" id="poem-of-day" style="text-align: center;">
+                    <span class="level">Стих дня</span>
+                    <div id="poem-image-container"></div>
+                    <h3 id="poem-title">Загрузка...</h3>
+                    <p id="poem-text">Стихотворение появится здесь.</p>
+                </div>
+                <div class="system-card" id="card-of-day" style="text-align: center;">
+                    <span class="level">Карта дня</span>
+                    <div id="card-image-container"></div>
+                    <h3 id="card-name">Загрузка...</h3>
+                    <p id="card-meaning">Карта Рэйки появится здесь.</p>
+                </div>
+            </div>
+
+            <hr style="border: 0; border-top: 1px dashed #ccc; margin: 20px 0;">
+
+            <!-- Медитация недели -->
+            <div class="system-card">
+                <span class="level">Неделя 1</span>
+                <h3>Чо Ку Рей</h3>
+                <p>Медитация на символ силы. Сосредоточьтесь на спирали, позвольте энергии течь.</p>
+                <a href="3d.html" class="btn-primary">Открыть 3D-символ</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Блок 7: Практика Рэйки -->
+    <button class="accordion-header">⏱ Практика Рэйки</button>
+    <div class="accordion-content">
+        <div class="accordion-content-inner">
+            <div class="system-card" style="text-align: center; background: linear-gradient(135deg, #e8f0eb, #f7f5f0);">
+                <h3 style="color: #3a4a40; font-size: 1.4em; margin-bottom: 10px;">Практические сеансы с таймером</h3>
+                <p>Готовые алгоритмы с пошаговыми подсказками и звуковыми сигналами:</p>
+                <ul style="list-style: none; margin: 15px 0; color: #6b8e7b; font-weight: 600;">
+                  <li>🔹 Хацу Рей Хо</li>
+                  <li>🔹 Сеанс Усуи (8 позиций)</li>
+                </ul>
+                <a href="practice.html" class="btn-primary" style="font-size: 1.1em; padding: 12px 30px;">Перейти к практике →</a>
+            </div>
+        </div>
+    </div>
+
+      <!-- Форматы работы (без цен) -->
+    <section>
+      <h2>Форматы работы</h2>
+      <div class="systems">
+        <!-- Старые карточки -->
+        <div class="system-card">
+          <span class="level">Индивидуальная</span>
+          <h3>Личная настройка Рэйки (1–3 ступени)</h3>
+          <p>Очная или дистанционная передача энергии. 3 занятия по 90 минут, методичка, поддержка 14 дней. <strong>Условия обсуждаются индивидуально.</strong></p>
+        </div>
+        <div class="system-card">
+          <span class="level">Экспресс</span>
+          <h3>Экспресс‑настройка (1 ступень)</h3>
+          <p>Одно занятие 60 минут, базовые техники и принципы. Идеально для первого знакомства. <strong>Условия обсуждаются индивидуально.</strong></p>
+        </div>
+        <div class="system-card">
+          <span class="level">Групповая</span>
+          <h3>Групповая настройка (до 4 человек)</h3>
+          <p>Мини‑группа с индивидуальным подходом и обменом опытом. <strong>Стоимость формируется по запросу.</strong></p>
+        </div>
+
+        <!-- НОВЫЕ КАРТОЧКИ С НАСТРОЙКАМИ -->
+        <div class="system-card">
+          <span class="level">Кундалини</span>
+          <h3>Кундалини Рэйки Миллениум</h3>
+          <p>Глубокая работа с энергией Кундалини и чакрами.</p>
+          <button class="btn-primary" onclick="toggleInstr('setKundalini')" style="width: 100%; text-align: center; border: none; cursor: pointer; margin-top: 10px;">📖 Настройки</button>
+          <div id="setKundalini" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+            <p style="font-size: 0.9em; color: #555;">Здесь вы можете описать процесс настройки, какие символы передаются и особенности практики.</p>
+          </div>
+        </div>
+
+        <div class="system-card">
+          <span class="level">Ангельское</span>
+          <h3>Ангельское Рэйки</h3>
+          <p>Связь с Ангелами и Архангелами через высшие вибрации.</p>
+          <button class="btn-primary" onclick="toggleInstr('setAngel')" style="width: 100%; text-align: center; border: none; cursor: pointer; margin-top: 10px;">📖 Настройки</button>
+          <div id="setAngel" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+            <p style="font-size: 0.9em; color: #555;">Описание настройки, с какими Архангелами работаете и какие символы используются.</p>
+          </div>
+        </div>
+
+        <div class="system-card">
+          <span class="level">Золотое</span>
+          <h3>Золотое Рэйки</h3>
+          <p>Мощный поток золотого света для трансформации.</p>
+          <button class="btn-primary" onclick="toggleInstr('setGold')" style="width: 100%; text-align: center; border: none; cursor: pointer; margin-top: 10px;">📖 Настройки</button>
+          <div id="setGold" style="display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #eee;">
+            <p style="font-size: 0.9em; color: #555;">Особенности настройки, символы и рекомендации по работе с золотым потоком.</p>
+          </div>
+        </div>
+
+      </div>
+    </section> 
+
+       <!-- Ассоциации и школы Рэйки -->
+    <section>
+      <h2>🏫 Ассоциации и школы Рэйки</h2>
+      <p style="color: #666; margin-bottom: 20px;">Проверенные организации и школы, которые представляют традиции Рэйки в разных странах мира.</p>
+
+      <div class="systems">
+        
+        <!-- ICRT (США) -->
+        <div class="system-card">
+          <span class="level">США</span>
+          <h3>International Center for Reiki Training (ICRT)</h3>
+          <p style="font-size: 0.9em; color: #555;">Международный центр обучения Рэйки, основанный Уильямом Ли Рэндом. Крупнейшая организация западного направления, издающая журнал «Reiki News Magazine».</p>
+          <a href="https://www.reiki.org/" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Перейти на сайт →</a>
+        </div>
+
+        <!-- UK Reiki Federation (Англия) -->
+        <div class="system-card">
+          <span class="level">Англия</span>
+          <h3>UK Reiki Federation</h3>
+          <p style="font-size: 0.9em; color: #555;">Крупнейшая профессиональная организация в Великобритании, объединяющая практикующих и преподавателей. Официально одобрена CNHC для регистрации практиков.</p>
+          <a href="https://www.reikifed.co.uk/" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Перейти на сайт →</a>
+        </div>
+
+        <!-- Fédération Française de Reiki (Франция) -->
+        <div class="system-card">
+          <span class="level">Франция</span>
+          <h3>Fédération Française de Reiki</h3>
+          <p style="font-size: 0.9em; color: #555;">Французская федерация Рэйки. Проводит обучение традиционным уровням, организует поездки на гору Курама в Японии (место зарождения Рэйки).</p>
+          <a href="https://www.reiki-france.fr/" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Перейти на сайт →</a>
+        </div>
+
+        <!-- Associazione Italiana Reiki (Италия) -->
+        <div class="system-card">
+          <span class="level">Италия</span>
+          <h3>Associazione Italiana Reiki</h3>
+          <p style="font-size: 0.9em; color: #555;">Итальянская ассоциация (Город Света). Имеет почти 30-летний опыт, готовит мастеров и интегрирует традиции Усуи с олистическими дисциплинами.</p>
+          <a href="https://www.reiki.it/" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Перейти на сайт →</a>
+        </div>
+
+        <!-- Federación Española de Reiki (Испания) -->
+        <div class="system-card">
+          <span class="level">Испания</span>
+          <h3>Federación Española de Reiki</h3>
+          <p style="font-size: 0.9em; color: #555;">Испанская федерация Рэйки. Международная некоммерческая организация, поддерживаемая университетами, признающая практиков всех стилей.</p>
+          <a href="https://federacionreiki.org/" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Перейти на сайт →</a>
+        </div>
+
+        <!-- Gendai Reiki Network (Япония) -->
+        <div class="system-card">
+          <span class="level">Япония</span>
+          <h3>Gendai Reiki Network</h3>
+          <p style="font-size: 0.9em; color: #555;">Сеть Гендаи Рэйки (современное Рэйки), основанная Хироши Доя. Объединяет практикующих из 32 стран, уделяет внимание традициям Усуи и Хатсури-хо.</p>
+          <a href="https://www.gendaireikinetwork.net/" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 10px;">Перейти на сайт →</a>
+        </div>
+
+      </div>
+    </section>
+	
+       <!-- Поиск по книгам Рэйки -->
+    <section>
+      <h2>📚 Поиск по терминам Рэйки</h2>
+      <div class="system-card">
+        <p>Введите термин, символ или имя мастера (например, «Чо Ку Рей», «Хон Ша» или «Усуи»):</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+          <input type="text" id="symbol-search-input" placeholder="Например: Чо Ку Рей" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px;">
+          <button onclick="searchSymbol()" class="btn-primary" style="padding: 10px 20px;">Найти</button>
+        </div>
+        
+        <!-- Быстрые теги для примера -->
+        <div style="margin-top: 15px; font-size: 0.9em; color: #666;">
+          Популярное: 
+          <span class="word-chip" onclick="setSearchQuery('Чо Ку Рей')">Чо Ку Рей</span>
+          <span class="word-chip" onclick="setSearchQuery('Дай Ко Мио')">Дай Ко Мио</span>
+          <span class="word-chip" onclick="setSearchQuery('Усуи')">Микао Усуи</span>
+          <span class="word-chip" onclick="setSearchQuery('Хатсурейхо')">Хатсурейхо</span>
+        </div>
+
+        <div id="search-result" style="margin-top: 20px;"></div>
+      </div>
+    </section>
+
+  </div>
+      <!-- Алгоритмы Рэйки -->
+    <section>
+      <h2>🧠 Алгоритмы Рэйки</h2>
+      <div class="system-card">
+        <p>Опишите вашу проблему (например: «болит спина», «нет денег», «тревога»), и я подберу практики и убеждения для проработки.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+          <input type="text" id="algorithm-input" placeholder="Например: болит спина" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px;">
+          <button onclick="getAlgorithm()" class="btn-primary" style="padding: 10px 20px;">Получить алгоритм</button>
+        </div>
+        <div id="algorithm-result" style="margin-top: 15px;"></div>
+      </div>
+    </section>
+
+  <footer>
+    <div class="symbol">霊気</div>
+    <p>&copy; 2026 Рэйки‑практика · Москва</p>
+  </footer>
+
+  <!-- Скрипт загрузки новостей и послания дня -->
+  <script>
+         // ==========================================
+    // 1. БАЗА ЗНАНИЙ (для локального поиска)
+    // ==========================================
+    const reikiDatabase = [
+        { keywords: ["чо ку рей", "cho ku rei"], title: "Cho Ku Rei (Чо Ку Рей)", text: "Символ Силы. Открывает канал, концентрирует энергию." },
+        { keywords: ["сэй хе ки", "sei he ki"], title: "Sei He Ki (Сэй Хе Ки)", text: "Символ Гармонии. Исцеляет эмоции и подсознание." },
+        { keywords: ["хон ша", "hon sha"], title: "Hon Sha Ze Sho Nen", text: "Дистанционный символ. Работает сквозь время и пространство." },
+        { keywords: ["дай ко мио", "dai ko mio"], title: "Dai Ko Mio", text: "Мастерский символ. Великий Сияющий Свет." },
+        { keywords: ["курама", "гора"], title: "Гора Курама", text: "Место, где Микао Усуи получил озарение в 1922 году." },
+        { keywords: ["усуи", "mikao usui"], title: "Микао Усуи", text: "Основатель системы Рэйки." }
+    ];
+
+    // ==========================================
+    // 2. ФУНКЦИИ
+    // ==========================================
+
+    // Функция для модального окна (картинки)
+    function openModal(src) {
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        if (modal && modalImg) {
+            modal.style.display = 'flex';
+            modalImg.src = src;
+        }
+    }
+    function closeModal() {
+        const modal = document.getElementById('imageModal');
+        if (modal) modal.style.display = 'none';
+    }
+	    // Функция для Алгоритмов Рэйки (отправляет запрос на сервер)
+    async function getAlgorithm() {
+        const query = document.getElementById('algorithm-input').value.trim();
+        const resultDiv = document.getElementById('algorithm-result');
+        
+        if (!query) { 
+            resultDiv.innerHTML = '<p style="color: #d32f2f;">Введите запрос.</p>'; 
+            return; 
+        }
+        
+        resultDiv.innerHTML = '<p style="color: #6b8e7b; font-style: italic;">⏳ Подбираю алгоритм через ИИ...</p>';
+
+        try {
+            // Отправляем на тот же маршрут на сервере
+            const response = await fetch('http://localhost:3000/api/search-symbol-gpt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: query })
+            });
+            
+            const data = await response.json();
+            
+            if (data.answer) {
+                // Выводим ответ в красивой карточке
+                resultDiv.innerHTML = `
+                    <div class="system-card" style="background: #f5ede0; line-height: 1.8; margin-top: 15px;">
+                        <p style="white-space: pre-wrap; margin: 0;">${data.answer}</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `<p style="color: red;">${data.error || 'Не найдено'}</p>`;
+            }
+        } catch (err) {
+            resultDiv.innerHTML = `<p style="color: red;">⚠️ Ошибка: Сервер не отвечает. Убедитесь, что запущен server.js.</p>`;
+        }
+    }
+	    // Функция для Алгоритмов Рэйки (отправляет запрос на сервер)
+    async function getAlgorithm() {
+        const query = document.getElementById('algorithm-input').value.trim();
+        const resultDiv = document.getElementById('algorithm-result');
+        
+        if (!query) { 
+            resultDiv.innerHTML = '<p style="color: #d32f2f;">Введите запрос.</p>'; 
+            return; 
+        }
+        
+        resultDiv.innerHTML = '<p style="color: #6b8e7b; font-style: italic;">⏳ Подбираю алгоритм через ИИ...</p>';
+
+        try {
+            // Отправляем на ваш сервер (тот же маршрут, что и для поиска)
+            const response = await fetch('http://localhost:3000/api/search-symbol-gpt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: query })
+            });
+            
+            const data = await response.json();
+            
+            if (data.answer) {
+                resultDiv.innerHTML = `
+                    <div class="system-card" style="background: #f5ede0; line-height: 1.8; margin-top: 15px;">
+                        <p style="white-space: pre-wrap; margin: 0;">${data.answer}</p>
+                    </div>
+                `;
+            } else {
+                resultDiv.innerHTML = `<p style="color: red;">${data.error || 'Не найдено'}</p>`;
+            }
+        } catch (err) {
+            console.error(err);
+            resultDiv.innerHTML = `<p style="color: red;">⚠️ Ошибка: Сервер не отвечает. Убедитесь, что запущен server.js.</p>`;
+        }
+    }
+
+    // Функция для стихов и карт
+    function loadDailyMessage() {
+        const poems = [
+            { id: 1, title: "Луна", text: "Глубокие изменения происходят..." },
+            { id: 2, title: "Небо", text: "Слегка зеленоватое И безоблачное..." }
+        ];
+        const cards = [
+            { id: 1, name: "Вдохновение", meaning: "Откройся новому." },
+            { id: 2, name: "Гармония", meaning: "Найди баланс." }
+        ];
+
+        const poem = poems[Math.floor(Math.random() * poems.length)];
+        const card = cards[Math.floor(Math.random() * cards.length)];
+
+        const poemTitle = document.getElementById('poem-title');
+        if (poemTitle) poemTitle.textContent = poem.title;
+        const poemText = document.getElementById('poem-text');
+        if (poemText) poemText.textContent = poem.text;
+
+        const poemImgContainer = document.getElementById('poem-image-container');
+        if (poemImgContainer) {
+            poemImgContainer.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = `images/poems/poem_${poem.id}.jpeg`;
+            img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
+            img.onerror = () => { img.style.display = 'none'; };
+            img.onclick = () => openModal(img.src);
+            poemImgContainer.appendChild(img);
+        }
+
+        const cardName = document.getElementById('card-name');
+        if (cardName) cardName.textContent = card.name;
+        const cardMeaning = document.getElementById('card-meaning');
+        if (cardMeaning) cardMeaning.textContent = card.meaning;
+
+        const cardImgContainer = document.getElementById('card-image-container');
+        if (cardImgContainer) {
+            cardImgContainer.innerHTML = '';
+            const img = document.createElement('img');
+            img.src = `images/cards/card_${card.id}.jpg`;
+            img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
+            img.onerror = () => { img.style.display = 'none'; };
+            img.onclick = () => openModal(img.src);
+            cardImgContainer.appendChild(img);
+        }
+    }
+
+    // Функция для быстрых кнопок
+    function setSearchQuery(query) {
+        document.getElementById('symbol-search-input').value = query;
+        searchSymbol();
+    }
+
+    // Функция поиска (через сервер)
+    async function searchSymbol() {
+        const query = document.getElementById('symbol-search-input').value.trim();
+        const resultDiv = document.getElementById('search-result');
+        
+        if (!query) {
+            resultDiv.innerHTML = '<p style="color: #888;">Введите запрос.</p>';
+            return;
+        }
+
+        resultDiv.innerHTML = '<p style="color: #6b8e7b; font-style: italic;">🔍 Ищу ответ...</p>';
+
+        try {
+            const response = await fetch('http://localhost:3000/api/search-symbol-gpt', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query: query })
+            });
+
+            const data = await response.json();
+            if (data.answer) {
+                resultDiv.innerHTML = `<div style="background: #f7f5f0; border-left: 4px solid #6b8e7b; padding: 20px; border-radius: 0 8px 8px 0;"><p style="margin: 0; white-space: pre-wrap;">${data.answer}</p></div>`;
+            } else {
+                resultDiv.innerHTML = `<p style="color: #d32f2f;">Ошибка сервера.</p>`;
+            }
+        } catch (error) {
+            resultDiv.innerHTML = `<p style="color: #d32f2f;">⚠️ Сервер не отвечает.</p>`;
+        }
+    }
+
+    // ==========================================
+    // 3. ВЫЗОВЫ И АККОРДЕОН (в самом конце)
+    // ==========================================
+    
+    loadDailyMessage();
+
+    document.querySelectorAll('.accordion-header').forEach(button => {
+        button.addEventListener('click', () => {
+            button.classList.toggle("active");
+            const panel = button.nextElementSibling;
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        });
+    });
+  </script>
+  
+	    <!-- Модальное окно для увеличения картинки -->
+   <    <!-- Модальное окно для увеличения картинки -->
+    <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;" onclick="closeModal()">
+      <img id="modalImage" src="" style="max-width:90%; max-height:90%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
+    </div>
+</body>
+</html>
