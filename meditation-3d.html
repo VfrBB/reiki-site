@@ -1,0 +1,205 @@
+=<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Медитация на Энергопсихограмму</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #0a1628; overflow: hidden; font-family: sans-serif; }
+  #canvas-container { width: 100vw; height: 100vh; }
+  .back-link {
+    position: fixed; top: 20px; left: 20px; color: #7eb8da;
+    text-decoration: none; font-size: 14px; z-index: 10;
+    background: rgba(20, 40, 64, 0.8); padding: 8px 14px; border-radius: 8px;
+    border: 1px solid #2a4060;
+  }
+  .hint {
+    position: fixed; top: 20px; right: 20px; color: #7eb8da;
+    font-size: 12px; opacity: 0.6; z-index: 10; text-align: right;
+  }
+  .controls {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    z-index: 10;
+  }
+  .controls button {
+    padding: 10px 20px; background: rgba(232, 200, 124, 0.15);
+    color: #e8c87c; border: 1px solid #e8c87c; border-radius: 8px;
+    cursor: pointer; font-size: 14px; backdrop-filter: blur(4px);
+  }
+  .controls button:hover { background: rgba(232, 200, 124, 0.3); }
+</style>
+</head>
+<body>
+<a href="about.html" class="back-link">← Назад к мастеру</a>
+<div class="hint">Вращайте мышью<br>Зум — колёсиком</div>
+<div id="canvas-container"></div>
+
+<div class="controls">
+  <button id="btn-pause" onclick="togglePause()">⏸ Пауза</button>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const urlParams = new URLSearchParams(window.location.search);
+const imagePath = urlParams.get('img') || 'images/energy_1_west.jpg';
+
+// ===== СЦЕНА =====
+const container = document.getElementById('canvas-container');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a1628);
+
+const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 120);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(window.devicePixelRatio);
+container.appendChild(renderer.domElement);
+
+// ===== СВЕТ (сделали ярче) =====
+// ===== СВЕТ (мягкий) =====
+scene.add(new THREE.AmbientLight(0xffffff, 1.2)); // Умеренный общий свет
+const dirLight = new THREE.DirectionalLight(0xffffff, 1.0); // Мягкий направленный свет
+dirLight.position.set(50, 50, 100);
+scene.add(dirLight);
+
+// ===== УПРАВЛЕНИЕ =====
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = 0.05;
+controls.autoRotate = false;
+controls.enableZoom = true;
+controls.enablePan = false;
+
+// ===== ЧАСТИЦЫ (ЗВЕЗДЫ) =====
+const particlesGeo = new THREE.BufferGeometry();
+const particlesCount = 800;
+const posArray = new Float32Array(particlesCount * 3);
+
+for(let i = 0; i < particlesCount * 3; i += 3) {
+  posArray[i] = (Math.random() - 0.5) * 800;     // X - широко
+  posArray[i+1] = (Math.random() - 0.5) * 800;   // Y - высоко
+  posArray[i+2] = -100 - (Math.random() * 200);  // Z - ТОЛЬКО ПОЗАДИ КАРТИНКИ (от -100 до -300)
+}
+
+particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+
+// Делаем звезды круглыми и светящимися
+const canvas = document.createElement('canvas');
+canvas.width = 16;
+canvas.height = 16;
+const context = canvas.getContext('2d');
+const gradient = context.createRadialGradient(8, 8, 0, 8, 8, 8);
+gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+gradient.addColorStop(0.2, 'rgba(255, 240, 200, 0.8)');
+gradient.addColorStop(1, 'rgba(255, 240, 200, 0)');
+context.fillStyle = gradient;
+context.fillRect(0, 0, 16, 16);
+const starTexture = new THREE.CanvasTexture(canvas);
+
+const particlesMat = new THREE.PointsMaterial({
+  size: 3.0,                 // Размер звезды
+  map: starTexture,          // Круглая текстура
+  color: 0xe8c87c,           // Золотистый оттенок
+  transparent: true,
+  opacity: 1.0,              // Ярче
+  blending: THREE.AdditiveBlending, // Эффект свечения
+  depthWrite: false          // Чтобы не перекрывали картинку
+});
+
+const particlesMesh = new THREE.Points(particlesGeo, particlesMat);
+particlesMesh.renderOrder = 0; // Рисуем фон первым
+scene.add(particlesMesh);
+
+// ===== КАРТИНКА =====
+let mesh = null;
+let isPaused = false;
+const textureLoader = new THREE.TextureLoader();
+
+const PLANE_HEIGHT = 70;
+const PLANE_WIDTH = 50; 
+
+textureLoader.load(imagePath, (texture) => {
+  const geometry = new THREE.PlaneGeometry(PLANE_WIDTH, PLANE_HEIGHT);
+  
+  // Делаем картинку ярче с помощью emissiveMap
+   const material = new THREE.MeshStandardMaterial({
+    map: texture,
+    side: THREE.DoubleSide,
+    metalness: 0.1,
+    roughness: 0.8,            // Более матовая поверхность (как бумага)
+    emissive: 0x221100,        // Легкий теплый оттенок в тенях
+    emissiveIntensity: 0.1     // Едва заметное свечение
+  });
+
+  mesh = new THREE.Mesh(geometry, material);
+  mesh.renderOrder = 1; // Рисуем картинку ПОСЛЕ звезд, чтобы она была сверху
+
+  // Легкая подложка (свечение)
+  const bgGeo = new THREE.PlaneGeometry(PLANE_WIDTH + 4, PLANE_HEIGHT + 4);
+  const bgMat = new THREE.MeshBasicMaterial({ color: 0xe8c87c, transparent: true, opacity: 0.15 });
+  const bgMesh = new THREE.Mesh(bgGeo, bgMat);
+  bgMesh.position.z = -2;
+  mesh.add(bgMesh);
+
+  scene.add(mesh);
+}, undefined, (err) => {
+  console.error('Ошибка загрузки картинки:', err);
+  const geometry = new THREE.PlaneGeometry(PLANE_WIDTH, PLANE_HEIGHT);
+  const material = new THREE.MeshBasicMaterial({ color: 0xff0000, side: THREE.DoubleSide });
+  mesh = new THREE.Mesh(geometry, material);
+  scene.add(mesh);
+});
+
+// ===== ПАУЗА =====
+window.togglePause = function() {
+  isPaused = !isPaused;
+  const btn = document.getElementById('btn-pause');
+  btn.textContent = isPaused ? '▶ Продолжить' : '⏸ Пауза';
+};
+
+// ===== АНИМАЦИЯ =====
+const clock = new THREE.Clock();
+
+function animate() {
+  requestAnimationFrame(animate);
+  const t = clock.getElapsedTime();
+
+  if (mesh && !isPaused) {
+    mesh.position.y = Math.sin(t * 0.8) * 5;
+    mesh.rotation.y = Math.sin(t * 0.3) * 0.2;
+    mesh.rotation.z = Math.sin(t * 0.2) * 0.05;
+  }
+
+  if (!isPaused) {
+    // Медленное вращение звездного неба
+    particlesMesh.rotation.y = t * 0.01;
+    particlesMesh.rotation.x = t * 0.005;
+  }
+
+  controls.update();
+  renderer.render(scene, camera);
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+animate();
+</script>
+</body>
+</html>
