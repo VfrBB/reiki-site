@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Бёсен — 21 день сканирования</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.day-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.day-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>✋ Бёсен — 21 день сканирования</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" onclick="showTab(event,'days')">📅 21 день</button>
+<button class="tab-btn" onclick="showTab(event,'rules')">📖 Правила</button>
+<button class="tab-btn" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+<button class="tab-btn" onclick="showTab(event,'read')">📖 Как читать</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: 21 день</h2>
+<p><b>Цель:</b> освоить <b>Бёсен</b> — сканирование тела руками. Научиться <b>чувствовать</b> зоны, где энергия застряла, и направлять туда Рэйки.</p>
+<p><b>Ежедневно 10–15 минут:</b> центрирование в харе → каналы → призыв Рэйки → сканирование → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> не торопиться. Бёсен — это <b>навык чувствования</b>. Он развивается <b>постепенно</b>. У кого-то быстрее, у кого-то медленнее — это нормально.
+</div>
+
+<h3>Что такое Бёсен</h3>
+<p><b>Бёсен</b> (яп. «чувство линии») — техника сканирования тела руками на расстоянии <b>5–10 см</b>. Ты <b>чувствуешь</b> зоны, где энергия <b>застряла</b> (тепло, холод, покалывание, тяжесть), и <b>направляешь</b> туда Рэйки.</p>
+
+<h3>Структура курса</h3>
+<table>
+<tr><th>Неделя</th><th>Дни</th><th>Что делаем</th></tr>
+<tr><td>1</td><td>1–7</td><td>Знакомство: подготовка, первые ощущения</td></tr>
+<tr><td>2</td><td>8–14</td><td>Сканирование по зонам: голова → ноги</td></tr>
+<tr><td>3</td><td>15–21</td><td>Углубление: поиск блоков, работа с зонами, интеграция</td></tr>
+</table>
+
+<h3>День 0 — Настройка</h3>
+<p>Перед началом — вводная медитация (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 День 0 — Настройка на Бёсен</h2>
+<p>Вводная медитация. Выполняется <b>один раз</b> перед началом сканирования.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Руки удобно. Начинай петь биджу Рэйки. «Рэй» — визуализируй тор, обнимающий Вселенную. «Ки» — центр тора через всё тело.</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">15:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',900)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к дню 1 — знакомство с Бёсен.</div>
+</div>
+
+<!-- 21 ДЕНЬ -->
+<div id="days" class="tab-content">
+<h2>📅 21 день — сканирование</h2>
+
+<div class="day-card">
+<div class="day-title">День 1 — Знакомство: что такое Бёсен</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Положи ладони на бёдра. Почувствуй <b>тепло</b> в ладонях. Это — <b>первое ощущение</b>.</p>
+<p><b>Задание:</b> Держи ладони на бёдрах 5 минут. Замечай: тепло? покалывание? пульсация? Ничего?</p>
+<div class="timer-box"><div class="timer-display" id="t_d1">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d1',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d1')">⏸</button><button class="timer-btn" onclick="resetTimer('d1',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 2 — Ладони: чувство тепла</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Потри ладони друг о друга 10 секунд. Почувствуй тепло. Разведи на 5 см. Чувствуй <b>поток</b> между ладонями.</p>
+<p><b>Задание:</b> Держи ладони на расстоянии 5 см 5 минут. Замечай: тепло? покалывание? давление?</p>
+<div class="timer-box"><div class="timer-display" id="t_d2">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d2',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d2')">⏸</button><button class="timer-btn" onclick="resetTimer('d2',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 3 — Ладони: чувство покалывания</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Разведи ладони на 10 см. Медленно своди и разводи. Чувствуй <b>покалывание</b> или <b>давление</b>.</p>
+<p><b>Задание:</b> 5 минут. Замечай: покалывание? мурашки? тепло?</p>
+<div class="timer-box"><div class="timer-display" id="t_d3">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d3',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d3')">⏸</button><button class="timer-btn" onclick="resetTimer('d3',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 4 — Ладони: чувство пульсации</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Держи ладони на расстоянии 10 см. Замечай <b>пульсацию</b> (в ритме сердца или дыхания).</p>
+<p><b>Задание:</b> 5 минут. Замечай: пульсация? тепло? вибрация?</p>
+<div class="timer-box"><div class="timer-display" id="t_d4">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d4',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d4')">⏸</button><button class="timer-btn" onclick="resetTimer('d4',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 5 — Первое сканирование: рука</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>своей рукой</b> на расстоянии 5 см. От плеча к кисти. Замечай: где <b>тепло</b>, где <b>холод</b>, где <b>покалывание</b>.</p>
+<p><b>Задание:</b> 5 минут. Записывай: где <b>отозвалось</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d5">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d5',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d5')">⏸</button><button class="timer-btn" onclick="resetTimer('d5',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 6 — Первое сканирование: нога</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>своей ногой</b> на расстоянии 5 см. От бедра к стопе. Замечай: где <b>тепло</b>, где <b>холод</b>.</p>
+<p><b>Задание:</b> 5 минут. Записывай: где <b>отозвалось</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d6">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d6',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d6')">⏸</button><button class="timer-btn" onclick="resetTimer('d6',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 7 — Интеграция: руки + ноги</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>руками</b> и <b>ногами</b> по очереди. Замечай <b>разницу</b>: где сильнее? где слабее?</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>отозвалось</b> сильнее?</p>
+<div class="timer-box"><div class="timer-display" id="t_d7">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d7',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d7')">⏸</button><button class="timer-btn" onclick="resetTimer('d7',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 8 — Сканирование: голова</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>головой</b> на расстоянии 5–10 см. От макушки к лицу. Замечай: где <b>тепло</b>, где <b>холод</b>.</p>
+<p><b>Задание:</b> 5 минут. Записывай: где <b>отозвалось</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d8">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d8',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d8')">⏸</button><button class="timer-btn" onclick="resetTimer('d8',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 9 — Сканирование: шея и плечи</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>шеей</b> и <b>плечами</b>. От затылка к плечам. Замечай: где <b>тепло</b>, где <b>напряжение</b>.</p>
+<p><b>Задание:</b> 5 минут. Записывай: где <b>отозвалось</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d9">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d9',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d9')">⏸</button><button class="timer-btn" onclick="resetTimer('d9',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 10 — Сканирование: грудь и живот</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>грудью</b> и <b>животом</b>. От сердца к низу живота. Замечай: где <b>тепло</b>, где <b>холод</b>.</p>
+<p><b>Задание:</b> 5 минут. Записывай: где <b>отозвалось</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d10">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d10',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d10')">⏸</button><button class="timer-btn" onclick="resetTimer('d10',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 11 — Сканирование: спина (задняя поверхность)</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>спиной</b> (или попроси кого-то). От шеи к крестцу. Замечай: где <b>тепло</b>, где <b>напряжение</b>.</p>
+<p><b>Задание:</b> 5 минут. Записывай: где <b>отозвалось</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d11">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d11',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d11')">⏸</button><button class="timer-btn" onclick="resetTimer('d11',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 12 — Сканирование: всё тело (передняя поверхность)</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>всем телом</b> спереди. От головы к стопам. Замечай: где <b>тепло</b>, где <b>холод</b>.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>отозвалось</b> сильнее?</p>
+<div class="timer-box"><div class="timer-display" id="t_d12">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d12',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d12')">⏸</button><button class="timer-btn" onclick="resetTimer('d12',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 13 — Сканирование: всё тело (задняя поверхность)</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Проведи ладонью над <b>всем телом</b> сзади. От головы к стопам. Замечай: где <b>тепло</b>, где <b>холод</b>.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>отозвалось</b> сильнее?</p>
+<div class="timer-box"><div class="timer-display" id="t_d13">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d13',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d13')">⏸</button><button class="timer-btn" onclick="resetTimer('d13',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 14 — Интеграция: перед + зад</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>всё тело</b> спереди и сзади. Замечай <b>разницу</b>: где сильнее? где слабее?</p>
+<p><b>Задание:</b> 15 минут. Записывай: где <b>отозвалось</b> сильнее?</p>
+<div class="timer-box"><div class="timer-display" id="t_d14">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d14',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d14')">⏸</button><button class="timer-btn" onclick="resetTimer('d14',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 15 — Поиск блоков: голова</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>голову</b>. Найди <b>зону</b>, где <b>тепло</b> или <b>холод</b> сильнее. Держи ладонь над этой зоной 3–5 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>блок</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d15">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d15',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d15')">⏸</button><button class="timer-btn" onclick="resetTimer('d15',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 16 — Поиск блоков: шея и плечи</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>шею</b> и <b>плечи</b>. Найди <b>зону</b>, где <b>тепло</b> или <b>напряжение</b> сильнее. Держи ладонь над этой зоной 3–5 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>блок</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d16">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d16',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d16')">⏸</button><button class="timer-btn" onclick="resetTimer('d16',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 17 — Поиск блоков: грудь и живот</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>грудь</b> и <b>живот</b>. Найди <b>зону</b>, где <b>тепло</b> или <b>холод</b> сильнее. Держи ладонь над этой зоной 3–5 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>блок</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d17">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d17',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d17')">⏸</button><button class="timer-btn" onclick="resetTimer('d17',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 18 — Поиск блоков: спина</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>спину</b>. Найди <b>зону</b>, где <b>тепло</b> или <b>напряжение</b> сильнее. Держи ладонь над этой зоной 3–5 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>блок</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d18">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d18',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d18')">⏸</button><button class="timer-btn" onclick="resetTimer('d18',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 19 — Поиск блоков: ноги</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>ноги</b>. Найди <b>зону</b>, где <b>тепло</b> или <b>холод</b> сильнее. Держи ладонь над этой зоной 3–5 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: где <b>блок</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d19">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d19',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d19')">⏸</button><button class="timer-btn" onclick="resetTimer('d19',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 20 — Работа с зоной: Рэйки в блок</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>всё тело</b>. Найди <b>зону</b>, где <b>тепло</b> сильнее. Держи ладонь над этой зоной 5–10 минут. <b>Направляй Рэйки</b>.</p>
+<p><b>Задание:</b> 15 минут. Записывай: что <b>меняется</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d20">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d20',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d20')">⏸</button><button class="timer-btn" onclick="resetTimer('d20',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 21 — Интеграция: всё тело + Рэйки</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сканируй <b>всё тело</b>. Найди <b>2–3 зоны</b>, где <b>тепло</b> сильнее. Держи ладонь над каждой 3–5 минут. <b>Направляй Рэйки</b>.</p>
+<p><b>Задание:</b> 20 минут. Записывай: что <b>меняется</b>?</p>
+<div class="timer-box"><div class="timer-display" id="t_d21">20:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d21',1200)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d21')">⏸</button><button class="timer-btn" onclick="resetTimer('d21',1200)">↺</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 Правила Бёсен</h2>
+
+<h3>1. Центрирование в харе</h3>
+<div class="note">Перед каждым сканированием — 1–2 мин в харе. Пупок. Дыхание.</div>
+
+<h3>2. Каналы Земля/Космос</h3>
+<div class="note">От ног — вниз. От макушки — вверх. Связь.</div>
+
+<h3>3. Призыв Рэйки</h3>
+<div class="note">Свет сверху. В макушку. По телу. К центру Земли.</div>
+
+<h3>4. Сканирование</h3>
+<div class="note">
+<p>• <b>Ладонь</b> на расстоянии 5–10 см от тела.</p>
+<p>• <b>Медленно</b> веди вдоль тела.</p>
+<p>• <b>Замечай</b>: тепло? холод? покалывание? тяжесть? давление?</p>
+<p>• <b>Не «ищи»</b> — просто <b>чувствуй</b>.</p>
+</div>
+
+<h3>5. Что чувствуешь</h3>
+<table>
+<tr><th>Ощущение</th><th>Что значит</th></tr>
+<tr><td><b>Тепло</b></td><td>Зона активна, поток идёт</td></tr>
+<tr><td><b>Холод</b></td><td>Зона заблокирована</td></tr>
+<tr><td><b>Покалывание</b></td><td>Энергия движется</td></tr>
+<tr><td><b>Тяжесть</b></td><td>Застой, нужно Рэйки</td></tr>
+<tr><td><b>Давление</b></td><td>Зона «просит» внимания</td></tr>
+<tr><td><b>Ничего</b></td><td>Норма. Навык развивается.</td></tr>
+</table>
+
+<h3>6. Завершение</h3>
+<div class="note">Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй. Бёсен — это <b>навык</b>.</p>
+<p>• Если ничего не чувствуешь — <b>это нормально</b>.</p>
+<p>• Сравнение с другими = потеря своего пути.</p>
+<p>• Бёсен — <b>наблюдение</b>, не диагноз.</p>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по неделям</h2>
+
+<h3>Неделя 1 (дни 1–7) — Знакомство</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в ладонях. Покалывание. Первые ощущения.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Любопытство. Удивление.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Внимание к телу. Новые ощущения.</td></tr>
+<tr><td><b>Духовный</b></td><td>Первое ощущение «руки чувствуют».</td></tr>
+</table>
+
+<h3>Неделя 2 (дни 8–14) — Сканирование</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Чувство зон. Тепло/холод. Различение.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Интерес.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Внимание к деталям. Карта тела.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с телом. «Слышу» тело.</td></tr>
+</table>
+
+<h3>Неделя 3 (дни 15–21) — Углубление</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Поиск блоков. Работа с зонами. Рэйки в блок.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Принятие. Отпускание.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность. Понимание «где» и «что».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с блоками. «Вижу» энергию.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если ничего не чувствуешь — это нормально. Навык развивается постепенно.</div>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Сканирование</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Найдена зона</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Рэйки в зону</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h7" onchange="saveHabits()"><label for="h7">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>День (0–21):</b></p>
+<input type="text" id="diary_day" placeholder="1–21" oninput="saveDiary()">
+<p><b>Зона:</b></p>
+<input type="text" id="diary_zone" placeholder="Голова / шея / спина / ..." oninput="saveDiary()">
+<p><b>Ощущение (1–10):</b></p>
+<input type="text" id="diary_feel" placeholder="Насколько ярко чувствовал" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+</div>
+<!-- КАК ЧИТАТЬ БЁСЕН -->
+<div id="read" class="tab-content">
+<h2>📖 Как читать Бёсен</h2>
+<p>«Чтение» Бёсен — это <b>навык</b>, который развивается <b>постепенно</b>. Не торопись. У каждого свой темп.</p>
+
+<div class="warning">
+<b>⚠️ Важно:</b> Бёсен — это <b>не «ощущение в ладонях»</b> и <b>не «отклик тела»</b>. Это <b>зона на теле</b>, где <b>поток Ки нарушен</b>. Ты <b>находишь</b> эту зону <b>ладонями</b> (на расстоянии 5–10 см), <b>чувствуешь</b> её (тепло, холод, покалывание, тяжесть) и <b>направляешь</b> туда Рэйки.
+</div>
+
+<h3>🎯 Что такое Бёсен на самом деле</h3>
+<table>
+<tr><th>Миф</th><th>Реальность</th></tr>
+<tr><td>«Бёсен — это ощущение в ладонях»</td><td>Бёсен — <b>зона</b> на теле. Ощущение — <b>как</b> ты её находишь.</td></tr>
+<tr><td>«Ладони излучают Рэйки, идёт отражение»</td><td>Ладони <b>чувствуют</b> зону. Рэйки <b>течёт</b> через ладони <b>в</b> зону.</td></tr>
+<tr><td>«Волны — цикл запуска»</td><td>Волны — <b>ритм</b> работы. <b>Не</b> «цикл», а <b>естественное</b> течение.</td></tr>
+<tr><td>«Читать Бёсен — дар»</td><td>«Читать» Бёсен — <b>навык</b>. Развивается <b>постепенно</b>.</td></tr>
+</table>
+
+<h3>🔍 Три уровня понимания</h3>
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td><b>1. Ощущение в ладонях</b></td><td>Ты <b>чувствуешь</b> ладонями: тепло, холод, покалывание, тяжесть, давление. <b>Это — твой «сенсор»</b>.</td></tr>
+<tr><td><b>2. Отклик тела</b></td><td><b>Тело</b> отвечает на Рэйки: в зоне блока — тепло, в зоне холода — покалывание, в зоне напряжения — пульсация.</td></tr>
+<tr><td><b>3. Волны</b></td><td><b>Ритм</b> работы Рэйки: вход (тепло нарастает), работа (тепло пульсирует), выход (тепло спадает).</td></tr>
+</table>
+
+<h3>🖐️ 5 шагов «чтения» Бёсен</h3>
+
+<div class="step"><span class="step-num">1.</span> <b>Настрой ладони.</b> Потри ладони друг о друга 10 секунд. Разведи на 5 см. Почувствуй тепло, покалывание, давление. Это — «включение» ладоней.</div>
+
+<div class="step"><span class="step-num">2.</span> <b>Сканируй медленно.</b> Веди ладонью вдоль тела медленно (5–10 см/сек). Не «ищи» — позволь найти. Замечай: где тепло? где холод? где покалывание?</div>
+
+<div class="step"><span class="step-num">3.</span> <b>Замечай «волны».</b> Когда находишь зону — тепло нарастает волной. Держи ладонь 3–5 минут. Замечай: тепло пульсирует? спадает? нарастает?</div>
+
+<div class="step"><span class="step-num">4.</span> <b>Различай «своё» и «тело».</b> Своё (твоя рука) — тепло в ладони. Тело (зона) — тепло вне ладони. Учись различать: где тепло? в руке или от тела?</div>
+
+<div class="step"><span class="step-num">5.</span> <b>Веди дневник.</b> Записывай: где нашёл зону? что чувствовал? что менялось? Сравнивай: день 1 vs день 7 vs день 21. Замечай прогресс (даже маленький).</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_read">10:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('read',600)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('read')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('read',600)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>🌊 3 фазы «волн»</h3>
+
+<div class="note">
+<b>Фаза 1: «Вход» (0–1 мин)</b><br>
+Тепло нарастает. Покалывание усиливается. Тело «отвечает».
+</div>
+
+<div class="note">
+<b>Фаза 2: «Работа» (1–5 мин)</b><br>
+Тепло пульсирует волнами. Покалывание спадает. Тело «отпускает».
+</div>
+
+<div class="note">
+<b>Фаза 3: «Выход» (5–10 мин)</b><br>
+Тепло спадает. Покалывание исчезает. Тело «успокаивается».
+</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_waves">10:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('waves',600)">▶ Старт (наблюдение волн)</button>
+<button class="timer-btn" onclick="pauseTimer('waves')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('waves',600)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>💡 Что важно понять</h3>
+<table>
+<tr><th>Миф</th><th>Реальность</th></tr>
+<tr><td>«Бёсен — это ощущение в ладонях»</td><td>Бёсен — <b>зона</b> на теле. Ощущение — <b>как</b> ты её находишь.</td></tr>
+<tr><td>«Ладони излучают Рэйки, идёт отражение»</td><td>Ладони <b>чувствуют</b> зону. Рэйки <b>течёт</b> через ладони <b>в</b> зону.</td></tr>
+<tr><td>«Волны — цикл запуска»</td><td>Волны — <b>ритм</b> работы. <b>Не</b> «цикл», а <b>естественное</b> течение.</td></tr>
+<tr><td>«Читать Бёсен — дар»</td><td>«Читать» Бёсен — <b>навык</b>. Развивается <b>постепенно</b>.</td></tr>
+</table>
+
+<h3>🎯 Как это встроено в курс</h3>
+<ul>
+<li><b>Неделя 1</b> — знакомство (тепло, покалывание, пульсация)</li>
+<li><b>Неделя 2</b> — сканирование по зонам (голова → ноги)</li>
+<li><b>Неделя 3</b> — поиск блоков и работа с ними</li>
+</ul>
+
+<div class="warning">
+<b>⚠️ Важно:</b>
+<p>• На 21 день ты <b>не «читаешь»</b> Бёсен идеально. Ты <b>начинаешь</b> чувствовать.</p>
+<p>• «Читать» — это <b>годы</b> практики.</p>
+<p>• Не форсируй. Если ничего не чувствуешь — <b>это нормально</b>.</p>
+<p>• Сравнение с другими = потеря своего пути.</p>
+</div>
+
+<h3>💡 Что это даёт</h3>
+<p>Когда ты «читаешь» Бёсен:</p>
+<ul>
+<li><b>Находишь</b> зоны, где энергия застряла</li>
+<li><b>Направляешь</b> Рэйки <b>точно</b> в блок</li>
+<li><b>Чувствуешь</b> «волны» — ритм работы</li>
+<li><b>Видишь</b> прогресс — день 1 vs день 21</li>
+</ul>
+
+<div class="note">
+<b>Про «антенну»:</b> ладони — это <b>не «антенна»</b>, которая «ловит» сигнал. Это <b>сенсор</b>, который <b>чувствует</b> зону. Как пальцы <b>чувствуют</b> пульс, так ладони <b>чувствуют</b> Бёсен.
+</div>
+
+<div class="note">
+<b>Про «волны»:</b> волны — это <b>не «цикл запуска»</b>, а <b>ритм</b> работы Рэйки. Как дыхание: вдох — выдох — пауза. Как сердце: удар — пауза — удар.
+</div>
+</div>
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_byosen_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_byosen_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["day", "zone", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_byosen_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["day", "zone", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_byosen_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

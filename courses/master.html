@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рейки Бот — Путь Мастера</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.step-active{background:#1a3050;border-left-color:#e8c87c;box-shadow:0 0 0 1px #e8c87c inset}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.pos-hint{font-size:14px;color:#e8c87c;margin-top:8px;font-family:sans-serif;font-weight:bold;text-align:center}
+.timer-bar{width:100%;height:4px;background:#0a1628;border-radius:2px;margin:8px 0;overflow:hidden}
+.timer-fill{height:100%;background:#2a6fa0;border-radius:2px;transition:width 0.5s;opacity:0.7}
+.detail{font-size:13px;color:#a0c4e0;margin-top:4px}
+.detail b{color:#7eb8da}
+.mp3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.mp3-btn{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1a3050;border:1px solid #2a4060;border-radius:8px;cursor:pointer;color:#e0e8f0;font-family:Georgia,serif;font-size:13px;text-align:left;transition:.2s}
+.mp3-btn:hover{background:#2a4060;border-color:#7eb8da}
+.mp3-btn.playing{background:rgba(126,184,218,0.15);border-color:#7eb8da}
+.mp3-btn .icon{width:24px;height:24px;border-radius:50%;background:#7eb8da;color:#0a1628;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.mp3-btn .label{flex:1;font-size:12px}
+.mp3-btn .status{font-size:10px;color:#6a9ab0;display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>Путь Мастера Рэйки</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'hatsu')">🧘 Хацу Рей Хо</button>
+<button class="tab-btn" onclick="showTab(event,'reiju')">🌟 Рэй Джу</button>
+<button class="tab-btn" onclick="showTab(event,'seance')">💫 Сеанс</button>
+<button class="tab-btn" onclick="showTab(event,'kotodama')">🎵 Котодама</button>
+<button class="tab-btn" onclick="showTab(event,'deep')">🔮 Глубокие сессии</button>
+<button class="tab-btn" onclick="showTab(event,'gokai')">💛 Гокай</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+</div>
+
+<!-- ============ ПЛАН ============ -->
+<div id="plan" class="tab-content active">
+<h2>📋 Еженедельный шаблон</h2>
+<p><b>Символы:</b> Чо Ку Рей, Сей Хе Ки, Хон Ша Зэ Шо Нен, Дай Ко Мио, Дай Ко Ва, Дай Фа Шу</p>
+<p><b>Котодамы:</b> Хо Ку Эй, Эй Эй Ки, Ки Хо А Зэ Хо Нэ, Ай Ко Йё</p>
+<h3>Распределение по дням</h3>
+<table>
+<tr><th>День</th><th>Фокус</th><th>Практика</th></tr>
+<tr><td>Пн</td><td>Чо Ку Рей (сила)</td><td>Сеанс + котодама «Хо Ку Эй»</td></tr>
+<tr><td>Вт</td><td>Сей Хе Ки (гармония)</td><td>Котодама-сеанс «Эй Эй Ки»</td></tr>
+<tr><td>Ср</td><td>Хон Ша Зэ Шо Нен (связь)</td><td>Сеанс + котодама «Ки Хо А Зэ Хо Нэ»</td></tr>
+<tr><td>Чт</td><td>Дай Ко Мио + Ай Ко Йё</td><td>Медитация ДКМ + котодама «Ай Ко Йё»</td></tr>
+<tr><td>Пт</td><td>Связка всех 4 котодам</td><td>Полный цикл</td></tr>
+<tr><td>Сб</td><td>Дай Ко Ва + Дай Фа Шу</td><td>Парная медитация [+ глубокая сессия раз в 2 нед]</td></tr>
+<tr><td>Вс</td><td>Свободный выбор + ДКМ</td><td>Итог + ревью</td></tr>
+</table>
+<h3>Ежедневный шаблон</h3>
+<p><b>Утро:</b> Хацу Рей Хо → Рэй Джу → Скорочтение → Йога/Цигун</p>
+<p><b>Вечер:</b> Сеанс / Котодама → Память → Спокойный блок → Гокай</p>
+</div>
+
+<!-- ============ ХАЦУ РЕЙ ХО ============ -->
+<div id="hatsu" class="tab-content">
+<h2>🧘 Хацу Рей Хо — 15 минут</h2>
+<p>Метод запуска потока Рэйки. Сидя или стоя, спина прямая. Общий таймер с сигналами при смене шага.</p>
+
+<div class="timer-box">
+<div class="timer-display" id="t_hatsu">15:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_hatsu" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startHatsu()">▶ Старт Хацу Рей Хо</button>
+<button class="timer-btn" onclick="pauseTimer('hatsu')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('hatsu',900)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_hatsu">Готов. Нажми «Старт»</div>
+</div>
+
+<div class="step" id="hatsu_step1">
+<div><b>Шаг 1. Подготовка (1 мин)</b></div>
+<div class="detail"><b>Положение:</b> Сидя или стоя, спина прямая, глаза закрыты, ладони на бёдрах.</div>
+<div class="detail"><b>Дыхание:</b> Естественное. Внимание на тандэне (3–5 см ниже пупка).</div>
+<div class="detail"><b>Намерение:</b> «Сейчас я начинаю Хацу Рей Хо. Я открываюсь потоку Рэйки».</div>
+<div class="detail"><b>Визуализация:</b> Тёплый свет в области живота.</div>
+</div>
+
+<div class="step" id="hatsu_step2">
+<div><b>Шаг 2. Кэнёку — сухое купание (2 мин)</b></div>
+<div class="detail"><b>Положение рук:</b> Правая ладонь → левое плечо у ключицы. Медленно ведёшь по диагонали через грудь → к правому бедру (на выдохе). Левая ладонь → правое плечо → к левому бедру. Снова правая. Затем правая → по левой руке до кончиков пальцев (сброс). Левая → по правой руке (сброс).</div>
+<div class="detail"><b>Намерение:</b> «Я сбрасываю чужую энергию, мысли, привязки. Я возвращаюсь в здесь и сейчас».</div>
+<div class="detail"><b>Визуализация:</b> С рук стекает серое, отработанное.</div>
+</div>
+
+<div class="step" id="hatsu_step3">
+<div><b>Шаг 3. Подключение к Рэйки (2 мин)</b></div>
+<div class="detail"><b>Положение рук:</b> Подними руки высоко вверх по обе стороны головы, ладонями вверх.</div>
+<div class="detail"><b>Дыхание:</b> Вдох — поток входит через ладони. Выдох — опускается к тандэну.</div>
+<div class="detail"><b>Визуализация:</b> Свет/энергия спускается в руки и вниз к тандэну. Символ дня — мысленно нарисуй в воздухе, произнеси имя ×3.</div>
+<div class="detail"><b>Нюанс:</b> Почувствовав поток, медленно опусти руки на тандэн.</div>
+</div>
+
+<div class="step" id="hatsu_step4">
+<div><b>Шаг 4. Дзёсин Кокю Хо — дыхание, очищающее дух (5 мин)</b></div>
+<div class="detail"><b>Положение рук:</b> Руки на тандэне (одна на другой, ладонями вниз).</div>
+<div class="detail"><b>Дыхание:</b> Вдох через нос — свет наполняет каждую клетку, растворяет напряжение. Пауза (не задерживая силой). Выдох — энергия выходит через пальцы рук и ног.</div>
+<div class="detail"><b>Намерение:</b> «С каждым выдохом уходит всё лишнее. С каждым вдохом приходит свет».</div>
+<div class="detail"><b>Визуализация:</b> Тело — светящаяся губка.</div>
+</div>
+
+<div class="step" id="hatsu_step5">
+<div><b>Шаг 5. Гассё (1 мин)</b></div>
+<div class="detail"><b>Положение рук:</b> Сложи руки перед сердечным центром (молитвенная позиция).</div>
+<div class="detail"><b>Внимание:</b> На точке касания средних пальцев.</div>
+<div class="detail"><b>Дыхание:</b> 3 спокойных вдоха-выдоха.</div>
+<div class="detail"><b>Намерение:</b> Мысленно «Рей-ки» ×3.</div>
+</div>
+
+<div class="step" id="hatsu_step6">
+<div><b>Шаг 6. Сэйсин Тойцу — духовное единение (2 мин)</b></div>
+<div class="detail"><b>Положение:</b> Продолжай Гассё.</div>
+<div class="detail"><b>Дыхание:</b> Естественное. Ум спокоен, поток Рэйки идёт через руки.</div>
+<div class="detail"><b>Визуализация:</b> Поток Рэйки проходит через тебя, ты — канал.</div>
+</div>
+
+<div class="step" id="hatsu_step7">
+<div><b>Шаг 7. Гокай Сансё — 5 принципов (1 мин, ×3 вслух)</b></div>
+<div class="detail">1. Именно сегодня не злись.</div>
+<div class="detail">2. Именно сегодня не беспокойся.</div>
+<div class="detail">3. Именно сегодня будь благодарен.</div>
+<div class="detail">4. Именно сегодня усердно работай.</div>
+<div class="detail">5. Именно сегодня будь добр к людям.</div>
+</div>
+
+<div class="step" id="hatsu_step8">
+<div><b>Шаг 8. Завершение (1 мин)</b></div>
+<div class="detail"><b>Действие:</b> Скажи мысленно: «Я заканчиваю Хацу Рей Хо». Кэнёку (сухое купание) для закрытия. Открой глаза, встряхни кисти.</div>
+<div class="detail"><b>Намерение:</b> «Я благодарю Рэйки и себя».</div>
+</div>
+</div>
+
+<!-- ============ РЭЙ ДЖУ ============ -->
+<div id="reiju" class="tab-content">
+<h2>🌟 Рэй Джу для себя — 10 минут</h2>
+<p>Духовное благословение для мастеров. Общий таймер с сигналами при смене этапа.</p>
+
+<div class="timer-box">
+<div class="timer-display" id="t_reiju">10:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_reiju" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startReiju()">▶ Старт Рэй Джу</button>
+<button class="timer-btn" onclick="pauseTimer('reiju')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('reiju',600)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_reiju">Готов. Нажми «Старт»</div>
+</div>
+
+<div class="step" id="reiju_step1">
+<div><b>Этап 1. Подготовка (2 мин, 3 круга)</b></div>
+<div class="detail"><b>Положение:</b> Стоя или сидя. Руки поднимаются прямо вверх, ладонями вверх, расслаблены.</div>
+<div class="detail"><b>Дыхание:</b> Вдох — воздух заполняет всё тело. Выдох с «Ха» (шёпотом) — разведи руки по сторонам большим кругом вниз.</div>
+<div class="detail"><b>Движение:</b> Руки опускаются к тандэну (правая ближе к телу, левая чуть дальше). Удержи позицию несколько секунд — почувствуй энергию. Вдох — руки идут прямо вперёд, левая поверх правой, поднимаются вверх. Повторить 3 раза.</div>
+<div class="detail"><b>Визуализация:</b> Сфера Рэй Джу вокруг тебя.</div>
+</div>
+
+<div class="step" id="reiju_step2">
+<div><b>Этап 2. Поток через чакры (2 мин)</b></div>
+<div class="detail"><b>Положение:</b> Вдох — руки идут вперёд и вверх, чуть выше короны. Соедини кончики пальцев над короной, затем разверни пальцы к голове. Перенеси руки перед телом, пальцы соприкасаются «спина к спине».</div>
+<div class="detail"><b>Дыхание:</b> Выдох с «Ха» — линия света через корону вниз по всем чакрам.</div>
+<div class="detail"><b>Положение в конце:</b> Скрепи руки перед корневой чакрой, пальцы вниз — линия света до центра Земли.</div>
+<div class="detail"><b>Визуализация:</b> Столб света от короны до Земли.</div>
+</div>
+
+<div class="step" id="reiju_step3">
+<div><b>Этап 3. Наполнение чакр (4 мин, 6 чакр)</b></div>
+<div class="detail"><b>1. Коронная</b> — руки над головой, пальцы вниз на макушку. Мысленно «Ай Ко Йё» ×3.</div>
+<div class="detail"><b>2. Виски</b> — руки по бокам головы, ладони к вискам.</div>
+<div class="detail"><b>3. Третий глаз</b> — пальцы складываются треугольником, центр напротив межбровья.</div>
+<div class="detail"><b>4. Горло</b> — физические руки спереди, астральные (мысленные) сзади.</div>
+<div class="detail"><b>5. Сердце</b> — физические руки спереди, астральные сзади.</div>
+<div class="detail"><b>6. Гассё</b> — астральные руки в Гассё, физические накрывают их (не касаясь).</div>
+<div class="detail"><b>Визуализация:</b> Каждая чакра — светящийся цветок, раскрывается.</div>
+</div>
+
+<div class="step" id="reiju_step4">
+<div><b>Этап 4. Завершение (2 мин)</b></div>
+<div class="detail"><b>Положение:</b> Вдох — руки снова над короной. Выдох — заполнение короны.</div>
+<div class="detail"><b>Завершение:</b> Кэнёку (сухое купание). Поблагодари Рэйки.</div>
+</div>
+</div>
+
+<!-- ============ СЕАНС ============ -->
+<div id="seance" class="tab-content">
+<h2>💫 Сеанс Рэйки — 20 минут</h2>
+<h3>Открытие</h3>
+<div class="step"><span class="step-num">1.</span> Кэнёку.</div>
+<div class="step"><span class="step-num">2.</span> Символ дня: нарисовать + дзюмон ×3.</div>
+<div class="step"><span class="step-num">3.</span> Дай Ко Мио: нарисовать + «Dai Ko Myo» ×3.</div>
+<h3>Позиции рук (по 4 мин)</h3>
+<div class="step"><span class="step-num">1.</span> <b>Глаза/виски:</b> Ладони на глаза и лоб. Дыхание ровное. Визуализация: тёплый свет в голове.</div>
+<div class="step"><span class="step-num">2.</span> <b>Затылок:</b> Ладони под затылком. Отпускай напряжение шеи.</div>
+<div class="step"><span class="step-num">3.</span> <b>Горло:</b> Одна рука на горле спереди, другая на затылке. Визуализация: голубой свет.</div>
+<div class="step"><span class="step-num">4.</span> <b>Сердце:</b> Обе руки на сердце. Визуализация: зелёно-золотой свет, раскрытие.</div>
+<div class="step"><span class="step-num">5.</span> <b>Солнечное сплетение:</b> Руки на солнечное сплетение. Визуализация: жёлтый свет, сила.</div>
+
+<h3>Таймер сеанса</h3>
+<div class="timer-box">
+<div class="timer-display" id="t_seance">20:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance()">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance()">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_seance">Позиция 1: Глаза/виски</div>
+</div>
+
+<h3>Аудио для сеанса (6 файлов)</h3>
+<div class="mp3-grid">
+<button class="mp3-btn" data-src="seance1.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сеанс 1<span class="status">seance1.mp3</span></div></button>
+<button class="mp3-btn" data-src="seance2.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сеанс 2<span class="status">seance2.mp3</span></div></button>
+<button class="mp3-btn" data-src="seance3.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сеанс 3<span class="status">seance3.mp3</span></div></button>
+<button class="mp3-btn" data-src="seance4.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сеанс 4<span class="status">seance4.mp3</span></div></button>
+<button class="mp3-btn" data-src="seance5.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сеанс 5<span class="status">seance5.mp3</span></div></button>
+<button class="mp3-btn" data-src="seance6.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сеанс 6<span class="status">seance6.mp3</span></div></button>
+</div>
+<button class="timer-btn" onclick="stopMp3()" style="margin-top:10px">⏸ Остановить всё</button>
+</div>
+
+<!-- ============ КОТОДАМА ============ -->
+<div id="kotodama" class="tab-content">
+<h2>🎵 Дзюмон / Котодама — 10 мин</h2>
+<table>
+<tr><th>Символ</th><th>Котодама</th><th>Зона</th><th>Принцип</th></tr>
+<tr><td>Чо Ку Рей</td><td>Хо Ку Эй ×9</td><td>Живот</td><td>Сила</td></tr>
+<tr><td>Сей Хе Ки</td><td>Эй Эй Ки ×9</td><td>Сердце</td><td>Гармония</td></tr>
+<tr><td>Хон Ша Зэ Шо Нен</td><td>Ки Хо А Зэ Хо Нэ ×9</td><td>Всё тело</td><td>Связь</td></tr>
+<tr><td>Дай Ко Мио</td><td>Ай Ко Йё ×9</td><td>Макушка → копчик</td><td>Свет</td></tr>
+</table>
+
+<h3>Аудио котодам (4 файла)</h3>
+<div class="mp3-grid">
+<button class="mp3-btn" data-src="kotodama1.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Хо Ку Эй<span class="status">kotodama1.mp3</span></div></button>
+<button class="mp3-btn" data-src="kotodama2.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Эй Эй Ки<span class="status">kotodama2.mp3</span></div></button>
+<button class="mp3-btn" data-src="kotodama3.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Ки Хо А Зэ Хо Нэ<span class="status">kotodama3.mp3</span></div></button>
+<button class="mp3-btn" data-src="kotodama4.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Ай Ко Йё<span class="status">kotodama4.mp3</span></div></button>
+</div>
+<button class="timer-btn" onclick="stopMp3()" style="margin-top:10px">⏸ Остановить всё</button>
+
+<div class="step"><span class="step-num">1.</span> Гассё, 3 вдоха-выдоха, «Рей-ки» ×3.</div>
+<div class="step"><span class="step-num">2.</span> Нарисуй символ центром ладони.</div>
+<div class="step"><span class="step-num">3.</span> Дзюмон ×3.</div>
+<div class="step"><span class="step-num">4.</span> Котодама ×9 на выдохе.</div>
+<div class="step"><span class="step-num">5.</span> Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+<div class="timer-box"><div class="timer-display" id="t_kotodama">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('kotodama',600)">▶</button><button class="timer-btn" onclick="pauseTimer('kotodama')">⏸</button><button class="timer-btn" onclick="resetTimer('kotodama',600)">↺</button></div></div>
+</div>
+
+<!-- ============ ГЛУБОКИЕ СЕССИИ ============ -->
+<div id="deep" class="tab-content">
+<h2>🔮 Глубокие сессии — раз в 2 недели</h2>
+<p>Суббота или воскресенье. 40–60 мин. Тихо, без телефона.</p>
+
+<div class="step"><span class="step-num">1.</span> <b>Хацу Рей Хо (10 мин):</b> Вход. Используй вкладку «Хацу Рей Хо» — там общий таймер и сигналы по шагам.</div>
+<div class="timer-box"><div class="timer-display" id="t_d1">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d1',600)">▶</button><button class="timer-btn" onclick="pauseTimer('d1')">⏸</button><button class="timer-btn" onclick="resetTimer('d1',600)">↺</button></div></div>
+
+<div class="step"><span class="step-num">2.</span> <b>Рэй Джу (5 мин):</b> Усиление связи. Используй вкладку «Рэй Джу» — там общий таймер и сигналы по этапам.</div>
+<div class="timer-box"><div class="timer-display" id="t_d2">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d2',300)">▶</button><button class="timer-btn" onclick="pauseTimer('d2')">⏸</button><button class="timer-btn" onclick="resetTimer('d2',300)">↺</button></div></div>
+
+<div class="step"><span class="step-num">3.</span> <b>Фокус (20 мин):</b> Символ или котодама. Нарисуй → дзюмон ×3 → будь в поле. Или пропевай котодаму на выдохе.</div>
+<div class="timer-box"><div class="timer-display" id="t_d3">20:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d3',1200)">▶</button><button class="timer-btn" onclick="pauseTimer('d3')">⏸</button><button class="timer-btn" onclick="resetTimer('d3',1200)">↺</button></div></div>
+
+<div class="step"><span class="step-num">4.</span> <b>Тишина (10 мин):</b> Просто будь.</div>
+<div class="timer-box"><div class="timer-display" id="t_d4">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d4',600)">▶</button><button class="timer-btn" onclick="pauseTimer('d4')">⏸</button><button class="timer-btn" onclick="resetTimer('d4',600)">↺</button></div></div>
+
+<div class="step"><span class="step-num">5.</span> <b>Запись (5 мин):</b> 3 слова, 1 образ, 1 фраза.</div>
+<div class="timer-box"><div class="timer-display" id="t_d5">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d5',300)">▶</button><button class="timer-btn" onclick="pauseTimer('d5')">⏸</button><button class="timer-btn" onclick="resetTimer('d5',300)">↺</button></div></div>
+
+<div class="note">
+<p>• Не чаще раза в 2 недели — иначе перегрузка.</p>
+<p>• После — заземление: Кэнёку, еда, чай.</p>
+<p>• Тело может сопротивляться — это нормально.</p>
+</div>
+</div>
+
+<!-- ============ ГОКАЙ ============ -->
+<div id="gokai" class="tab-content">
+<h2>💛 Гокай — 5 принципов</h2>
+<ol>
+<li>Не злись</li>
+<li>Не беспокойся</li>
+<li>Будь благодарен</li>
+<li>Усердно работай</li>
+<li>Будь добр к людям</li>
+</ol>
+
+<h3>Аудио Гокай (3 файла)</h3>
+<div class="mp3-grid">
+<button class="mp3-btn" data-src="gokai1.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Гокай 1<span class="status">gokai1.mp3</span></div></button>
+<button class="mp3-btn" data-src="gokai2.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Гокай 2<span class="status">gokai2.mp3</span></div></button>
+<button class="mp3-btn" data-src="gokai3.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Гокай 3<span class="status">gokai3.mp3</span></div></button>
+</div>
+<button class="timer-btn" onclick="stopMp3()" style="margin-top:10px">⏸ Остановить всё</button>
+
+<h3>Проверка Гокай (вечером)</h3>
+<p><b>Злился? Где:</b></p>
+<textarea id="notes_anger" placeholder="Где злился..." oninput="saveNotes('notes_anger')"></textarea>
+<p><b>Беспокоился? О чём:</b></p>
+<textarea id="notes_worry" placeholder="О чём беспокоился..." oninput="saveNotes('notes_worry')"></textarea>
+<p><b>Благодарен за:</b></p>
+<textarea id="notes_grateful" placeholder="За что благодарен..." oninput="saveNotes('notes_grateful')"></textarea>
+<p><b>Усердно работал? Был добр?</b></p>
+<textarea id="notes_kind" placeholder="Кому помог..." oninput="saveNotes('notes_kind')"></textarea>
+</div>
+
+<!-- ============ ТРЕКИНГ ============ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Хацу Рей Хо (утро)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Рэй Джу (утро)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Сеанс / Котодама (вечер)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Скорочтение / Память</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Йога / Цигун</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Гокай (вечер)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h7" onchange="saveHabits()"><label for="h7">Дыхание 4-7-8 (перед сном)</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>Самочувствие (1–10):</b></p>
+<input type="text" id="diary_mood" placeholder="Например: 7" oninput="saveDiary()">
+<p><b>Фраза дня:</b></p>
+<input type="text" id="diary_phrase" placeholder="Главная мысль" oninput="saveDiary()">
+<p><b>Заметки:</b></p>
+<textarea id="diary_notes" rows="4" placeholder="Что заметили" oninput="saveDiary()"></textarea>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+    stopMp3();
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+function stepBeep() { playTone(770,0.4,0.35); setTimeout(function(){ playTone(990,0.4,0.35); },200); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        var fill = document.getElementById('f_' + id);
+        if (fill) fill.style.width = (remaining/secs*100)+'%';
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        var fill = document.getElementById('f_' + id);
+        if (fill) fill.style.width = '100%';
+    }
+}
+
+// ============ ХАЦУ РЕЙ ХО ============
+var hatsuState = {};
+function startHatsu() {
+    var id = 'hatsu';
+    if (timers[id]) clearInterval(timers[id]);
+    if (hatsuState.interval) clearInterval(hatsuState.interval);
+
+    var steps = [
+        { time: 60,  name: 'Шаг 1: Подготовка' },
+        { time: 120, name: 'Шаг 2: Кэнёку' },
+        { time: 120, name: 'Шаг 3: Подключение' },
+        { time: 300, name: 'Шаг 4: Дзёсин Кокю Хо' },
+        { time: 60,  name: 'Шаг 5: Гассё' },
+        { time: 120, name: 'Шаг 6: Сэйсин Тойцу' },
+        { time: 60,  name: 'Шаг 7: Гокай' },
+        { time: 60,  name: 'Шаг 8: Завершение' }
+    ];
+    var totalSecs = 900;
+    var totalRemaining = totalSecs;
+    var stepIndex = 0;
+    var stepRemaining = steps[0].time;
+
+    var display = document.getElementById('t_hatsu');
+    var fill = document.getElementById('f_hatsu');
+    var hint = document.getElementById('pos_hint_hatsu');
+
+    function upd() {
+        var m = Math.floor(totalRemaining/60), s = totalRemaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        if (fill) fill.style.width = (totalRemaining/totalSecs*100)+'%';
+    }
+    function showStep(idx) {
+        if (hint) hint.textContent = steps[idx].name;
+        for (var i = 1; i <= 8; i++) {
+            var el = document.getElementById('hatsu_step' + i);
+            if (el) el.classList.remove('step-active');
+        }
+        var active = document.getElementById('hatsu_step' + (idx + 1));
+        if (active) active.classList.add('step-active');
+    }
+
+    startBeep(); upd(); showStep(0);
+
+    hatsuState.interval = setInterval(function() {
+        totalRemaining--; stepRemaining--; upd();
+        if (stepRemaining <= 0 && stepIndex < steps.length - 1) {
+            stepIndex++;
+            stepRemaining = steps[stepIndex].time;
+            stepBeep();
+            showStep(stepIndex);
+        }
+        if (totalRemaining <= 0) {
+            clearInterval(hatsuState.interval);
+            hatsuState.interval = null;
+            upd(); endBeep();
+            hint.textContent = 'Хацу Рей Хо завершено';
+            for (var i = 1; i <= 8; i++) {
+                var el = document.getElementById('hatsu_step' + i);
+                if (el) el.classList.remove('step-active');
+            }
+        }
+    }, 1000);
+    timers[id] = hatsuState.interval;
+}
+
+// ============ РЭЙ ДЖУ ============
+var reijuState = {};
+function startReiju() {
+    var id = 'reiju';
+    if (timers[id]) clearInterval(timers[id]);
+    if (reijuState.interval) clearInterval(reijuState.interval);
+
+    var steps = [
+        { time: 120, name: 'Этап 1: Подготовка' },
+        { time: 120, name: 'Этап 2: Поток через чакры' },
+        { time: 240, name: 'Этап 3: Наполнение чакр' },
+        { time: 120, name: 'Этап 4: Завершение' }
+    ];
+    var totalSecs = 600;
+    var totalRemaining = totalSecs;
+    var stepIndex = 0;
+    var stepRemaining = steps[0].time;
+
+    var display = document.getElementById('t_reiju');
+    var fill = document.getElementById('f_reiju');
+    var hint = document.getElementById('pos_hint_reiju');
+
+    function upd() {
+        var m = Math.floor(totalRemaining/60), s = totalRemaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        if (fill) fill.style.width = (totalRemaining/totalSecs*100)+'%';
+    }
+    function showStep(idx) {
+        if (hint) hint.textContent = steps[idx].name;
+        for (var i = 1; i <= 4; i++) {
+            var el = document.getElementById('reiju_step' + i);
+            if (el) el.classList.remove('step-active');
+        }
+        var active = document.getElementById('reiju_step' + (idx + 1));
+        if (active) active.classList.add('step-active');
+    }
+
+    startBeep(); upd(); showStep(0);
+
+    reijuState.interval = setInterval(function() {
+        totalRemaining--; stepRemaining--; upd();
+        if (stepRemaining <= 0 && stepIndex < steps.length - 1) {
+            stepIndex++;
+            stepRemaining = steps[stepIndex].time;
+            stepBeep();
+            showStep(stepIndex);
+        }
+        if (totalRemaining <= 0) {
+            clearInterval(reijuState.interval);
+            reijuState.interval = null;
+            upd(); endBeep();
+            hint.textContent = 'Рэй Джу завершено';
+            for (var i = 1; i <= 4; i++) {
+                var el = document.getElementById('reiju_step' + i);
+                if (el) el.classList.remove('step-active');
+            }
+        }
+    }, 1000);
+    timers[id] = reijuState.interval;
+}
+
+// ============ СЕАНС ============
+var seanceState = {};
+function startSeance() {
+    var id = 'seance';
+    if (timers[id]) clearInterval(timers[id]);
+    if (seanceState.interval) clearInterval(seanceState.interval);
+
+    var totalSecs = 1200;
+    var totalRemaining = totalSecs;
+    var posIndex = 0;
+    var posRemaining = 240;
+    var positions = [240, 240, 240, 240, 240];
+    var posNames = ['Глаза/виски', 'Затылок', 'Горло', 'Сердце', 'Солнечное сплетение'];
+
+    var display = document.getElementById('t_seance');
+    var fill = document.getElementById('f_seance');
+    var hint = document.getElementById('pos_hint_seance');
+
+    function upd() {
+        var m = Math.floor(totalRemaining/60), s = totalRemaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        if (fill) fill.style.width = (totalRemaining/totalSecs*100)+'%';
+    }
+    function showPos(idx) {
+        if (posNames[idx]) hint.textContent = 'Позиция ' + (idx+1) + ': ' + posNames[idx];
+    }
+
+    startBeep(); upd(); showPos(0);
+
+    seanceState.interval = setInterval(function() {
+        totalRemaining--; posRemaining--; upd();
+        if (posRemaining <= 0 && posIndex < positions.length - 1) {
+            posIndex++;
+            posRemaining = positions[posIndex];
+            stepBeep();
+            showPos(posIndex);
+        }
+        if (totalRemaining <= 0) {
+            clearInterval(seanceState.interval);
+            seanceState.interval = null;
+            upd(); endBeep();
+            hint.textContent = 'Сеанс завершён. Гассё.';
+        }
+    }, 1000);
+    timers[id] = seanceState.interval;
+}
+
+function resetSeance() {
+    if (timers['seance']) { clearInterval(timers['seance']); timers['seance']=null; }
+    if (seanceState.interval) { clearInterval(seanceState.interval); seanceState.interval=null; }
+    var display = document.getElementById('t_seance');
+    var fill = document.getElementById('f_seance');
+    var hint = document.getElementById('pos_hint_seance');
+    if (display) display.innerHTML = '20:00';
+    if (fill) fill.style.width = '100%';
+    if (hint) hint.textContent = 'Нажми «Старт сеанса»';
+}
+
+// ============ MP3 ============
+var currentMp3 = null;
+var currentMp3Btn = null;
+function toggleMp3(btn) {
+    var src = btn.getAttribute('data-src');
+    if (currentMp3Btn === btn && currentMp3) {
+        if (currentMp3.paused) { currentMp3.play(); btn.classList.add('playing'); btn.querySelector('.icon').textContent='⏸'; }
+        else { currentMp3.pause(); btn.classList.remove('playing'); btn.querySelector('.icon').textContent='▶'; }
+        return;
+    }
+    if (currentMp3) {
+        currentMp3.pause();
+        if (currentMp3Btn) { currentMp3Btn.classList.remove('playing'); currentMp3Btn.querySelector('.icon').textContent='▶'; }
+    }
+    currentMp3 = new Audio(src);
+    currentMp3Btn = btn;
+    currentMp3.onerror = function() {
+        btn.querySelector('.status').textContent = '⚠ ' + src + ' не найден';
+        btn.classList.remove('playing');
+        btn.querySelector('.icon').textContent='▶';
+    };
+    currentMp3.onended = function() { btn.classList.remove('playing'); btn.querySelector('.icon').textContent='▶'; };
+    currentMp3.play().then(function() {
+        btn.classList.add('playing'); btn.querySelector('.icon').textContent='⏸';
+    }).catch(function() {
+        btn.querySelector('.status').textContent = '⚠ не удалось запустить';
+    });
+}
+function stopMp3() {
+    if (currentMp3) { currentMp3.pause(); currentMp3.currentTime=0; }
+    if (currentMp3Btn) { currentMp3Btn.classList.remove('playing'); currentMp3Btn.querySelector('.icon').textContent='▶'; }
+    currentMp3 = null; currentMp3Btn = null;
+}
+
+// ============ СОХРАНЕНИЕ ============
+function saveHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_master_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_master_habit_" + i) === "1");
+    }
+}
+function saveNotes(id) {
+    var ta = document.getElementById(id);
+    if (!ta) return;
+    localStorage.setItem('reiki_master_' + id, ta.value);
+}
+function loadNotes() {
+    document.querySelectorAll('textarea[id^="notes_"]').forEach(function(ta) {
+        var v = localStorage.getItem('reiki_master_' + ta.id);
+        if (v) ta.value = v;
+    });
+}
+function saveDiary() {
+    var fields = ["mood", "phrase", "notes"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_master_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["mood", "phrase", "notes"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_master_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+loadNotes();
+</script>
+</body>
+</html>

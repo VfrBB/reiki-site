@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика Рэйки + Куб Метатрона — Интерактивный план</title>
+<style>
+:root {
+  --bg: #0a0a14;
+  --card: #14142b;
+  --accent: #6c5ce7;
+  --accent2: #a29bfe;
+  --gold: #fdcb6e;
+  --text: #e8e8f0;
+  --muted: #8888aa;
+  --success: #55efc4;
+  --warn: #ffeaa7;
+  --danger: #fab1a0;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.7;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+h1 { color: var(--gold); font-size: 1.8em; text-align: center; margin-bottom: 10px; }
+h2 { color: var(--accent2); border-bottom: 1px solid var(--accent); padding-bottom: 8px; margin: 30px 0 15px; }
+h3 { color: var(--gold); margin: 20px 0 10px; }
+h4 { color: var(--accent2); margin: 15px 0 8px; }
+p { margin-bottom: 10px; }
+.subtitle { text-align:center; color: var(--muted); margin-bottom: 30px; font-size: 0.95em; }
+.stage-card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px 0;
+  border: 1px solid #2a2a4a;
+  transition: border-color 0.3s;
+}
+.stage-card:hover { border-color: var(--accent); }
+.stage-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+.stage-badge {
+  background: var(--accent);
+  color: white;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.week-badge {
+  background: #2a2a4a;
+  color: var(--accent2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8em;
+}
+.practice-item {
+  background: #1a1a35;
+  border-radius: 8px;
+  padding: 18px;
+  margin: 12px 0;
+  border-left: 3px solid var(--accent);
+}
+.practice-item h4 { margin-top: 0; }
+.timer-display {
+  font-size: 2.5em;
+  font-weight: bold;
+  color: var(--gold);
+  font-family: 'Courier New', monospace;
+  text-align: center;
+  margin: 15px 0;
+  letter-spacing: 3px;
+}
+.timer-controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: all 0.3s;
+}
+.btn:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-stop { background: #e74c3c; }
+.btn-stop:hover { background: #c0392b; }
+.btn-reset { background: #2a2a4a; color: var(--text); }
+.btn-reset:hover { background: #3a3a5a; }
+.btn-sound {
+  background: #2a2a4a;
+  color: var(--gold);
+  font-size: 0.85em;
+  padding: 8px 16px;
+}
+.btn-sound.active { background: var(--success); color: #0a0a14; }
+.timer-container {
+  background: #0d0d20;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 10px 0;
+}
+.timer-label {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9em;
+  margin-bottom: 5px;
+}
+.phase-indicator {
+  text-align: center;
+  font-size: 0.95em;
+  color: var(--accent2);
+  margin-top: 8px;
+  min-height: 20px;
+}
+.forecast {
+  background: linear-gradient(135deg, #1a1a35, #1e1e3a);
+  border-radius: 10px;
+  padding: 20px;
+  margin: 15px 0;
+  border-left: 3px solid var(--gold);
+}
+.forecast h4 { color: var(--gold); margin-top: 0; }
+.forecast ul { padding-left: 20px; }
+.forecast li { margin: 6px 0; }
+.level-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 0.75em;
+  font-weight: bold;
+  margin-right: 5px;
+}
+.level-physical { background: #2d3436; color: var(--success); }
+.level-emotional { background: #34495e; color: var(--warn); }
+.level-mental { background: #2c3e50; color: var(--accent2); }
+.level-spiritual { background: #1a1a3a; color: var(--gold); }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 15px 0;
+  font-size: 0.9em;
+}
+th, td {
+  padding: 10px;
+  border: 1px solid #2a2a4a;
+  text-align: left;
+}
+th { background: var(--accent); color: white; }
+tr:nth-child(even) { background: #1a1a35; }
+.tabs {
+  display: flex;
+  gap: 5px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.tab-btn {
+  background: #1a1a35;
+  color: var(--muted);
+  border: 1px solid #2a2a4a;
+  padding: 10px 20px;
+  border-radius: 8px 8px 0 0;
+  cursor: pointer;
+  font-size: 0.95em;
+  transition: all 0.3s;
+}
+.tab-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.warning-box {
+  background: #2a1a1a;
+  border: 1px solid #e74c3c;
+  border-radius: 8px;
+  padding: 15px;
+  margin: 15px 0;
+}
+.warning-box h4 { color: var(--danger); }
+.nav {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 10px 0;
+  z-index: 100;
+  border-bottom: 1px solid #2a2a4a;
+  margin-bottom: 20px;
+}
+.nav a {
+  color: var(--accent2);
+  text-decoration: none;
+  margin-right: 15px;
+  font-size: 0.9em;
+}
+.nav a:hover { color: var(--gold); }
+.kotodama-box {
+  background: #1a2a1a;
+  border-left: 3px solid var(--success);
+  border-radius: 8px;
+  padding: 15px;
+  margin: 10px 0;
+}
+.symbol-box {
+  display: inline-block;
+  background: #2a2a4a;
+  padding: 4px 12px;
+  border-radius: 6px;
+  margin: 2px;
+  font-weight: bold;
+  color: var(--gold);
+}
+.progress-bar {
+  background: #1a1a35;
+  border-radius: 10px;
+  height: 8px;
+  margin: 10px 0;
+  overflow: hidden;
+}
+.progress-fill {
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  height: 100%;
+  width: 0%;
+  transition: width 0.5s;
+  border-radius: 10px;
+}
+.multi-phase {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+.phase-chip {
+  background: #2a2a4a;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.phase-chip.active {
+  background: var(--accent);
+  color: white;
+}
+.phase-chip.done {
+  background: var(--success);
+  color: #0a0a14;
+}
+.phase-chip:hover { transform: translateY(-1px); }
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="#stage1">Этап 1</a>
+  <a href="#stage2">Этап 2</a>
+  <a href="#stage3">Этап 3</a>
+  <a href="#stage4">Этап 4</a>
+  <a href="#stage5">Этап 5</a>
+  <a href="#forecast">Прогнозы</a>
+  <a href="#principles">Принципы</a>
+</div>
+
+<h1>🌀 Практика Рэйки + Куб Метатрона</h1>
+<p class="subtitle">Интерактивный план развития навыков и мастерства · Мастерская ступень · 6 символов + котодама</p>
+
+<!-- =================== AUDIO ENGINE =================== -->
+<audio id="bellSound" preload="auto">
+  <source src="data:audio/wav;base64,">
+</audio>
+
+<script>
+// --- Sound Engine ---
+let audioCtx = null;
+let soundEnabled = true;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+}
+
+function playTone(freq, duration, type = 'sine', volume = 0.3) {
+  if (!soundEnabled) return;
+  initAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+  osc.start(audioCtx.currentTime);
+  osc.stop(audioCtx.currentTime + duration);
+}
+
+function playBell() {
+  // Tibetan bowl-like sound: multiple frequencies
+  playTone(440, 2.0, 'sine', 0.25);
+  setTimeout(() => playTone(554, 1.5, 'sine', 0.15), 50);
+  setTimeout(() => playTone(659, 1.0, 'sine', 0.1), 100);
+}
+
+function playChime() {
+  playTone(880, 0.8, 'sine', 0.2);
+  setTimeout(() => playTone(1108, 0.6, 'sine', 0.15), 100);
+}
+
+function playGong() {
+  playTone(220, 3.0, 'sine', 0.3);
+  setTimeout(() => playTone(330, 2.0, 'sine', 0.2), 80);
+  setTimeout(() => playTone(440, 1.5, 'sine', 0.15), 150);
+}
+
+function playStartSound() {
+  playTone(523, 0.3, 'sine', 0.2);
+  setTimeout(() => playTone(659, 0.3, 'sine', 0.2), 150);
+  setTimeout(() => playTone(784, 0.5, 'sine', 0.2), 300);
+}
+
+function playEndSound() {
+  playTone(784, 0.3, 'sine', 0.2);
+  setTimeout(() => playTone(659, 0.3, 'sine', 0.2), 150);
+  setTimeout(() => playTone(523, 0.5, 'sine', 0.2), 300);
+}
+
+function playPhaseChange() {
+  playTone(660, 0.2, 'triangle', 0.15);
+  setTimeout(() => playTone(880, 0.3, 'triangle', 0.15), 100);
+}
+</script>
+
+<script>
+// --- Timer Engine ---
+class PracticeTimer {
+  constructor(id, phases) {
+    this.id = id;
+    this.phases = phases;
+    this.currentPhase = 0;
+    this.timeLeft = phases[0].duration;
+    this.running = false;
+    this.interval = null;
+    this.totalTime = phases.reduce((s, p) => s + p.duration, 0);
+    this.elapsed = 0;
+  }
+
+  start() {
+    if (this.running) return;
+    this.running = true;
+    playStartSound();
+    document.getElementById('btn-' + this.id).textContent = '⏸ Пауза';
+    this.interval = setInterval(() => {
+      this.timeLeft--;
+      this.elapsed++;
+      if (this.timeLeft <= 0) {
+        if (this.currentPhase < this.phases.length - 1) {
+          this.currentPhase++;
+          this.timeLeft = this.phases[this.currentPhase].duration;
+          playPhaseChange();
+        } else {
+          this.complete();
+          return;
+        }
+      }
+      // Warning sounds
+      if (this.timeLeft === 10) playChime();
+      if (this.timeLeft === 3) playTone(1000, 0.15, 'sine', 0.15);
+      this.render();
+    }, 1000);
+  }
+
+  pause() {
+    this.running = false;
+    clearInterval(this.interval);
+    document.getElementById('btn-' + this.id).textContent = '▶ Продолжить';
+  }
+
+  toggle() {
+    if (this.running) this.pause();
+    else this.start();
+  }
+
+  reset() {
+    this.pause();
+    this.currentPhase = 0;
+    this.timeLeft = this.phases[0].duration;
+    this.elapsed = 0;
+    document.getElementById('btn-' + this.id).textContent = '▶ Старт';
+    this.render();
+  }
+
+  complete() {
+    clearInterval(this.interval);
+    this.running = false;
+    playEndSound();
+    playGong();
+    document.getElementById('btn-' + this.id).textContent = '✓ Завершено';
+    document.getElementById('btn-' + this.id).style.background = 'var(--success)';
+    document.getElementById('btn-' + this.id).style.color = '#0a0a14';
+    this.render();
+  }
+
+  formatTime(s) {
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return String(m).padStart(2, '0') + ':' + String(sec).padStart(2, '0');
+  }
+
+  render() {
+    const display = document.getElementById('display-' + this.id);
+    const phaseEl = document.getElementById('phase-' + this.id);
+    const progressEl = document.getElementById('progress-' + this.id);
+    const chipsEl = document.getElementById('chips-' + this.id);
+
+    if (display) display.textContent = this.formatTime(this.timeLeft);
+    if (phaseEl) phaseEl.textContent = this.phases[this.currentPhase].name;
+    if (progressEl) progressEl.style.width = (this.elapsed / this.totalTime * 100) + '%';
+
+    if (chipsEl) {
+      let html = '';
+      this.phases.forEach((p, i) => {
+        let cls = 'phase-chip';
+        if (i < this.currentPhase) cls += ' done';
+        if (i === this.currentPhase) cls += ' active';
+        html += `<span class="${cls}">${p.name}</span>`;
+      });
+      chipsEl.innerHTML = html;
+    }
+	}
+	  next() {
+    if (this.currentPhase < this.phases.length - 1) {
+      this.currentPhase++;
+      this.timeLeft = this.phases[this.currentPhase].duration;
+      playPhaseChange();
+      this.render();
+    }
+  }
+
+  prev() {
+    if (this.currentPhase > 0) {
+      this.currentPhase--;
+      this.timeLeft = this.phases[this.currentPhase].duration;
+      playPhaseChange();
+      this.render();
+    }
+  }
+  } 
+
+const timers = {};
+
+function createTimer(id, phases) {
+  timers[id] = new PracticeTimer(id, phases);
+  timers[id].render();
+}
+
+function toggleTimer(id) {
+  timers[id].toggle();
+}
+
+function resetTimer(id) {
+  timers[id].reset();
+}
+
+function toggleSound() {
+  soundEnabled = !soundEnabled;
+  const btn = document.getElementById('sound-toggle');
+  if (soundEnabled) {
+    btn.classList.add('active');
+    btn.textContent = '🔊 Звук вкл';
+    initAudio();
+    playChime();
+  } else {
+    btn.classList.remove('active');
+    btn.textContent = '🔇 Звук выкл';
+  }
+}
+
+// Tab system
+function showTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.getElementById('btn-' + tabId).classList.add('active');
+}
+// Stage 1 timers
+createTimer('w1', [
+  {name: 'Подготовка', duration: 300},
+  {name: 'DKM в корону', duration: 300},
+  {name: 'Сканирование CR', duration: 300},
+  {name: 'SHK на сердце', duration: 300},
+  {name: 'HS-мост', duration: 300},
+  {name: 'Заземление', duration: 300}
+]);
+
+createTimer('w2', [
+  {name: 'Рэй — основа', duration: 240},
+  {name: 'Ки — поток', duration: 240},
+  {name: 'Хон — истина', duration: 240},
+  {name: 'Мё — свет', duration: 240},
+  {name: 'Чоку — действие', duration: 240}
+]);
+
+createTimer('w3', [
+  {name: 'DCW — гармония', duration: 300},
+  {name: 'DCW — на чакрах', duration: 300},
+  {name: 'DFS — отсечение', duration: 300},
+  {name: 'DFS — очищение поля', duration: 300},
+  {name: 'Интеграция DCW+DFS', duration: 300}
+]);
+
+createTimer('w4', [
+  {name: 'Активация Куба', duration: 300},
+  {name: 'DKM в корону', duration: 300},
+  {name: 'CR — активация', duration: 300},
+  {name: 'SHK — ментальный', duration: 300},
+  {name: 'HS — мост', duration: 300},
+  {name: 'DCW — наполнение', duration: 300},
+  {name: 'DFS — очищение', duration: 300},
+  {name: 'Заземление', duration: 300}
+]);
+
+// Stage 2 timers
+createTimer('s1', [
+  {name: 'Подготовка', duration: 300},
+  {name: 'Заземление', duration: 300},
+  {name: 'DKM — канал', duration: 180},
+  {name: 'CR — диагностика', duration: 300},
+  {name: 'Лечение', duration: 900},
+  {name: 'DCW — гармония', duration: 300},
+  {name: 'DFS — очищение', duration: 180},
+  {name: 'Закрытие', duration: 300},
+  {name: 'Защита', duration: 240}
+]);
+
+createTimer('s2', [
+  {name: 'Настройка', duration: 180},
+  {name: 'HS-мост', duration: 300},
+  {name: 'Куб как канал', duration: 300},
+  {name: 'CR — активация', duration: 180},
+  {name: 'SHK — ментальный', duration: 300},
+  {name: 'DCW — гармония', duration: 300},
+  {name: 'Закрытие', duration: 240}
+]);
+
+// Stage 3 timer
+createTimer('c1', [
+  {name: 'Подготовка', duration: 120},
+  {name: 'Кристалл на чакру', duration: 60},
+  {name: 'Биджа-мантра', duration: 180},
+  {name: 'Символ Рэйки', duration: 180},
+  {name: 'Куб Метатрона', duration: 180},
+  {name: 'Аффирмация', duration: 120},
+  {name: 'Заземление', duration: 60}
+]);
+
+// Stage 4 timers
+createTimer('m1', [
+  {name: 'DKM — канал', duration: 300},
+  {name: 'Лунный диск', duration: 300},
+  {name: 'Слияние', duration: 300},
+  {name: 'А-Ба-Ра-Кя-Кя', duration: 300},
+  {name: 'Тишина', duration: 300}
+]);
+
+createTimer('m2', [
+  {name: 'Подготовка', duration: 180},
+  {name: 'Тайна тела', duration: 300},
+  {name: 'Тайна речи', duration: 300},
+  {name: 'Тайна ума', duration: 300},
+  {name: 'Интеграция', duration: 120}
+]);
+
+createTimer('m3', [
+  {name: 'Аматэрасу (CR)', duration: 360},
+  {name: 'Каннон (SHK)', duration: 360},
+  {name: 'Конгосатта (HS)', duration: 360},
+  {name: 'Дайнити Нёрай (DKM)', duration: 360},
+  {name: 'Метатрон (Куб)', duration: 360}
+]);
+
+// Stage 5 timers
+createTimer('u1', [
+  {name: 'DKM + дыхание', duration: 120},
+  {name: 'CR на день', duration: 120},
+  {name: 'Котодама «Чоку»', duration: 120},
+  {name: 'DCW', duration: 120},
+  {name: 'Куб вокруг', duration: 120}
+]);
+
+createTimer('u2', [
+  {name: 'DFS — сброс', duration: 120},
+  {name: 'SHK — обзор', duration: 120},
+  {name: 'Котодама «Рэй»', duration: 120},
+  {name: 'DCW — наполнение', duration: 120},
+  {name: 'DKM + благодарность', duration: 120}
+]);
+</script>
+
+<div style="text-align:center; margin:20px 0;">
+  <button class="btn btn-sound active" id="sound-toggle" onclick="toggleSound()">🔊 Звук вкл</button>
+</div>
+
+<!-- =================== ЭТАП 1 =================== -->
+<div id="stage1" class="stage-card">
+  <div class="stage-header">
+    <span class="stage-badge">ЭТАП 1</span>
+    <h2 style="margin:0; border:none;">Настройка и углубление</h2>
+    <span class="week-badge">Недели 1–4</span>
+  </div>
+
+  <p>Цель: настроить канал, углубить связь с символами, активировать котодама как ежедневную практику, интегрировать Куб Метатрона.</p>
+
+  <!-- Неделя 1 -->
+  <div class="practice-item">
+    <h4>📊 Неделя 1 — Базовая настройка канала</h4>
+    <p>Символы: <span class="symbol-box">DKM</span> <span class="symbol-box">CR</span> <span class="symbol-box">SHK</span> <span class="symbol-box">HS</span></p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Ежедневная практика · 30 минут</div>
+      <div id="display-w1" class="timer-display">05:00</div>
+      <div id="phase-w1" class="phase-indicator">Подготовка пространства</div>
+      <div id="chips-w1" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-w1" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['w1'].prev()">← Назад</button>
+  <button class="btn" id="btn-w1" onclick="toggleTimer('w1')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('w1')">↺ Сброс</button>
+  <button class="btn" onclick="timers['w1'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы практики:</h4>
+    <ol>
+      <li><b>Подготовка (5 мин)</b> — зажгите свечу или благовоние, сядьте прямо, визуализируйте Куб Метатрона перед собой</li>
+      <li><b>DKM в коронную чакру (5 мин)</b> — нарисуйте DKM над головой, произнесите мантру 3 раза, почувствуйте «щелчок» в 7-ю чакру</li>
+      <li><b>Сканирование CR (5 мин)</b> — проведите CR вдоль тела сверху вниз, ощутите поток</li>
+      <li><b>SHK на сердечном центре (5 мин)</b> — нарисуйте SHK на сердце, произнесите мантру, дышите через сердце</li>
+      <li><b>HS-мост (5 мин)</b> — создайте мост между собой и Кубом Метатрона через HS</li>
+      <li><b>Заземление (5 мин)</b> — руки на пол, визуализируйте корни в землю, поблагодарите</li>
+    </ol>
+  </div>
+
+  <!-- Неделя 2 -->
+  <div class="practice-item">
+    <h4>📊 Неделя 2 — Котодама как ежедневная практика</h4>
+    <p>Символы: <span class="symbol-box">CR</span> + котодама</p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Котодама-цикл · 20 минут</div>
+      <div id="display-w2" class="timer-display">04:00</div>
+      <div id="phase-w2" class="phase-indicator">Рэй — духовная основа</div>
+      <div id="chips-w2" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-w2" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['w2'].prev()">← Назад</button>
+  <button class="btn" id="btn-w2" onclick="toggleTimer('w2')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('w2')">↺ Сброс</button>
+  <button class="btn" onclick="timers['w2'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы котодама (шёпотом, на выдохе, с CR):</h4>
+    <ol>
+      <li><b>«Рэй» (4 мин)</b> — духовная основа, связь с Творческой Силой</li>
+      <li><b>«Ки» (4 мин)</b> — жизненная энергия, поток</li>
+      <li><b>«Хон» (4 мин)</b> — основа, истина, сердечный центр</li>
+      <li><b>«Мё» (4 мин)</b> — свет, проявление</li>
+      <li><b>«Чоку» (4 мин)</b> — прямое действие, момент «здесь и сейчас»</li>
+    </ol>
+    <div class="kotodama-box">
+      <b>Техника:</b> Сядьте удобно. Нарисуйте CR перед собой. Произносите каждое котодама шёпотом, на выдохе, чувствуя вибрацию в теле. Между слогами — пауза на 2 дыхания. После каждого слога — вдох через нос, выдох со звуком.
+    </div>
+  </div>
+
+  <!-- Неделя 3 -->
+  <div class="practice-item">
+    <h4>📊 Неделя 3 — Символы 5–6 (Даи-Чо-Ва и Даи-Фа-Шу)</h4>
+    <p>Символы: <span class="symbol-box">DCW</span> <span class="symbol-box">DFS</span></p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Практика символов 5–6 · 25 минут</div>
+      <div id="display-w3" class="timer-display">05:00</div>
+      <div id="phase-w3" class="phase-indicator">Даи-Чо-Ва (гармония)</div>
+      <div id="chips-w3" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-w3" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['w3'].prev()">← Назад</button>
+  <button class="btn" id="btn-w3" onclick="toggleTimer('w3')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('w3')">↺ Сброс</button>
+  <button class="btn" onclick="timers['w3'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>DCW — гармония (5 мин)</b> — нарисуйте Даи-Чо-Ва, произнесите мантру 3 раза, визуализируйте лунный диск над головой, почувствуйте поток Инь</li>
+      <li><b>DCW — на чакрах (5 мин)</b> — проведите DCW через все 7 чакр сверху вниз</li>
+      <li><b>DFS — отсечение (5 мин)</b> — нарисуйте Даи-Фа-Шу, произнесите мантру 3 раза, визуализируйте меч света, отсекающий негативные привязки</li>
+      <li><b>DFS — очищение поля (5 мин)</b> — проведите DFS вокруг тела, отсекая все ненужное</li>
+      <li><b>Интеграция DCW + DFS (5 мин)</b> — сначала DCW (наполнить), затем DFS (очистить), затем снова DCW (наполнить)</li>
+    </ol>
+    <div class="warning-box">
+      <h4>⚠️ Важно</h4>
+      <p>DFS всегда завершайте DCW. Сначала отсекаете лишнее (DFS), затем наполняете светом (DCW). Никогда не оставляйте поле «пустым» после DFS.</p>
+    </div>
+  </div>
+
+  <!-- Неделя 4 -->
+  <div class="practice-item">
+    <h4>📊 Неделя 4 — Интеграция всех 6 символов с Кубом Метатрона</h4>
+    <p>Символы: <span class="symbol-box">DKM</span> <span class="symbol-box">CR</span> <span class="symbol-box">SHK</span> <span class="symbol-box">HS</span> <span class="symbol-box">DCW</span> <span class="symbol-box">DFS</span> + Куб</p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Полная интеграция · 40 минут</div>
+      <div id="display-w4" class="timer-display">05:00</div>
+      <div id="phase-w4" class="phase-indicator">Активация Куба Метатрона</div>
+      <div id="chips-w4" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-w4" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['w4'].prev()">← Назад</button>
+  <button class="btn" id="btn-w4" onclick="toggleTimer('w4')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('w4')">↺ Сброс</button>
+  <button class="btn" onclick="timers['w4'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>Активация Куба (5 мин)</b> — визуализируйте Куб Метатрона перед собой, 13 кругов света</li>
+      <li><b>DKM в корону (5 мин)</b> — Мастер-символ открывает канал</li>
+      <li><b>CR — активация (5 мин)</b> — Творческая Сила «здесь и сейчас»</li>
+      <li><b>SHK — ментальный уровень (5 мин)</b> — гармонизация ума</li>
+      <li><b>HS — пространственный мост (5 мин)</b> — соединение с Кубом как проводником</li>
+      <li><b>DCW — наполнение (5 мин)</b> — гармония через все тела</li>
+      <li><b>DFS — очищение (5 мин)</b> — отсечение лишнего</li>
+      <li><b>Заземление и благодарность (5 мин)</b> — закрытие сеанса</li>
+    </ol>
+  </div>
+
+  <!-- Прогноз этапа 1 -->
+  <div class="forecast">
+    <h4>🔮 Что будет происходить — прогноз по Этапу 1</h4>
+    <p><span class="level-badge level-physical">Физический</span></p>
+    <ul>
+      <li>Улучшение качества сна с первой недели — засыпание быстрее, пробуждение бодрее</li>
+      <li>Ощущение тепла в ладонях усиливается с каждым днём — канал «прогревается»</li>
+      <li>Возможна лёгкая усталость после первых сеансов — тело адаптируется к возросшему потоку энергии. Это нормально, проходит за 3–5 дней</li>
+      <li>К концу 2-й недели — стабилизация давления, урежение головных болей</li>
+    </ul>
+    <p><span class="level-badge level-emotional">Эмоциональный</span></p>
+    <ul>
+      <li>С 3–4 дня возможны всплески эмоций — выходят подавленные чувства. Не подавлять, наблюдать</li>
+      <li>К концу недели 2 — большая эмоциональная устойчивость, меньше реактивности</li>
+      <li>При работе с DFS (неделя 3) — возможно ощущение лёгкости, «сброса груза» с плеч</li>
+      <li>К концу недели 4 — чувство внутренней целостности, «всё на своих местах»</li>
+    </ul>
+    <p><span class="level-badge level-mental">Ментальный</span></p>
+    <ul>
+      <li>Ясность мышления повышается с недели 2 — меньше «ментального шума»</li>
+      <li>При работе с SHK — возможны инсайты, ответы на давние вопросы приходят «сами»</li>
+      <li>К концу этапа — улучшение концентрации, способность дольше удерживать фокус</li>
+    </ul>
+    <p><span class="level-badge level-spiritual">Духовный</span></p>
+    <ul>
+      <li>Ощущение «присутствия» при работе с DKM — чувство, что «что-то открывается» над головой</li>
+      <li>Котодама (неделя 2) — первые опыты вибрационного резонанса: звук «звучит» внутри тела</li>
+      <li>Куб Метатрона (неделя 4) — визуализация становится объёмной, почти осязаемой</li>
+      <li>К концу этапа — устойчивое ощущение «канала», связь с символами становится личной, а не формальной</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ЭТАП 2 =================== -->
+<div id="stage2" class="stage-card">
+  <div class="stage-header">
+    <span class="stage-badge">ЭТАП 2</span>
+    <h2 style="margin:0; border:none;">Целительская практика</h2>
+    <span class="week-badge">Недели 5–10</span>
+  </div>
+
+  <p>Цель: отработать полный протокол сеанса, освоить самоисцеление, исцеление других и дистанционное исцеление.</p>
+
+  <!-- Полный сеанс -->
+  <div class="practice-item">
+    <h4>📊 Полный протокол сеанса Рэйки + Куб (45–60 мин)</h4>
+    <p>Символы: все 6 + Куб Метатрона</p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Полный сеанс исцеления · 50 минут</div>
+      <div id="display-s1" class="timer-display">05:00</div>
+      <div id="phase-s1" class="phase-indicator">Подготовка пространства</div>
+      <div id="chips-s1" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-s1" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['s1'].prev()">← Назад</button>
+  <button class="btn" id="btn-s1" onclick="toggleTimer('s1')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('s1')">↺ Сброс</button>
+  <button class="btn" onclick="timers['s1'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>9 шагов сеанса:</h4>
+    <ol>
+      <li><b>Подготовка пространства (5 мин)</b> — свеча, благовоние, визуализация Куба Метатрона вокруг комнаты</li>
+      <li><b>Заземление и центрирование (5 мин)</b> — дыхание в Хара, корни в землю</li>
+      <li><b>Открытие канала — DKM (3 мин)</b> — DKM в коронную чакру, мантра ×3</li>
+      <li><b>Диагностика — CR (5 мин)</b> — сканирование тела руками, определение блоков</li>
+      <li><b>Лечение — символы по зонам (15 мин)</b> — CR+SHK на ментальные блоки, HS на физические, DKM на Spiritual</li>
+      <li><b>Гармонизация — DCW (5 мин)</b> — наполнение всех чакр светом через DCW</li>
+      <li><b>Очищение — DFS (3 мин)</b> — отсечение негативных привязок, блоков, чужой энергии</li>
+      <li><b>Закрытие — DCW + благодарность (5 мин)</b> — наполнение, благодарность существам света</li>
+      <li><b>Самозащита (4 мин)</b> — CR вокруг себя, заземление, мытьё рук под холодной водой</li>
+    </ol>
+  </div>
+
+  <!-- Дистанционное исцеление -->
+  <div class="practice-item">
+    <h4>📊 Дистанционное исцеление через HS-мост + Куб (30 мин)</h4>
+    <p>Символы: <span class="symbol-box">HS</span> <span class="symbol-box">CR</span> <span class="symbol-box">SHK</span> <span class="symbol-box">DCW</span></p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Дистанционный сеанс · 30 минут</div>
+      <div id="display-s2" class="timer-display">03:00</div>
+      <div id="phase-s2" class="phase-indicator">Подготовка и настройка</div>
+      <div id="chips-s2" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-s2" class="progress-fill"></div></div>
+      <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['s2'].prev()">← Назад</button>
+  <button class="btn" id="btn-s2" onclick="toggleTimer('s2')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('s2')">↺ Сброс</button>
+  <button class="btn" onclick="timers['s2'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>Настройка (3 мин)</b> — DKM в корону, заземление</li>
+      <li><b>HS-мост (5 мин)</b> — нарисуйте HS, произнесите мантру ×3, создайте мост к клиенту (фото или визуализация)</li>
+      <li><b>Куб Метатрона как канал (5 мин)</b> — визуализируйте Куб между вами и клиентом</li>
+      <li><b>CR — активация (3 мин)</b> — направьте Творческую Силу через мост</li>
+      <li><b>SHK — ментальный уровень (5 мин)</b> — работа с мыслями и эмоциями клиента</li>
+      <li><b>DCW — гармонизация (5 мин)</b> — наполнение светом</li>
+      <li><b>Закрытие моста (4 мин)</b> — поблагодарите, разорвите HS-мост, заземлите</li>
+    </ol>
+  </div>
+
+  <!-- Прогноз этапа 2 -->
+  <div class="forecast">
+    <h4>🔮 Прогноз по Этапу 2</h4>
+    <p><span class="level-badge level-physical">Физический</span></p>
+    <ul>
+      <li>При самоисцелении — заметное улучшение конкретных хронических состояний (к 6–7 неделе)</li>
+      <li>Чувствительность рук возрастает: вы начинаете «видеть» или «чувствовать» блоки руками</li>
+      <li>При работе с другими — их обратная связь подтверждает ваши ощущения</li>
+      <li>К концу 10-й недели — тело привыкает к потоку, усталость после сеансов исчезает</li>
+    </ul>
+    <p><span class="level-badge level-emotional">Эмоциональный</span></p>
+    <ul>
+      <li>Эмпатия усиливается — вы чувствуете состояние клиента до слов</li>
+      <li>Важно: могут возникать «чужие» эмоции — после сеанса DFS обязателен для сброса</li>
+      <li>К 8-й неделе — уверенность в своих способностях как целителя</li>
+    </ul>
+    <p><span class="level-badge level-mental">Ментальный</span></p>
+    <ul>
+      <li>Понимание «что и зачем» в сеансе становится интуитивным, а не по инструкции</li>
+      <li>Способность «читать» тело клиента руками — информация приходит как знание, а не догадка</li>
+    </ul>
+    <p><span class="level-badge level-spiritual">Духовный</span></p>
+    <ul>
+      <li>Ощущение присутствия световых существ во время сеанса — Конгосатта (HS), Каннон (SHK), Дайнити Нёрай (DKM)</li>
+      <li>Куб Метатрона начинает «работать сам» — вы чувствуете его активацию без усилий</li>
+      <li>К концу этапа — сеанс становится потоком, а не набором техник</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ЭТАП 3 =================== -->
+<div id="stage3" class="stage-card">
+  <div class="stage-header">
+    <span class="stage-badge">ЭТАП 3</span>
+    <h2 style="margin:0; border:none;">Глубокая работа с чакрами</h2>
+    <span class="week-badge">Недели 11–18</span>
+  </div>
+
+  <p>Цель: системная проработка всех 7 чакр с символами Рэйки, биджа-мантрами, кристаллами и Кубом Метатрона. По одной чакре в неделю + интеграция.</p>
+
+  <div class="practice-item">
+    <h4>📊 Протокол работы с одной чакрой (15 мин)</h4>
+    <p>Универсальная практика для каждой чакры</p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Работа с чакрой · 15 минут</div>
+      <div id="display-c1" class="timer-display">02:00</div>
+      <div id="phase-c1" class="phase-indicator">Подготовка и заземление</div>
+      <div id="chips-c1" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-c1" class="progress-fill"></div></div>
+    <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['c1'].prev()">← Назад</button>
+  <button class="btn" id="btn-c1" onclick="toggleTimer('c1')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('c1')">↺ Сброс</button>
+  <button class="btn" onclick="timers['c1'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>Подготовка (2 мин)</b> — DKM в корону, заземление</li>
+      <li><b>Кристалл на чакру (1 мин)</b> — поместите кристалл на выбранную чакру</li>
+      <li><b>Биджа-мантра (3 мин)</b> — произнесите биджу шёпотом, чувствуйте вибрацию в чакре</li>
+      <li><b>Символ Рэйки на чакру (3 мин)</b> — нарисуйте символ, произнесите мантру ×3</li>
+      <li><b>Куб Метатрона на чакру (3 мин)</b> — визуализируйте Куб, вращающийся над чакрой</li>
+      <li><b>Аффирмация (2 мин)</b> — произнесите аффирмацию для этой чакры</li>
+      <li><b>Заземление (1 мин)</b> — DCW для закрытия, поблагодарите</li>
+    </ol>
+  </div>
+
+  <!-- Таблица чакр -->
+  <h3>Таблица: 7 чакр × символ × биджа × кристалл × аффирмация</h3>
+  <table>
+    <tr><th>Чакра</th><th>Символ Рэйки</th><th>Биджа</th><th>Кристалл</th><th>Котодама/агма</th><th>Аффирмация</th></tr>
+    <tr><td><b>Муладхара</b><br>Корень</td><td>CR</td><td>ЛАМ</td><td>Гранат, дымчатый кварц</td><td>«Чур»</td><td>Я в безопасности. Я укоренён.</td></tr>
+    <tr><td><b>Свадхистхана</b><br>Сакрал</td><td>SHK</td><td>ВАМ</td><td>Карнелиан, янтарь</td><td>«Гой»</td><td>Я творю с радостью. Моя энергия свободна.</td></tr>
+    <tr><td><b>Манипура</b><br>Солн. сплетение</td><td>CR + DFS</td><td>РАМ</td><td>Цитрин, тигровый глаз</td><td>«Род»</td><td>Я силён. Я действую. Моя воля направлена во благо.</td></tr>
+    <tr><td><b>Анахата</b><br>Сердце</td><td>SHK + DCW</td><td>ЯМ</td><td>Розовый кварц, авантюрин</td><td>«Сва»</td><td>Я люблю и принимаю любовь. Моё сердце открыто.</td></tr>
+    <tr><td><b>Вишуддха</b><br>Горло</td><td>CR + HS</td><td>ХАМ</td><td>Аквамарин, содалит</td><td>котодама «Мё»</td><td>Я говорю свою истину. Мой голос звучит свободно.</td></tr>
+    <tr><td><b>Аджна</b><br>Третий глаз</td><td>SHK + DKM</td><td>ОМ</td><td>Аметист, лазурит</td><td>котодама «Хон»</td><td>Я вижу ясно. Моя интуиция ведёт меня.</td></tr>
+    <tr><td><b>Сахасрара</b><br>Корона</td><td>DKM</td><td>АУМ / тишина</td><td>Горный хрусталь, селенит</td><td>котодама «Рэй»</td><td>Я един(а) со всем сущим. Я открыт(а) Божественному.</td></tr>
+  </table>
+
+  <h4>Расписание по неделям:</h4>
+  <table>
+    <tr><th>Неделя</th><th>Чакра</th><th>Фокус</th></tr>
+    <tr><td>11</td><td>Муладхара</td><td>Заземление, безопасность, выживание</td></tr>
+    <tr><td>12</td><td>Свадхистхана</td><td>Творчество, эмоции, удовольствие</td></tr>
+    <tr><td>13</td><td>Манипура</td><td>Воля, сила, самооценка</td></tr>
+    <tr><td>14</td><td>Анахата</td><td>Любовь, прощение, сострадание</td></tr>
+    <tr><td>15</td><td>Вишуддха</td><td>Выражение, голос, творчество</td></tr>
+    <tr><td>16</td><td>Аджна</td><td>Интуиция, ясновидение, мудрость</td></tr>
+    <tr><td>17</td><td>Сахасрара</td><td>Связь с Божественным, единство</td></tr>
+    <tr><td>18</td><td>Все 7</td><td>Интеграция, полный баланс, DCW по всем чакрам</td></tr>
+  </table>
+
+  <div class="forecast">
+    <h4>🔮 Прогноз по Этапу 3</h4>
+    <p><span class="level-badge level-physical">Физический</span></p>
+    <ul>
+      <li>Неделя 11 (Муладхара) — стабилизация веса, улучшение пищеварения, чувство «опоры»</li>
+      <li>Неделя 12 (Свадхистхана) — нормализация гормонального фона, повышение либидо или его гармонизация</li>
+      <li>Неделя 13 (Манипура) — прилив энергии, улучшение метаболизма, уверенность в теле</li>
+      <li>Неделя 14 (Анахата) — нормализация ритма сердца, дыхание становится глубже и свободнее</li>
+      <li>Неделя 15 (Вишуддха) — горловые проблемы (ангина, щитовидка) могут обостриться и затем разрешиться</li>
+      <li>Неделя 16 (Аджна) — возможны головные боли в первые дни (раскрытие), затем ясность</li>
+      <li>Неделя 17 (Сахасрара) — ощущение «потока сверху», лёгкость в голове</li>
+      <li>Неделя 18 — общее чувство физической гармонии, «тело как инструмент»</li>
+    </ul>
+    <p><span class="level-badge level-emotional">Эмоциональный</span></p>
+    <ul>
+      <li>Муладхара — уходит фоновая тревога, страх «не выжить»</li>
+      <li>Свадхистхана — освобождение от чувства вины, возвращение радости</li>
+      <li>Манипура — рост уверенности, уходит «синдром самозванца»</li>
+      <li>Анахата — глубокое прощение, способность принимать без условий</li>
+      <li>Вишуддха — страх самовыражения уходит, появляется «свой голос»</li>
+      <li>Аджна — доверие интуиции, меньше сомнений</li>
+      <li>Сахасрара — чувство «всё идёт как надо», принятие</li>
+    </ul>
+    <p><span class="level-badge level-mental">Ментальный</span></p>
+    <ul>
+      <li>Каждая чакра «открывает» свой уровень мышления: Муладхара — практичность, Свадхистхана — креативность, Манипура — стратегия, Анахата — эмпатия, Вишуддха — артикуляция, Аджна — видение, Сахасрара — мудрость</li>
+      <li>К концу этапа — целостное мышление, охватывающее все уровни</li>
+    </ul>
+    <p><span class="level-badge level-spiritual">Духовный</span></p>
+    <ul>
+      <li>Кристаллы усиливают связь — каждый камень становится «антенной» для конкретной чакры</li>
+      <li>Биджа-мантры «оживают» — вибрация ощущается в конкретной чакре, а не «вообще»</li>
+      <li>Куб Метатрона на чакре — визуализация становится устойчивой, чакра «светится»</li>
+      <li>К концу 18-й недели — все 7 чакр работают как единая система, поток идёт снизу вверх без блоков</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ЭТАП 4 =================== -->
+<div id="stage4" class="stage-card">
+  <div class="stage-header">
+    <span class="stage-badge">ЭТАП 4</span>
+    <h2 style="margin:0; border:none;">Мастерство и духовная реализация</h2>
+    <span class="week-badge">Недели 19–30+</span>
+  </div>
+
+  <p>Цель: глубокая духовная работа, связь со световыми существами, продвинутые практики символов 5–6, интеграция в повседневную жизнь.</p>
+
+  <!-- Медитация лунного диска -->
+  <div class="practice-item">
+    <h4>📊 Медитация лунного диска с DKM (25 мин)</h4>
+    <p>Символы: <span class="symbol-box">DKM</span> + сиддхам «а»</p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Медитация лунного диска · 25 минут</div>
+      <div id="display-m1" class="timer-display">05:00</div>
+      <div id="phase-m1" class="phase-indicator">DKM и открытие канала</div>
+      <div id="chips-m1" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-m1" class="progress-fill"></div></div>
+      <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['m1'].prev()">← Назад</button>
+  <button class="btn" id="btn-m1" onclick="toggleTimer('m1')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('m1')">↺ Сброс</button>
+  <button class="btn" onclick="timers['m1'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>DKM и открытие канала (5 мин)</b> — DKM в корону, мантра ×3, почувствуйте «щелчок»</li>
+      <li><b>Визуализация лунного диска (5 мин)</b> — перед внутренним взором — серебристый лунный диск, на нём — сиддхам «а»</li>
+      <li><b>Слияние с диском (5 мин)</b> — диск опускается в Хара, сиддхам «а» — в центре, вы — в свете</li>
+      <li><b>Мантра А-Ба-Ра-Кя-Кя (5 мин)</b> — пять бидж Дайнити Нёрай, произносите шёпотом</li>
+      <li><b>Тишина и интеграция (5 мин)</b> — просто будьте в свете, ничего не делайте</li>
+    </ol>
+  </div>
+
+  <!-- Медитация Трёх Тайн -->
+  <div class="practice-item">
+    <h4>📊 Медитация Трёх Тайн (20 мин)</h4>
+    <p>Тайна тела · Тайна речи · Тайна ума</p>
+    
+    <div class="timer-container">
+      <div class="timer-label">Три Тайны · 20 минут</div>
+      <div id="display-m2" class="timer-display">03:00</div>
+      <div id="phase-m2" class="phase-indicator">Подготовка и DKM</div>
+      <div id="chips-m2" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-m2" class="progress-fill"></div></div>
+      <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['m2'].prev()">← Назад</button>
+  <button class="btn" id="btn-m2" onclick="toggleTimer('m2')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('m2')">↺ Сброс</button>
+  <button class="btn" onclick="timers['m2'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>Подготовка (3 мин)</b> — DKM, заземление, Куб Метатрона вокруг</li>
+      <li><b>Тайна тела — мудра (5 мин)</b> — Гассё (руки вместе), визуализируйте Дайнити Нёрай перед собой, ваше тело = его тело</li>
+      <li><b>Тайна речи — мантра (5 мин)</b> — произносите мантру Дайнити Нёрай: «Ом базара тарама кирику», ваш голос = его голос</li>
+      <li><b>Тайна ума — визуализация (5 мин)</b> — лунный диск с сиддхам «а», ваш ум = его ум</li>
+      <li><b>Интеграция — Куб Метатрона (2 мин)</b> — все три тайны сходятся в центре Куба</li>
+    </ol>
+  </div>
+
+  <!-- Связь со световыми существами -->
+  <div class="practice-item">
+    <h4>📊 Связь со световыми существами (30 мин)</h4>
+    
+    <div class="timer-container">
+      <div class="timer-label">Связь с существами света · 30 минут</div>
+      <div id="display-m3" class="timer-display">06:00</div>
+      <div id="phase-m3" class="phase-indicator">Аматэрасу — CR</div>
+      <div id="chips-m3" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-m3" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['m3'].prev()">← Назад</button>
+  <button class="btn" id="btn-m3" onclick="toggleTimer('m3')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('m3')">↺ Сброс</button>
+  <button class="btn" onclick="timers['m3'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы (по 6 минут на каждое существо):</h4>
+    <ol>
+      <li><b>Аматэрасу (CR)</b> — Творческая Сила, солнечная энергия, проявление</li>
+      <li><b>Каннон (SHK)</b> — сострадание, ментальное исцеление, тысяча рук</li>
+      <li><b>Конгосатта (HS)</b> — алмазный ум, дистанционная связь, мост между мирами</li>
+      <li><b>Дайнити Нёрай (DKM)</b> — Будда Великого Солнца, источник всего, мастер-символ</li>
+      <li><b>Метатрон (Куб)</b> — хранитель света и знаний, геометрия Творения</li>
+    </ol>
+  </div>
+
+  <!-- Прогноз этапа 4 -->
+  <div class="forecast">
+    <h4>🔮 Прогноз по Этапу 4</h4>
+    <p><span class="level-badge level-physical">Физический</span></p>
+    <ul>
+      <li>К 20-й неделе — тело «настроено» как инструмент, энергия течёт свободно</li>
+      <li>Потребность во сне может снизиться — достаточно 6–7 часов вместо 8</li>
+      <li>Питание может измениться естественно — без насилия, тело само выбирает</li>
+      <li>Хронические состояния могут разрешаться спонтанно</li>
+    </ul>
+    <p><span class="level-badge level-emotional">Эмоциональный</span></p>
+    <ul>
+      <li>Эмоции становятся «волнами», а не «состояниями» — приходят и уходят, не задерживаясь</li>
+      <li>Способность быть «в огне» эмоции, не сгорая</li>
+      <li>Безусловное принятие себя — не как концепция, а как реальность</li>
+      <li>К 25-й неделе — «эмоциональный иммунитет»: чужие эмоции проходят, не цепляясь</li>
+    </ul>
+    <p><span class="level-badge level-mental">Ментальный</span></p>
+    <ul>
+      <li>Ум становится «прозрачным» — мысли видны, но не захватывают</li>
+      <li>Способность «держать» несколько уровней одновременно: тело, энергию, символ, мантру, визуализацию</li>
+      <li>Инсайты и озарения — регулярно, как норма</li>
+      <li>К 30-й неделе — «прямое знание»: ответы приходят до вопроса</li>
+    </ul>
+    <p><span class="level-badge level-spiritual">Духовный</span></p>
+    <ul>
+      <li>Связь со световыми существами — из формальной (по инструкции) в живую (по опыту)</li>
+      <li>Медитация лунного диска — устойчивый опыт «света внутри», не зависящий от внешних условий</li>
+      <li>Три Тайны — переживание единства тела, речи и ума с Дайнити Нёрай</li>
+      <li>Куб Метатрона — «голос» или «присутствие», а не просто визуализация</li>
+      <li>К концу этапа — устойчивое состояние «канал открыт», даже вне практики</li>
+      <li>Возможны опыты выходов из тела, осознанных сновидений, синхронистичности (значимые совпадения)</li>
+      <li>Жизнь начинает «складываться» — решения принимаются из состояния, а не из страха</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ЭТАП 5 =================== -->
+<div id="stage5" class="stage-card">
+  <div class="stage-header">
+    <span class="stage-badge">ЭТАП 5</span>
+    <h2 style="margin:0; border:none;">Интеграция в жизнь</h2>
+    <span class="week-badge">Неделя 31+</span>
+  </div>
+
+  <p>Цель: практика становится не отдельным занятием, а способом жизни. Символы, котодама и Куб Метатрона работают в фоновом режиме.</p>
+
+  <!-- Утренний ритуал -->
+  <div class="practice-item">
+    <h4>📊 Утренний ритуал (10 мин)</h4>
+    
+    <div class="timer-container">
+      <div class="timer-label">Утро · 10 минут</div>
+      <div id="display-u1" class="timer-display">02:00</div>
+      <div id="phase-u1" class="phase-indicator">DKM + дыхание</div>
+      <div id="chips-u1" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-u1" class="progress-fill"></div></div>
+     <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['u1'].prev()">← Назад</button>
+  <button class="btn" id="btn-u1" onclick="toggleTimer('u1')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('u1')">↺ Сброс</button>
+  <button class="btn" onclick="timers['u1'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>DKM + дыхание (2 мин)</b> — открыть канал</li>
+      <li><b>CR на день (2 мин)</b> — активировать Творческую Силу на день</li>
+      <li><b>Котодама «Чоку» (2 мин)</b> — намерение на день</li>
+      <li><b>DCW (2 мин)</b> — наполнить себя гармонией</li>
+      <li><b>Куб Метатрона вокруг себя (2 мин)</b> — защита и поле на день</li>
+    </ol>
+  </div>
+
+  <!-- Вечерний ритуал -->
+  <div class="practice-item">
+    <h4>📊 Вечерний ритуал (10 мин)</h4>
+    
+    <div class="timer-container">
+      <div class="timer-label">Вечер · 10 минут</div>
+      <div id="display-u2" class="timer-display">02:00</div>
+      <div id="phase-u2" class="phase-indicator">DFS — сброс дня</div>
+      <div id="chips-u2" class="multi-phase"></div>
+      <div class="progress-bar"><div id="progress-u2" class="progress-fill"></div></div>
+      <div class="timer-controls" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+  <button class="btn" onclick="timers['u2'].prev()">← Назад</button>
+  <button class="btn" id="btn-u2" onclick="toggleTimer('u2')">▶ Старт</button>
+  <button class="btn btn-reset" onclick="resetTimer('u2')">↺ Сброс</button>
+  <button class="btn" onclick="timers['u2'].next()">Вперед →</button>
+</div>
+    </div>
+
+    <h4>Фазы:</h4>
+    <ol>
+      <li><b>DFS — сброс дня (2 мин)</b> — отсечь всё, что не ваше</li>
+      <li><b>SHK — ментальный обзор (2 мин)</b> — что было, что понял, что нужно отпустить</li>
+      <li><b>Котодама «Рэй» (2 мин)</b> — возвращение к духовной основе</li>
+      <li><b>DCW — наполнение (2 мин)</b> — свет на ночь</li>
+      <li><b>Благодарность + DKM (2 мин)</b> — закрыть канал, поблагодарить</li>
+    </ol>
+  </div>
+
+  <div class="forecast">
+    <h4>🔮 Прогноз по Этапу 5 и далее</h4>
+    <p><span class="level-badge level-spiritual">Долгосрочные результаты (6–12+ месяцев)</span></p>
+    <ul>
+      <li><b>Постоянный канал:</b> энергия течёт даже без формальной практики — «фоновый режим»</li>
+      <li><b>Спонтанное исцеление:</b> руки «сами» ложатся туда, где нужно — себе и другим</li>
+      <li><b>Синхронистичность:</b> нужные люди, книги, ситуации появляются «случайно» и вовремя</li>
+      <li><b>Ясность решений:</b> выбор делается из состояния, а не из страха или логики</li>
+      <li><b>Энергетическая независимость:</b> меньше зависимость от внешних источников (стимуляторы, развлечения)</li>
+      <li><b>Творческий поток:</b> идеи, проекты, решения приходят «сверху», а не из ума</li>
+      <li><b>Состояние присутствия:</b> «здесь и сейчас» — не концепция, а реальность повседневной жизни</li>
+      <li><b>Мастерство:</b> символы, котодама и Куб работают как одно целое — без раздумий «что и как»</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ПРОГНОЗЫ =================== -->
+<div id="forecast" class="stage-card">
+  <h2>🔮 Сводная таблица прогнозов по периодам</h2>
+  
+  <table>
+    <tr>
+      <th>Уровень</th>
+      <th>1–2 месяца<br>(Этапы 1–2)</th>
+      <th>3–6 месяцев<br>(Этап 3)</th>
+      <th>6–12 месяцев<br>(Этапы 4–5)</th>
+    </tr>
+    <tr>
+      <td><b>Физический</b></td>
+      <td>Улучшение сна, тепло в ладонях, стабилизация давления, адаптация к потоку</td>
+      <td>Проработка хронических состояний по чакрам, гармония тела, энергия</td>
+      <td>Тело как инструмент, снижение потребности во сне, спонтанное исцеление</td>
+    </tr>
+    <tr>
+      <td><b>Эмоциональный</b></td>
+      <td>Всплески эмоций (выход подавленного), затем стабилизация, лёгкость</td>
+      <td>Уход фоновых страхов, прощение, доверие, «эмоциональный иммунитет»</td>
+      <td>Эмоции как волны, безусловное принятие себя, независимость</td>
+    </tr>
+    <tr>
+      <td><b>Ментальный</b></td>
+      <td>Ясность, меньше «шума», первые инсайты</td>
+      <td>Целостное мышление, охват всех уровней</td>
+      <td>Прозрачный ум, прямое знание, ответы до вопросов</td>
+    </tr>
+    <tr>
+      <td><b>Духовный</b></td>
+      <td>Ощущение канала, вибрационный резонанс котодама, визуализация Куба</td>
+      <td>Биджи «оживают» в чакрах, кристаллы как антенны, единая система</td>
+      <td>Живая связь с существами света, постоянный канал, состояние присутствия</td>
+    </tr>
+    <tr>
+      <td><b>Символы 5–6</b></td>
+      <td>Освоение DCW (наполнение) и DFS (очищение), базовая техника</td>
+      <td>Интеграция в чакровую работу, DCW по всем чакрам</td>
+      <td>DFS как «автоматический сброс», DCW как «фоновое наполнение»</td>
+    </tr>
+    <tr>
+      <td><b>Куб Метатрона</b></td>
+      <td>Визуализация, активация, связь с символами Рэйки</td>
+      <td>«Светящаяся» чакра, устойчивая визуализация</td>
+      <td>«Присутствие» и «голос», работа в фоновом режиме</td>
+    </tr>
+    <tr>
+      <td><b>Котодама</b></td>
+      <td>Шёпот, выдох, вибрация, 5 базовых слогов</td>
+      <td>Биджи чакр, резонанс с конкретными центрами</td>
+      <td>Звук как инструмент, «слово меняет реальность»</td>
+    </tr>
+  </table>
+
+  <div class="warning-box">
+    <h4>⚠️ Важные предупреждения</h4>
+    <ul>
+      <li><b>Кризисы очищения</b> — на любом этапе возможны обострения (физические, эмоциональные). Это нормально — выходит то, что мешает. Не подавлять, наблюдать, давать себе отдых.</li>
+      <li><b>DFS без DCW</b> — никогда не оставляйте поле «пустым» после отсечения. Всегда наполняйте.</li>
+      <li><b>Заземление</b> — после каждой практики. Незаземлённая энергия = головокружение, тревога, «улетание».</li>
+      <li><b>Регулярность важнее длительности</b> — 15 минут каждый день сильнее, чем 2 часа раз в неделю.</li>
+      <li><b>Не торопиться</b> — каждый этап открывается, когда предыдущий усвоен. Пропуск этапов = нестабильность.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- =================== ПРИНЦИПЫ =================== -->
+<div id="principles" class="stage-card">
+  <h2>🌟 10 ключевых принципов</h2>
+  
+  <table>
+    <tr><th>#</th><th>Принцип</th><th>Почему</th></tr>
+    <tr><td>1</td><td><b>Регулярность важнее длительности</b></td><td>Канал «прокачивается» ежедневной практикой, а не марафонами</td></tr>
+    <tr><td>2</td><td><b>DFS всегда с DCW</b></td><td>Отсекли — наполнили. Пустое поле заполняется чем попало</td></tr>
+    <tr><td>3</td><td><b>Заземление после каждой практики</b></td><td>Незаземлённая энергия = головокружение, тревога, «улетание»</td></tr>
+    <tr><td>4</td><td><b>DKM — ядро системы</b></td><td>Мастер-символ открывает канал, без него остальные работают слабее</td></tr>
+    <tr><td>5</td><td><b>CR — «включатель»</b></td><td>Творческая Сила «здесь и сейчас» — активирует всё остальное</td></tr>
+    <tr><td>6</td><td><b>Котодама — шёпотом, на выдохе</b></td><td>Сила в вибрации, не в громкости. Выдох — направление энергии</td></tr>
+    <tr><td>7</td><td><b>Куб Метатрона — рамка, не замена</b></td><td>Куб усиливает и структурирует энергию Рэйки, не заменяя её</td></tr>
+    <tr><td>8</td><td><b>Журнал практики</b></td><td>Записывайте ощущения, инсайты, кризисы. Позволяет видеть динамику</td></tr>
+    <tr><td>9</td><td><b>Не работать в утомлённом состоянии</b></td><td>Уставший канал = слабый поток. Лучше отдых, чем «пустая» практика</td></tr>
+    <tr><td>10</td><td><b>Доверять опыту, а не ожиданиям</b></td><td>У каждого свой темп. Сравнение с другими = потеря своего пути</td></tr>
+  </table>
+</div>
+</script>
+
+<div style="text-align:center; margin-top:40px; color:var(--muted); font-size:0.85em;">
+  <p>🌀 Практика Рэйки + Куб Метатрона · Мастерская ступень · 6 символов + котодама</p>
+  <p>Синтез на основе: «The Big Book of Reiki Symbols» (Хозак, Любек) и «Куб Метатрона» (Андрианова)</p>
+  <p>Таймер с фазами · Звуковые сигналы (Web Audio API) · Прогнозы по 7 уровням</p>
+</div>
+
+</body>
+</html>

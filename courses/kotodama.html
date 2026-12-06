@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Котодама — 5 недель по методике Атмы Ручиры</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.week-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.week-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.week-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.mp3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}
+.mp3-btn{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#1a3050;border:1px solid #2a4060;border-radius:8px;cursor:pointer;color:#e0e8f0;font-family:Georgia,serif;font-size:13px;text-align:left;transition:.2s}
+.mp3-btn:hover{background:#2a4060;border-color:#7eb8da}
+.mp3-btn.playing{background:rgba(126,184,218,0.15);border-color:#7eb8da}
+.mp3-btn .icon{width:24px;height:24px;border-radius:50%;background:#7eb8da;color:#0a1628;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.mp3-btn .label{flex:1;font-size:12px}
+.mp3-btn .status{font-size:10px;color:#6a9ab0;display:block;margin-top:2px}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>🎵 Котодама — 5 недель по методике Атмы Ручиры</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" onclick="showTab(event,'weeks')">📅 4 недели</button>
+<button class="tab-btn" onclick="showTab(event,'rules')">📖 3 правила</button>
+<button class="tab-btn" onclick="showTab(event,'mp3')">🎵 Аудио</button>
+<button class="tab-btn" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: 5 недель</h2>
+<p><b>Методика:</b> по образцу Атмы Ручиры («Биджа-Рэйки») — одна котодама в неделю, три уровня: вслух → шёпотом → беззвучно.</p>
+<p><b>Цель:</b> освоить 4 котодамы так, чтобы каждая «звучала» внутри без голоса.</p>
+<p><b>Ежедневно 15–20 минут:</b> центрирование в харе → каналы → Рэйки → котодама → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> не перескакивать. Одна котодама = одна неделя. Только когда чувствуешь вибрацию на всех трёх уровнях — переходи к следующей.
+</div>
+
+<h3>4 котодамы</h3>
+<table>
+<tr><th>Неделя</th><th>Котодама</th><th>Символ</th><th>Зона</th><th>Принцип</th></tr>
+<tr><td>1</td><td>Хо Ку Эй</td><td>Чо Ку Рей</td><td>Живот, солнечное сплетение</td><td>Сила</td></tr>
+<tr><td>2</td><td>Эй Эй Ки</td><td>Сей Хе Ки</td><td>Сердце, грудь</td><td>Гармония</td></tr>
+<tr><td>3</td><td>Ки Хо А Зэ Хо Нэ</td><td>Хон Ша Зэ Шо Нэн</td><td>Всё тело</td><td>Связь</td></tr>
+<tr><td>4</td><td>Ай Ко Йё</td><td>Дай Ко Мио</td><td>Макушка → позвоночник → копчик</td><td>Свет</td></tr>
+</table>
+
+<h3>Структура каждой недели</h3>
+<table>
+<tr><th>День</th><th>Уровень</th><th>Как</th><th>Время</th></tr>
+<tr><td>1–2</td><td>Вслух</td><td>Громко, низким резонирующим голосом</td><td>15–20 мин</td></tr>
+<tr><td>3–4</td><td>Шёпотом</td><td>Тихо, на выдохе</td><td>15 мин</td></tr>
+<tr><td>5–6</td><td>Беззвучно</td><td>Мысленно, про себя</td><td>10–15 мин</td></tr>
+<tr><td>7</td><td>Интеграция</td><td>Все три уровня подряд</td><td>20 мин</td></tr>
+</table>
+
+<h3>Неделя 0 — Настройка</h3>
+<p>Перед началом — вводная медитация «Настройка на Биджа-Рэйки» (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 Неделя 0 — Настройка</h2>
+<p>Вводная медитация по методике Атмы. Выполняется <b>один раз</b> перед началом работы с котодамами.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Руки удобно. Начинай петь биджу Рэйки. «Рэй» — визуализируй тор, обнимающий Вселенную. «Ки» — центр тора через всё тело.</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">20:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',1200)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',1200)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к неделе 1 — Хо Ку Эй.</div>
+</div>
+
+<!-- 4 НЕДЕЛИ -->
+<div id="weeks" class="tab-content">
+<h2>📅 4 недели — по одной котодаме</h2>
+<p>Каждая неделя: 2 дня вслух → 2 дня шёпотом → 2 дня беззвучно → 1 день интеграции.</p>
+
+<div class="week-card">
+<div class="week-title">Неделя 1 — Хо Ку Эй (Чо Ку Рей)</div>
+<div class="week-detail"><b>Смысл:</b> сила, активация. Зона — живот, солнечное сплетение.</div>
+<div class="week-detail"><b>Дни 1–2 (вслух):</b> «Хо-о-о Ку-у-у Э-э-й». 9 раз на выдохе. Низким голосом. Вибрация в животе. 15 мин.</div>
+<div class="week-detail"><b>Дни 3–4 (шёпотом):</b> То же, шёпотом. Ладонь на живот — чувствуй вибрацию через руку.</div>
+<div class="week-detail"><b>Дни 5–6 (беззвучно):</b> Мысленно. Живот «слышит».</div>
+<div class="week-detail"><b>День 7:</b> Все 3 уровня подряд. Запись.</div>
+<div class="timer-box"><div class="timer-display" id="t_w1">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w1',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w1')">⏸</button><button class="timer-btn" onclick="resetTimer('w1',900)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 2 — Эй Эй Ки (Сей Хе Ки)</div>
+<div class="week-detail"><b>Смысл:</b> гармония, эмоции. Зона — сердце, грудь.</div>
+<div class="week-detail"><b>Дни 1–2 (вслух):</b> «Э-э-й Э-э-й Ки-и-и». 9 раз. Вибрация в груди. 15 мин.</div>
+<div class="week-detail"><b>Дни 3–4 (шёпотом):</b> Шёпотом. Ладонь на сердце.</div>
+<div class="week-detail"><b>Дни 5–6 (беззвучно):</b> Мысленно. Сердце «слышит».</div>
+<div class="week-detail"><b>День 7:</b> Интеграция.</div>
+<div class="timer-box"><div class="timer-display" id="t_w2">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w2',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w2')">⏸</button><button class="timer-btn" onclick="resetTimer('w2',900)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 3 — Ки Хо А Зэ Хо Нэ (Хон Ша)</div>
+<div class="week-detail"><b>Смысл:</b> связь, пространство. Зона — всё тело, расширение.</div>
+<div class="week-detail"><b>Дни 1–2 (вслух):</b> «Ки Хо А Зэ Хо Нэ» — 9 раз. Медленно, на выдохе. 15 мин.</div>
+<div class="week-detail"><b>Дни 3–4 (шёпотом):</b> Шёпотом. Внимание на расширение.</div>
+<div class="week-detail"><b>Дни 5–6 (беззвучно):</b> Мысленно. Тело расширяется.</div>
+<div class="week-detail"><b>День 7:</b> Интеграция.</div>
+<div class="timer-box"><div class="timer-display" id="t_w3">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w3',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w3')">⏸</button><button class="timer-btn" onclick="resetTimer('w3',900)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 4 — Ай Ко Йё (Дай Ко Мио)</div>
+<div class="week-detail"><b>Смысл:</b> свет, духовный уровень. Зона — макушка → позвоночник → копчик.</div>
+<div class="week-detail"><b>Дни 1–2 (вслух):</b> «А-а-й Ко-о Йё-о». 9 раз. Низким голосом. Поток сверху вниз. 15 мин.</div>
+<div class="week-detail"><b>Дни 3–4 (шёпотом):</b> Шёпотом. Поток по позвоночнику.</div>
+<div class="week-detail"><b>Дни 5–6 (беззвучно):</b> Мысленно. Поток в фоне.</div>
+<div class="week-detail"><b>День 7:</b> Интеграция всех 4 котодам подряд.</div>
+<div class="timer-box"><div class="timer-display" id="t_w4">20:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w4',1200)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w4')">⏸</button><button class="timer-btn" onclick="resetTimer('w4',1200)">↺</button></div></div>
+</div>
+</div>
+
+<!-- 3 ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 3 правила для каждой котодамы</h2>
+<p>По методике Атмы Ручиры: любая котодама — это три компонента.</p>
+
+<h3>1. Правильная подача звуков</h3>
+<div class="note">
+<p>• <b>Хо Ку Эй:</b> «Хо» — в живот, «Ку» — переход, «Эй» — в живот.</p>
+<p>• <b>Эй Эй Ки:</b> «Эй» — в грудь, «Ки» — в сердце.</p>
+<p>• <b>Ки Хо А Зэ Хо Нэ:</b> каждый слог — на выдохе, мягко.</p>
+<p>• <b>Ай Ко Йё:</b> «Ай» — мягко, «Ко» — в нёбо, «Йё» — протяжно.</p>
+</div>
+
+<h3>2. Правильная визуализация</h3>
+<div class="note">
+<p>• <b>Хо Ку Эй:</b> свет в животе, солнечное сплетение раскрывается.</p>
+<p>• <b>Эй Эй Ки:</b> свет в груди, сердце раскрывается как цветок.</p>
+<p>• <b>Ки Хо А Зэ Хо Нэ:</b> тело расширяется за пределы кожи.</p>
+<p>• <b>Ай Ко Йё:</b> золотой поток сверху вниз по позвоночнику.</p>
+</div>
+
+<h3>3. Правильные ощущения в теле</h3>
+<div class="note">
+<p>• <b>Хо Ку Эй:</b> тепло, вибрация в животе.</p>
+<p>• <b>Эй Эй Ки:</b> тепло, раскрытие в груди.</p>
+<p>• <b>Ки Хо А Зэ Хо Нэ:</b> расширение, лёгкость.</p>
+<p>• <b>Ай Ко Йё:</b> поток по позвоночнику, свет в макушке.</p>
+</div>
+
+<h3>Общее для всех</h3>
+<div class="step"><span class="step-num">1.</span> Центрирование в харе (пупок) — 1–2 мин.</div>
+<div class="step"><span class="step-num">2.</span> Каналы: Земля (от ног) и Космос (от макушки).</div>
+<div class="step"><span class="step-num">3.</span> Призыв Рэйки. Свет сверху вниз.</div>
+<div class="step"><span class="step-num">4.</span> Нарисовать символ центром ладони. Дзюмон ×3.</div>
+<div class="step"><span class="step-num">5.</span> Котодама ×9 на выдохе.</div>
+<div class="step"><span class="step-num">6.</span> Тишина 30–40 сек. 1 слово + 1 мысль.</div>
+<div class="step"><span class="step-num">7.</span> Гассё, благодарность.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй громкость. Сила — в вибрации, не в объёме.</p>
+<p>• На выдохе — направление энергии.</p>
+<p>• Если вибрация «не идёт» — приложи ладонь к зоне.</p>
+<p>• На уровне «беззвучно» — не пытайся «услышать», просто позволь телу вспомнить.</p>
+</div>
+</div>
+
+<!-- АУДИО -->
+<div id="mp3" class="tab-content">
+<h2>🎵 Аудиозаписи</h2>
+<p>Все mp3 положи в <b>папку courses/</b> рядом с этим html.</p>
+<div class="mp3-grid">
+<button class="mp3-btn" data-src="kotodama1.mp3" onclick="toggleMp3(this)">
+<div class="icon">▶</div>
+<div class="label">Хо Ку Эй<span class="status">kotodama1.mp3</span></div>
+</button>
+<button class="mp3-btn" data-src="kotodama2.mp3" onclick="toggleMp3(this)">
+<div class="icon">▶</div>
+<div class="label">Эй Эй Ки<span class="status">kotodama2.mp3</span></div>
+</button>
+<button class="mp3-btn" data-src="kotodama3.mp3" onclick="toggleMp3(this)">
+<div class="icon">▶</div>
+<div class="label">Ки Хо А Зэ Хо Нэ<span class="status">kotodama3.mp3</span></div>
+</button>
+<button class="mp3-btn" data-src="kotodama4.mp3" onclick="toggleMp3(this)">
+<div class="icon">▶</div>
+<div class="label">Ай Ко Йё<span class="status">kotodama4.mp3</span></div>
+</button>
+</div>
+<div style="text-align:center;margin-top:15px">
+<button class="timer-btn" onclick="stopMp3()">⏸ Остановить всё</button>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по неделям</h2>
+
+<h3>Неделя 1 — Хо Ку Эй</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в животе, вибрация в солнечном сплетении. Голос «садится» в резонанс.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Прилив энергии. Меньше апатии.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ум «замолкает» на время пропевания.</td></tr>
+<tr><td><b>Духовный</b></td><td>Первое ощущение «звук звучит внутри».</td></tr>
+</table>
+
+<h3>Неделя 2 — Эй Эй Ки</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло, раскрытие в груди. Дыхание глубже.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Возможен выход подавленных эмоций. Не подавлять.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность. Меньше «шума».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с сердечным центром.</td></tr>
+</table>
+
+<h3>Неделя 3 — Ки Хо А Зэ Хо Нэ</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Расширение, лёгкость в теле.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Меньше реактивности.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Мысли реже. Внимание легче удерживать.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с пространством, «всё связано».</td></tr>
+</table>
+
+<h3>Неделя 4 — Ай Ко Йё</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Поток по позвоночнику, свет в макушке.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Глубокий покой. Тревога снижается.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ум «прозрачный».</td></tr>
+<tr><td><b>Духовный</b></td><td>Котодама работает как якорь. Можно «включать» вибрацию в любой момент.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если на неделе 3 беззвучный уровень «не идёт» — вернись к шёпоту. Это нормально.</div>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Символ нарисован + дзюмон ×3</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Котодама ×9</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Тишина 30 сек</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h7" onchange="saveHabits()"><label for="h7">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>Неделя (0–4):</b></p>
+<input type="text" id="diary_week" placeholder="1–4" oninput="saveDiary()">
+<p><b>Котодама:</b></p>
+<input type="text" id="diary_kotodama" placeholder="Хо Ку Эй / Эй Эй Ки / ..." oninput="saveDiary()">
+<p><b>Уровень (вслух / шёпот / беззвучно):</b></p>
+<input type="text" id="diary_level" placeholder="вслух" oninput="saveDiary()">
+<p><b>Вибрация (1–10):</b></p>
+<input type="text" id="diary_vibration" placeholder="Насколько ярко чувствовал" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+    stopMp3();
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+var currentMp3 = null;
+var currentMp3Btn = null;
+function toggleMp3(btn) {
+    var src = btn.getAttribute('data-src');
+    if (currentMp3Btn === btn && currentMp3) {
+        if (currentMp3.paused) { currentMp3.play(); btn.classList.add('playing'); btn.querySelector('.icon').textContent='⏸'; }
+        else { currentMp3.pause(); btn.classList.remove('playing'); btn.querySelector('.icon').textContent='▶'; }
+        return;
+    }
+    if (currentMp3) {
+        currentMp3.pause();
+        if (currentMp3Btn) { currentMp3Btn.classList.remove('playing'); currentMp3Btn.querySelector('.icon').textContent='▶'; }
+    }
+    currentMp3 = new Audio(src);
+    currentMp3Btn = btn;
+    currentMp3.onerror = function() {
+        btn.querySelector('.status').textContent = '⚠ ' + src + ' не найден';
+        btn.classList.remove('playing');
+        btn.querySelector('.icon').textContent='▶';
+    };
+    currentMp3.onended = function() { btn.classList.remove('playing'); btn.querySelector('.icon').textContent='▶'; };
+    currentMp3.play().then(function() {
+        btn.classList.add('playing'); btn.querySelector('.icon').textContent='⏸';
+    }).catch(function() {
+        btn.querySelector('.status').textContent = '⚠ не удалось запустить';
+    });
+}
+function stopMp3() {
+    if (currentMp3) { currentMp3.pause(); currentMp3.currentTime=0; }
+    if (currentMp3Btn) { currentMp3Btn.classList.remove('playing'); currentMp3Btn.querySelector('.icon').textContent='▶'; }
+    currentMp3 = null; currentMp3Btn = null;
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_kotodama_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_kotodama_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["week", "kotodama", "level", "vibration", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_kotodama_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["week", "kotodama", "level", "vibration", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_kotodama_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

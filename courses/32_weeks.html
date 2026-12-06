@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Интегральная практика Рэйки · 32 недели</title>
+<style>
+:root{
+  --bg:#0a0a12; --card:#14142a; --card2:#1a1a3a; --border:#2a2a4a;
+  --accent:#6c5ce7; --accent2:#a29bfe; --gold:#fdcb6e; --pink:#e84393;
+  --green:#00b894; --blue:#0984e3; --orange:#e17055; --text:#e0e0f0; --muted:#8888aa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6;padding:12px;max-width:1100px;margin:0 auto}
+h1{font-size:1.3em;text-align:center;margin:8px 0 4px;background:linear-gradient(90deg,var(--accent),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:1.1em;color:var(--accent2);margin:16px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+h3{font-size:1em;color:var(--gold);margin:12px 0 6px}
+h4{font-size:0.95em;color:var(--green);margin:8px 0 4px}
+p{margin:4px 0;font-size:0.9em}
+.muted{color:var(--muted);font-size:0.82em}
+.tab-bar{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.tab{padding:6px 14px;border-radius:8px 8px 0 0;background:var(--card);border:1px solid var(--border);border-bottom:none;cursor:pointer;font-size:0.85em;transition:.2s}
+.tab.active{background:var(--accent);color:#fff}
+.tab:hover{background:var(--card2)}
+.panel{display:none;background:var(--card);border:1px solid var(--border);border-radius:0 0 8px 8px;padding:12px}
+.panel.active{display:block}
+.week-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;margin:6px 0}
+.week-card h4{display:flex;justify-content:space-between;align-items:center}
+.week-num{background:var(--accent);color:#fff;padding:2px 8px;border-radius:6px;font-size:0.8em}
+.day-row{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;font-size:0.85em}
+.day-cell{background:#11112a;border:1px solid var(--border);border-radius:6px;padding:6px 8px;flex:1;min-width:280px}
+.day-cell strong{color:var(--gold)}
+.timer-link{display:inline-block;background:var(--accent);color:#fff;padding:1px 7px;border-radius:4px;font-size:0.78em;cursor:pointer;margin:1px 0}
+.timer-link:hover{background:var(--accent2)}
+.btn-back{display:inline-block;background:var(--card2);border:1px solid var(--border);color:var(--accent2);padding:4px 12px;border-radius:6px;cursor:pointer;font-size:0.82em;margin:4px 0}
+.btn-back:hover{background:var(--accent)}
+.timer-card{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;margin:6px 0}
+.timer-card h3{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.timer-badge{background:var(--green);color:#fff;padding:2px 8px;border-radius:6px;font-size:0.75em}
+.timer-display{font-size:2em;font-weight:bold;text-align:center;color:var(--accent2);margin:8px 0;font-variant-numeric:tabular-nums}
+.phase-name{text-align:center;font-size:1em;color:var(--gold);margin:4px 0;min-height:1.6em}
+.phase-name .bija-hl{background:var(--pink);color:#fff;padding:1px 6px;border-radius:4px}
+.progress-bar{width:100%;height:6px;background:#222244;border-radius:3px;overflow:hidden;margin:4px 0}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .5s}
+.btn-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.btn{padding:6px 16px;border-radius:8px;border:none;cursor:pointer;font-size:0.85em;transition:.2s}
+.btn-start{background:var(--green);color:#fff}.btn-start:hover{background:#00d9a6}
+.btn-pause{background:var(--orange);color:#fff}.btn-reset{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.chips{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+.chip{background:#22224a;border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:0.75em;color:var(--muted)}
+.chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip.bija{background:var(--pink);color:#fff;border-color:var(--pink)}
+.audio-section{margin:6px 0;padding:6px;border:1px dashed var(--border);border-radius:6px}
+.audio-section label{font-size:0.8em;color:var(--muted)}
+.audio-section input[type=file]{font-size:0.8em;margin:4px 0;width:100%}
+.dur-select{display:flex;gap:4px;justify-content:center;margin:4px 0}
+.dur-btn{padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:0.82em}
+.dur-btn.active{background:var(--accent);color:#fff}
+.instr-toggle{background:none;border:1px solid var(--border);color:var(--accent2);padding:3px 10px;border-radius:6px;cursor:pointer;font-size:0.8em;margin:4px 0}
+.instr-toggle:hover{background:var(--card2)}
+.instr-box{display:none;background:#0d0d20;border:1px solid var(--border);border-radius:6px;padding:10px;margin:4px 0;font-size:0.82em}
+.instr-box.show{display:block}
+.instr-box h4{color:var(--gold);margin:6px 0 4px}
+.instr-box ul{margin:4px 0 4px 16px}
+.instr-box li{margin:2px 0}
+.instr-box .bija-name{color:var(--pink);font-weight:bold}
+.stage-header{display:flex;align-items:center;gap:8px;margin:10px 0 6px}
+.stage-badge{background:linear-gradient(90deg,var(--accent),var(--gold));color:#fff;padding:4px 12px;border-radius:8px;font-size:0.85em;font-weight:bold}
+table{width:100%;border-collapse:collapse;margin:6px 0;font-size:0.82em}
+th,td{border:1px solid var(--border);padding:5px 7px;text-align:left}
+th{background:var(--card2);color:var(--accent2)}
+tr:nth-child(even){background:#11112a}
+.forecast h4{color:var(--green)}
+.forecast ul{margin:4px 0 4px 16px}
+.forecast li{margin:2px 0}
+.daily-sched{background:var(--card2);border:1px solid var(--border);border-radius:8px;padding:10px;margin:8px 0}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;font-size:0.78em;justify-content:center}
+.legend span{padding:2px 8px;border-radius:6px}
+</style>
+</head>
+<body>
+<a href="../index.html" style="position: fixed; top: 15px; left: 15px; background: rgba(20, 40, 64, 0.9); color: #7eb8da; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-family: sans-serif; font-size: 14px; z-index: 1000; border: 1px solid #2a4060;">← К чату</a>
+<h1>Интегральная практика Рэйки · 32 недели</h1>
+<p class="muted" style="text-align:center">6 символов · 4 котодамы Кэрэушу · 13 бидж Ручиры · Куб Метатрона · ЭПГ · йога · цигун · скорочтение</p>
+<div class="legend">
+  <span style="background:#2d2d5a">Рэйки</span>
+  <span style="background:#3a2a4a">Котодама</span>
+  <span style="background:#4a2a3a;color:#e88">Биджи</span>
+  <span style="background:#2a4a3a;color:#8c8">Куб/ЭПГ</span>
+  <span style="background:#4a4a2a;color:#aa8">Йога/цигун</span>
+  <span style="background:#2a3a4a;color:#88a">Память/скорочтение</span>
+  <span style="background:#3a3a2a;color:#aa8">ИИ-проект</span>
+  <span style="background:#4a2a2a;color:#a88">Бадди/усиления</span>
+</div>
+<div class="tab-bar">
+  <div class="tab active" onclick="showPanel('sched')">📅 Расписание</div>
+  <div class="tab" onclick="showPanel('timers')">⏱ Таймеры</div>
+  <div class="tab" onclick="showPanel('forecast')">📊 Прогнозы</div>
+</div>
+
+<div id="sched" class="panel active">
+
+<div class="daily-sched">
+<h3>Ежедневный распорядок</h3>
+<table>
+<tr><th>Время</th><th>Действие</th><th>Длит.</th></tr>
+<tr><td>5:50</td><td>Подъём</td><td>—</td></tr>
+<tr><td>5:55–6:15</td><td>🌅 Утренняя йога</td><td>20 мин</td></tr>
+<tr><td>6:15–6:45</td><td>🙏 Утренняя практика Рэйки <span class="muted">(меняется по этапам)</span></td><td>30 мин</td></tr>
+<tr><td>7:30</td><td>🚶 Выход на работу</td><td>—</td></tr>
+<tr><td>17:40</td><td>🏠 Дома</td><td>—</td></tr>
+<tr><td>17:50–18:10</td><td>🧘 Вечерний цигун</td><td>20 мин</td></tr>
+<tr><td>18:10–18:20</td><td>🧠 Таблицы Шульте 5×5, 7×7</td><td>10 мин</td></tr>
+<tr><td>18:20–18:40</td><td>📖 Скорочтение <span class="muted">(метроном, резюмирование)</span></td><td>20 мин</td></tr>
+<tr><td>18:40–19:10</td><td>🤖 ИИ-проект</td><td>30 мин</td></tr>
+<tr><td>19:10–19:40</td><td>🙏 Вечерняя практика Рэйки</td><td>30 мин</td></tr>
+<tr><td>22:00</td><td>😴 Отбой</td><td>—</td></tr>
+</table>
+<p class="muted">Дистанционные сеансы Бадди — 1–2 раза в неделю, вечером или в выходные</p>
+</div>
+
+<div class="stage-header" id="stage1">
+<span class="stage-badge">Этап 1 · Нед. 1–4</span>
+<span style="font-size:0.9em;color:var(--accent2)">Настройка и углубление</span></div>
+<p style="font-size:0.85em;margin:4px 0 8px;color:var(--muted)"><strong>Цель:</strong> Укрепить канал, откалибровать чувствительность, соединить символы Рэйки с Кубом Метатрона. Изучить биджи Ом и Аум.</p>
+<div class="week-card">
+<h4><span class="week-num">Нед. 1</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Настройка канала DKM+CR+SHK+HS <a class="timer-link" onclick="goTimer('t1')">▶ T1</a>
+ <span class="muted">(28 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: метроном 70, 2 фиксации
+<br>
+ИИ-проект
+<br>
+4 котодамы Кэрэушу <a class="timer-link" onclick="goTimer('t2')">▶ T2</a>
+ <span class="muted">(22 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 2</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Настройка канала <a class="timer-link" onclick="goTimer('t1')">▶ T1</a>
+ <span class="muted">(28 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: метроном 80, 3 фиксации
+<br>
+ИИ-проект
+<br>
+4 котодамы Кэрэушу <a class="timer-link" onclick="goTimer('t2')">▶ T2</a>
+ <span class="muted">(22 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 3</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Символы 5–6 DCW↔DFS <a class="timer-link" onclick="goTimer('t3')">▶ T3</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: метроном 85
+<br>
+ИИ-проект
+<br>
+Биджа Ом (урок 2) <a class="timer-link" onclick="goTimer('t5')">▶ T5</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 4</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Интеграция 6 символов с Кубом <a class="timer-link" onclick="goTimer('t4')">▶ T4</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: метроном 90, 3 фиксации
+<br>
+ИИ-проект
+<br>
+Биджа Аум (урок 3) <a class="timer-link" onclick="goTimer('t6')">▶ T6</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="stage-header" id="stage2">
+<span class="stage-badge">Этап 2 · Нед. 5–10</span>
+<span style="font-size:0.9em;color:var(--accent2)">Целительская практика</span></div>
+<p style="font-size:0.85em;margin:4px 0 8px;color:var(--muted)"><strong>Цель:</strong> Полные сеансы исцеления, дистанционные сеансы Бадди, усиления на svetreiki.ru. Изучить биджи Хум, Хаум, Хрих, Ам.</p>
+<div class="week-card">
+<h4><span class="week-num">Нед. 5</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Настройка канала + котодама <a class="timer-link" onclick="goTimer('t1')">▶ T1</a>
+ <span class="muted">(28 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: вертик. сканирование
+<br>
+ИИ-проект
+<br>
+Биджа Хум (урок 4) <a class="timer-link" onclick="goTimer('t9')">▶ T9</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 6</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Символы 5–6 + Куб <a class="timer-link" onclick="goTimer('t3')">▶ T3</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: диагонали м120
+<br>
+ИИ-проект
+<br>
+Биджа Хаум (урок 5) <a class="timer-link" onclick="goTimer('t10')">▶ T10</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 7</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Полный сеанс (само) <a class="timer-link" onclick="goTimer('t7')">▶ T7</a>
+ <span class="muted">(50 мин*)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: чтение с пониманием
+<br>
+ИИ-проект
+<br>
+Биджа Хрих (урок 6) <a class="timer-link" onclick="goTimer('t11')">▶ T11</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Усиление svetreiki.ru <a class="timer-link" onclick="goTimer('t13')">▶ T13</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 8</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Настройка канала <a class="timer-link" onclick="goTimer('t1')">▶ T1</a>
+ <span class="muted">(28 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: резюмирование
+<br>
+ИИ-проект
+<br>
+Биджа Ам (урок 7) <a class="timer-link" onclick="goTimer('t12')">▶ T12</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 2×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 9</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Символы 5–6 + Куб <a class="timer-link" onclick="goTimer('t3')">▶ T3</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: вертик. сканирование
+<br>
+ИИ-проект
+<br>
+Биджа Хум (повтор) <a class="timer-link" onclick="goTimer('t9')">▶ T9</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 2×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 10</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Полный сеанс (само) <a class="timer-link" onclick="goTimer('t7')">▶ T7</a>
+ <span class="muted">(50 мин*)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: итоговый тест нед. 10
+<br>
+ИИ-проект
+<br>
+Усиление svetreiki.ru <a class="timer-link" onclick="goTimer('t13')">▶ T13</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="stage-header" id="stage3">
+<span class="stage-badge">Этап 3 · Нед. 11–18</span>
+<span style="font-size:0.9em;color:var(--accent2)">Глубокая работа с чакрами</span></div>
+<p style="font-size:0.85em;margin:4px 0 8px;color:var(--muted)"><strong>Цель:</strong> Работа с 7 чакрами через символы, кристаллы, ЭПГ. Изучить биджи Аим, Бам, Шрим, Ум, Дум, Рам. Получить диплом Биджа-Рэйки.</p>
+<div class="week-card">
+<h4><span class="week-num">Нед. 11</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Муладхара <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: м90, 2 фиксации
+<br>
+ИИ-проект
+<br>
+Биджа Аим (урок 8) <a class="timer-link" onclick="goTimer('t15')">▶ T15</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 12</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Свадхистхана <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: чтение с пониманием
+<br>
+ИИ-проект
+<br>
+Биджа Бам (урок 9) <a class="timer-link" onclick="goTimer('t16')">▶ T16</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 13</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Манипура <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: резюмирование
+<br>
+ИИ-проект
+<br>
+Биджа Шрим (урок 10) <a class="timer-link" onclick="goTimer('t17')">▶ T17</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 14</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Анахата <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: вертик. сканирование
+<br>
+ИИ-проект
+<br>
+Биджа Ум (урок 11) <a class="timer-link" onclick="goTimer('t18')">▶ T18</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 15</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Вишуддха <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: м90
+<br>
+ИИ-проект
+<br>
+Биджа Дум (урок 12) <a class="timer-link" onclick="goTimer('t19')">▶ T19</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 16</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Аджна <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: итоговый тест нед. 16
+<br>
+ИИ-проект
+<br>
+Биджа Рам (урок 13) <a class="timer-link" onclick="goTimer('t20')">▶ T20</a>
+ <span class="muted">(15 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 17</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Работа с чакрой: Сахасрара <a class="timer-link" onclick="goTimer('t14')">▶ T14</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: чтение с пониманием
+<br>
+ИИ-проект
+<br>
+Мастер Биджа-Рэйки (урок 14) <a class="timer-link" onclick="goTimer('t21')">▶ T21</a>
+ <span class="muted">(20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 18</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Интеграция 7 чакр + DFS <a class="timer-link" onclick="goTimer('t4')">▶ T4</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: итоговый тест
+<br>
+ИИ-проект
+<br>
+📝 Диплом Биджа-Рэйки
+<br>
+Дистанция Бадди <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="stage-header" id="stage4">
+<span class="stage-badge">Этап 4 · Нед. 19–30</span>
+<span style="font-size:0.9em;color:var(--accent2)">Медитативная глубина</span></div>
+<p style="font-size:0.85em;margin:4px 0 8px;color:var(--muted)"><strong>Цель:</strong> Медитация лунного диска, Три Тайны, световые существа. Сеансы Биджа-Рэйки после диплома.</p>
+<div class="week-card">
+<h4><span class="week-num">Нед. 19</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Медитация лунного диска <a class="timer-link" onclick="goTimer('t22')">▶ T22</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Биджа Ом (повтор) <a class="timer-link" onclick="goTimer('t5')">▶ T5</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 20</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Три Тайны <a class="timer-link" onclick="goTimer('t23')">▶ T23</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Сеанс Биджа-Рэйки <a class="timer-link" onclick="goTimer('t24')">▶ T24</a>
+ <span class="muted">(40 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 21</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Медитация лунного диска <a class="timer-link" onclick="goTimer('t22')">▶ T22</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Световые существа + ЭПГ <a class="timer-link" onclick="goTimer('t25')">▶ T25</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 22</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Три Тайны <a class="timer-link" onclick="goTimer('t23')">▶ T23</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Сеанс Биджа-Рэйки <a class="timer-link" onclick="goTimer('t24')">▶ T24</a>
+ <span class="muted">(40 мин)</span>
+<br>
+Дистанция Бадди 2×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 23</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Медитация лунного диска <a class="timer-link" onclick="goTimer('t22')">▶ T22</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Биджа Рам (повтор) <a class="timer-link" onclick="goTimer('t20')">▶ T20</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 24</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Световые существа + ЭПГ <a class="timer-link" onclick="goTimer('t25')">▶ T25</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Сеанс Биджа-Рэйки <a class="timer-link" onclick="goTimer('t24')">▶ T24</a>
+ <span class="muted">(40 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 25</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Медитация лунного диска <a class="timer-link" onclick="goTimer('t22')">▶ T22</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Три Тайны <a class="timer-link" onclick="goTimer('t23')">▶ T23</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 26</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Интеграция 6 символов <a class="timer-link" onclick="goTimer('t4')">▶ T4</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Сеанс Биджа-Рэйки <a class="timer-link" onclick="goTimer('t24')">▶ T24</a>
+ <span class="muted">(40 мин)</span>
+<br>
+Дистанция Бадди 2×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 27</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Медитация лунного диска <a class="timer-link" onclick="goTimer('t22')">▶ T22</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Световые существа + ЭПГ <a class="timer-link" onclick="goTimer('t25')">▶ T25</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 28</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Три Тайны <a class="timer-link" onclick="goTimer('t23')">▶ T23</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Сеанс Биджа-Рэйки <a class="timer-link" onclick="goTimer('t24')">▶ T24</a>
+ <span class="muted">(40 мин)</span>
+<br>
+Усиление svetreiki.ru <a class="timer-link" onclick="goTimer('t13')">▶ T13</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 29</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Медитация лунного диска <a class="timer-link" onclick="goTimer('t22')">▶ T22</a>
+ <span class="muted">(25 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Биджа Хрих (повтор) <a class="timer-link" onclick="goTimer('t11')">▶ T11</a>
+ <span class="muted">(15 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 30</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Интеграция + ЭПГ <a class="timer-link" onclick="goTimer('t4')">▶ T4</a>
+ <span class="muted">(30 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Сеанс Биджа-Рэйки <a class="timer-link" onclick="goTimer('t24')">▶ T24</a>
+ <span class="muted">(40 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="stage-header" id="stage5">
+<span class="stage-badge">Этап 5 · Нед. 31+</span>
+<span style="font-size:0.9em;color:var(--accent2)">Интеграция</span></div>
+<p style="font-size:0.85em;margin:4px 0 8px;color:var(--muted)"><strong>Цель:</strong> Утренние и вечерние ритуалы по 10 минут. Практика становится образом жизни.</p>
+<div class="week-card">
+<h4><span class="week-num">Нед. 31</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Утренний ритуал <a class="timer-link" onclick="goTimer('t26')">▶ T26</a>
+ <span class="muted">(10 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Вечерний ритуал <a class="timer-link" onclick="goTimer('t27')">▶ T27</a>
+ <span class="muted">(10 мин)</span>
+<br>
+Дистанция Бадди 1×/нед <a class="timer-link" onclick="goTimer('t8')">▶ T8</a>
+ <span class="muted">(10–20 мин)</span>
+<br>
+</div>
+</div></div>
+<div class="week-card">
+<h4><span class="week-num">Нед. 32</span><span class="muted">Пн–Вс</span></h4>
+<div class="day-row">
+<div class="day-cell"><strong>🌅 Утро 5:50–7:30</strong><br>
+Утренняя йога
+<br>
+Утренний ритуал <a class="timer-link" onclick="goTimer('t26')">▶ T26</a>
+ <span class="muted">(10 мин)</span>
+<br>
+</div>
+<div class="day-cell"><strong>🌙 Вечер 17:40–22:00</strong><br>
+Цигун
+<br>
+Шульте 5×5, 7×7
+<br>
+Скорочтение: поддержание
+<br>
+ИИ-проект
+<br>
+Вечерний ритуал <a class="timer-link" onclick="goTimer('t27')">▶ T27</a>
+ <span class="muted">(10 мин)</span>
+<br>
+</div>
+</div></div>
+</div>
+<div id="timers" class="panel">
+<h2>⏱ Таймеры практик</h2>
+<p class="muted">27 таймеров — каждый с названием практики, фазами, инструкцией и поддержкой внешнего аудио</p>
+<div class="timer-card" id="card_t1">
+<h3>Настройка канала (DKM+CR+SHK+HS) <span class="timer-badge">T1</span></h3>
+<button class="btn-back" onclick="goStage('stage1')">← К расписанию · Этап 1</button>
+<div class="timer-display" id="disp_t1">28:00</div>
+<div class="phase-name" id="phase_t1">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t1" style="width:0%"></div></div>
+<div class="chips" id="chips_t1">
+<span class="chip" id="chip_t1_0">Заземление — ноги на пол, дыха... 3:00</span>
+<span class="chip" id="chip_t1_1">DKM в коронную чакру — нарисов... 5:00</span>
+<span class="chip" id="chip_t1_2">Сканирование CR — провести CR ... 5:00</span>
+<span class="chip" id="chip_t1_3">SHK на сердечном центре — мент... 4:00</span>
+<span class="chip" id="chip_t1_4">HS-мост — соединить с Кубом Ме... 4:00</span>
+<span class="chip bija" id="chip_t1_5">Котодама Хо Ку Эй × 9 — шёпот ... 4:00</span>
+<span class="chip" id="chip_t1_6">Закрытие + заземление — DKM, б... 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t1')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t1')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t1')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t1" onchange="loadAudio('t1')">
+<audio id="player_t1" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t1')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t1"><h4>Инструкция</h4><ul><li><strong>Поза:</strong> сидя, спина прямая, стопы на полу</li><li><strong>Дыхание:</strong> животом, вдох — живот поднимается, выдох — опускается</li><li><strong>Заземление:</strong> визуализируйте корни от стоп в центр Земли</li><li><strong>DKM:</strong> мысленно нарисуйте символ над головой, произнесите мантру 3 раза</li><li><strong>CR:</strong> проведите ладонями вдоль тела на расстоянии 5–10 см, ищите зоны тепла/холода</li><li><strong>SHK:</strong> положите руку на сердечный центр, почувствуйте покой</li><li><strong>HS:</strong> визуализируйте мост света от сердца к Кубу Метатрона над головой</li><li><strong>Котодама:</strong> произносите <span class='bija-name'>Хо Ку Эй</span> шёпотом на выдохе, 9 раз</li><li><strong>Закрытие:</strong> DKM, поблагодарите энергию, заземлитесь</li></ul></div>
+</div>
+<div class="timer-card" id="card_t2">
+<h3>4 котодамы Кэрэушу <span class="timer-badge">T2</span></h3>
+<button class="btn-back" onclick="goStage('stage1')">← К расписанию · Этап 1</button>
+<div class="timer-display" id="disp_t2">22:00</div>
+<div class="phase-name" id="phase_t2">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t2" style="width:0%"></div></div>
+<div class="chips" id="chips_t2">
+<span class="chip" id="chip_t2_0">Заземление + DKM 4:00</span>
+<span class="chip bija" id="chip_t2_1">Котодама Хо Ку Эй — концентрир... 3:00</span>
+<span class="chip bija" id="chip_t2_2">Котодама Эй Эй Ки — гармония, ... 3:00</span>
+<span class="chip bija" id="chip_t2_3">Котодама Хо А Зэй Хо Нэй — еди... 3:00</span>
+<span class="chip bija" id="chip_t2_4">Котодама Ай Ко Ё — духовная си... 3:00</span>
+<span class="chip" id="chip_t2_5">CR + котодама вместе — звук + ... 3:00</span>
+<span class="chip" id="chip_t2_6">Рисование энергопсихограммы 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t2')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t2')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t2')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t2" onchange="loadAudio('t2')">
+<audio id="player_t2" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t2')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t2"><h4>Инструкция</h4><ul><li><strong>Поза:</strong> сидя, ладони на коленях</li><li><strong>Дыхание:</strong> глубокое, в Хара (центр живота, уровень пупка)</li><li><strong>Котодама</strong> — «душа слова», произносится шёпотом на выдохе</li><li><strong>Хо Ку Эй</strong> — усиливает жизненную энергию, соответствует CR. Визуализируйте концентрацию света в ладонях</li><li><strong>Эй Эй Ки</strong> — развивает сострадание, SHK. Почувствуйте тепло в груди</li><li><strong>Хо А Зэй Хо Нэй</strong> — восстанавливает единство тела и сознания, HS. Визуализируйте связь головы и живота</li><li><strong>Ай Ко Ё</strong> — духовное пробуждение, DKM. Направьте внимание к макушке</li><li><strong>ЭПГ:</strong> после практики возьмите бумагу и нарисуйте то, что чувствуете — спонтанно, без обдумывания</li></ul></div>
+</div>
+<div class="timer-card" id="card_t3">
+<h3>Символы 5–6 (DCW ↔ DFS) <span class="timer-badge">T3</span></h3>
+<button class="btn-back" onclick="goStage('stage1')">← К расписанию · Этап 1</button>
+<div class="timer-display" id="disp_t3">25:00</div>
+<div class="phase-name" id="phase_t3">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t3" style="width:0%"></div></div>
+<div class="chips" id="chips_t3">
+<span class="chip" id="chip_t3_0">Заземление + DKM 4:00</span>
+<span class="chip" id="chip_t3_1">Даи-Чо-Ва — гармония, Инь 5:00</span>
+<span class="chip" id="chip_t3_2">Даи-Фа-Шу — сила, Ян 5:00</span>
+<span class="chip" id="chip_t3_3">DCW + DFS вместе — баланс Инь-... 4:00</span>
+<span class="chip" id="chip_t3_4">Куб Метатрона + DCW 4:00</span>
+<span class="chip" id="chip_t3_5">ЭПГ символов 5–6 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t3')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t3')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t3')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t3" onchange="loadAudio('t3')">
+<audio id="player_t3" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t3')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t3"><h4>Инструкция</h4><ul><li><strong>Даи-Чо-Ва (DCW):</strong> символ Инь — Великая Гармония. Нарисуйте мысленно, произнесите мантру. Визуализируйте баланс, резонанс между чакрами</li><li><strong>Даи-Фа-Шу (DFS):</strong> символ Ян — Великое Разделение. Отсекает негатив, снимает привязки. Используйте осторожно</li><li><strong>Важно:</strong> после DFS всегда применяйте DCW для восстановления баланса</li><li><strong>Куб + DCW:</strong> визуализируйте Куб Метатрона, вращающийся вокруг тела, энергия Куба проходит через DCW</li><li><strong>ЭПГ:</strong> нарисуйте каждый символ отдельно — как вы его ощущаете</li></ul></div>
+</div>
+<div class="timer-card" id="card_t4">
+<h3>Интеграция 6 символов с Кубом <span class="timer-badge">T4</span></h3>
+<button class="btn-back" onclick="goStage('stage1')">← К расписанию · Этап 1</button>
+<div class="timer-display" id="disp_t4">30:00</div>
+<div class="phase-name" id="phase_t4">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t4" style="width:0%"></div></div>
+<div class="chips" id="chips_t4">
+<span class="chip" id="chip_t4_0">Заземление 3:00</span>
+<span class="chip" id="chip_t4_1">CR + Куб — активация 4:00</span>
+<span class="chip" id="chip_t4_2">SHK + Куб — ментальное исцелен... 4:00</span>
+<span class="chip" id="chip_t4_3">HS + Куб — мост 4:00</span>
+<span class="chip" id="chip_t4_4">DKM + Куб — мастер-символ 4:00</span>
+<span class="chip" id="chip_t4_5">DCW + DFS + Куб 5:00</span>
+<span class="chip" id="chip_t4_6">Котодама + все символы 3:00</span>
+<span class="chip" id="chip_t4_7">ЭПГ всей системы 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t4')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t4')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t4')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t4" onchange="loadAudio('t4')">
+<audio id="player_t4" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t4')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t4"><h4>Инструкция</h4><ul><li>Поочерёдно активируйте каждый символ, накладывая на него Куб Метатрона</li><li><strong>CR + Куб:</strong> вращающийся Куб на каждой чакре</li><li><strong>SHK + Куб:</strong> Куб на 3-й и 4-й чакрах, ментальное исцеление</li><li><strong>HS + Куб:</strong> Куб как мост между точками</li><li><strong>DKM + Куб:</strong> Куб в коронной чакре — лунный диск</li><li><strong>DCW + DFS + Куб:</strong> баланс Инь-Ян через геометрию</li><li><strong>ЭПГ:</strong> нарисуйте интегрированное состояние всей системы</li></ul></div>
+</div>
+<div class="timer-card" id="card_t5">
+<h3>Биджа Ом (урок 2) <span class="timer-badge">T5</span></h3>
+<button class="btn-back" onclick="goStage('stage1')">← К расписанию · Этап 1</button>
+<div class="timer-display" id="disp_t5">15:00</div>
+<div class="phase-name" id="phase_t5">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t5" style="width:0%"></div></div>
+<div class="chips" id="chips_t5">
+<span class="chip" id="chip_t5_0">Настройка: ладонь на пупок, ды... 2:00</span>
+<span class="chip" id="chip_t5_1">Земной канал + космический кан... 1:30</span>
+<span class="chip bija" id="chip_t5_2">Пропевание «о» → вибрация в жи... 4:00</span>
+<span class="chip bija" id="chip_t5_3">Пропевание «м» → вибрация в го... 4:00</span>
+<span class="chip" id="chip_t5_4">Остановка — позволить замыслу ... 2:00</span>
+<span class="chip" id="chip_t5_5">Наблюдение состояния 1:00</span>
+<span class="chip" id="chip_t5_6">Закрытие — потягушка 0:30</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t5')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t5')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t5')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t5" onchange="loadAudio('t5')">
+<audio id="player_t5" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t5')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t5"><h4>Биджа Ом — инструкция</h4><h4>Звук</h4><ul><li><strong>«о»</strong> — направьте вибрацию в центр живота (хара). Пропевайте глубоким резонансом, нёбо — свод храма</li><li><strong>«м»</strong> — вибрация от живота поднимается в голову. Губы сомкнуты, язык «ложечкой», не касаясь нёба. Протяжно мычите</li></ul><h4>Визуализация</h4><ul><li>«о»: хара на уровне пупка, душа наполняет тело энергией просветления</li><li>«м»: волна энергии поднимается в голову, космический канал распахивается</li></ul><h4>Ощущения</h4><ul><li>«о»: живот наполняется лёгкостью, тихое спокойное счастье</li><li>«м»: волна от живота в голову, состояние просветления</li></ul><p class='muted'>Можно петь на одном дыхании или разделить: вдох → «о», вдох → «м»</p></div>
+</div>
+<div class="timer-card" id="card_t6">
+<h3>Биджа Аум (урок 3) <span class="timer-badge">T6</span></h3>
+<button class="btn-back" onclick="goStage('stage1')">← К расписанию · Этап 1</button>
+<div class="timer-display" id="disp_t6">15:00</div>
+<div class="phase-name" id="phase_t6">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t6" style="width:0%"></div></div>
+<div class="chips" id="chips_t6">
+<span class="chip" id="chip_t6_0">Настройка: дыхание харой, кана... 2:00</span>
+<span class="chip bija" id="chip_t6_1">«а» — свободно в пространство,... 3:20</span>
+<span class="chip bija" id="chip_t6_2">«у» — переходный, затягивание ... 1:40</span>
+<span class="chip bija" id="chip_t6_3">«м» — в нёбо, вибрация в голов... 4:00</span>
+<span class="chip" id="chip_t6_4">Остановка 2:00</span>
+<span class="chip" id="chip_t6_5">Наблюдение, закрытие 2:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t6')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t6')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t6')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t6" onchange="loadAudio('t6')">
+<audio id="player_t6" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t6')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t6"><h4>Биджа Аум — инструкция</h4><h4>Звук</h4><ul><li><strong>«а»</strong> — свободно и протяжно, выпускаете в пространство</li><li><strong>«у»</strong> — переходный, долго не поёте, перестраиваете артикуляцию</li><li><strong>«м»</strong> — долго и протяжно, направляете в нёбо</li></ul><h4>Визуализация</h4><ul><li>«а»: вибрация обнимает Вселенную, объединение с Брахмой, Сарасвати, Шивой</li><li>«у»: затягиваете энергии триады в голову</li><li>«м»: энергия триады вибрирует в голове, божественная сущность</li></ul><h4>Ощущения</h4><ul><li>«а»: энергетика сливается со Вселенной</li><li>«у»: Вселенная входит в нас</li><li>«м»: «я — ребёнок богов и будущий бог»</li></ul><p class='muted'>Можно делить: А-ум, Ау-м, или три слога</p></div>
+</div>
+<div class="timer-card" id="card_t7">
+<h3>Полный сеанс исцеления <span class="timer-badge">T7</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="timer-display" id="disp_t7">50:00</div>
+<div class="phase-name" id="phase_t7">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t7" style="width:0%"></div></div>
+<div class="chips" id="chips_t7">
+<span class="chip" id="chip_t7_0">ЭПГ-диагностика до сеанса 3:00</span>
+<span class="chip" id="chip_t7_1">Подготовка пространства + зазе... 4:00</span>
+<span class="chip" id="chip_t7_2">DKM активация канала 3:00</span>
+<span class="chip" id="chip_t7_3">Сканирование тела CR — блоки 4:00</span>
+<span class="chip" id="chip_t7_4">Лечение SHK + HS 12:00</span>
+<span class="chip" id="chip_t7_5">DCW гармонизация 5:00</span>
+<span class="chip" id="chip_t7_6">DFS отсечение 4:00</span>
+<span class="chip" id="chip_t7_7">Закрытие DKM + благодарность 3:00</span>
+<span class="chip" id="chip_t7_8">ЭПГ после сеанса 3:00</span>
+<span class="chip" id="chip_t7_9">Заземление + отдых 4:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t7')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t7')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t7')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t7" onchange="loadAudio('t7')">
+<audio id="player_t7" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t7')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t7"><h4>Полный сеанс — инструкция</h4><ul><li><strong>До сеанса:</strong> нарисуйте ЭПГ — спонтанный рисунок вашего состояния</li><li><strong>CR в комнате:</strong> мысленно нарисуйте CR в углах пространства</li><li><strong>DKM:</strong> активируйте канал — символ над головой, мантра 3×</li><li><strong>Сканирование:</strong> ладони на расстоянии 5–10 см от тела, ищите зоны тепла/холода/покалывания</li><li><strong>SHK:</strong> на эмоциональные блоки, SHK + мантра, держите до ощущения расслабления</li><li><strong>HS:</strong> дистанционный мост — если работаете с прошлым/будущим</li><li><strong>DCW:</strong> выровнять поле, гармонизация</li><li><strong>DFS:</strong> убрать остаточный негатив, осторожно</li><li><strong>После:</strong> ЭПГ-сравнение, заземление, отдых 5 мин</li></ul></div>
+</div>
+<div class="timer-card" id="card_t8">
+<h3>Дистанция Бадди (10/15/20 мин) <span class="timer-badge">T8</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="dur-select">
+<button class="dur-btn active" onclick="setDur('t8',10)">10 мин</button>
+<button class="dur-btn" onclick="setDur('t8',15)">15 мин</button>
+<button class="dur-btn" onclick="setDur('t8',20)">20 мин</button>
+</div>
+<div class="timer-display" id="disp_t8">10:00</div>
+<div class="phase-name" id="phase_t8">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t8" style="width:0%"></div></div>
+<div class="chips" id="chips_t8">
+<span class="chip" id="chip_t8_0">ЭПГ-диагностика получателя 1:00</span>
+<span class="chip" id="chip_t8_1">HS-мост — соединение с Бадди 1:00</span>
+<span class="chip" id="chip_t8_2">Куб Метатрона над получателем 1:00</span>
+<span class="chip" id="chip_t8_3">CR + SHK через мост 4:00</span>
+<span class="chip" id="chip_t8_4">DCW гармонизация 1:00</span>
+<span class="chip" id="chip_t8_5">DFS очистка 0:30</span>
+<span class="chip" id="chip_t8_6">Закрытие + ЭПГ после 1:30</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t8')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t8')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t8')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t8" onchange="loadAudio('t8')">
+<audio id="player_t8" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t8')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t8"><h4>Дистанционный сеанс Бадди — инструкция</h4><ul><li><strong>Выберите длительность:</strong> 10, 15 или 20 минут — фазы пересчитаются автоматически</li><li><strong>HS-мост:</strong> нарисуйте HS, произнесите мантру, визуализируйте получателя на расстоянии</li><li><strong>Куб:</strong> поместите Куб Метатрона над получателем</li><li><strong>CR + SHK:</strong> направляйте энергию через мост, ладонями вперёд</li><li><strong>DCW:</strong> гармонизация поля получателя</li><li><strong>DFS:</strong> лёгкое отсечение негатива</li><li><strong>Закрытие:</strong> поблагодарите, разорвите HS-мост, заземлитесь</li><li><strong>ЭПГ:</strong> нарисуйте состояние получателя до и после</li></ul></div>
+</div>
+<div class="timer-card" id="card_t9">
+<h3>Биджа Хум (урок 4) <span class="timer-badge">T9</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="timer-display" id="disp_t9">15:00</div>
+<div class="phase-name" id="phase_t9">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t9" style="width:0%"></div></div>
+<div class="chips" id="chips_t9">
+<span class="chip" id="chip_t9_0">Настройка: дыхание харой, кана... 2:00</span>
+<span class="chip bija" id="chip_t9_1">«ху» — очищение от негатива 5:00</span>
+<span class="chip bija" id="chip_t9_2">«м» — покой, умиротворение 5:00</span>
+<span class="chip" id="chip_t9_3">Остановка, наблюдение, закрыти... 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t9')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t9')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t9')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t9" onchange="loadAudio('t9')">
+<audio id="player_t9" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t9')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t9"><h4>Биджа Хум — инструкция</h4><h4>Звук</h4><ul><li><strong>«ху»</strong> — нельзя разделять х и у. Звук идёт из живота через грудь, очищает от негатива</li><li><strong>«м»</strong> — покой в голове, умиротворение</li></ul><h4>Визуализация</h4><ul><li>«ху»: накопленный негатив собирается и выводится из тела</li><li>«м»: голова наполняется покоем</li></ul><h4>Ощущения</h4><ul><li>«ху»: вибрация стряхивает напряжение с тела</li><li>«м»: внутренний покой и умиротворение</li></ul></div>
+</div>
+<div class="timer-card" id="card_t10">
+<h3>Биджа Хаум (урок 5) <span class="timer-badge">T10</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="timer-display" id="disp_t10">15:00</div>
+<div class="phase-name" id="phase_t10">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t10" style="width:0%"></div></div>
+<div class="chips" id="chips_t10">
+<span class="chip" id="chip_t10_0">Настройка: дыхание харой, кана... 2:00</span>
+<span class="chip bija" id="chip_t10_1">«ха» — громко, от сердца, радо... 5:00</span>
+<span class="chip bija" id="chip_t10_2">«ум» — мягко, в голову 5:00</span>
+<span class="chip" id="chip_t10_3">Остановка, наблюдение, закрыти... 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t10')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t10')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t10')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t10" onchange="loadAudio('t10')">
+<audio id="player_t10" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t10')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t10"><h4>Биджа Хаум — инструкция</h4><h4>Звук</h4><ul><li><strong>«ха»</strong> — гордо поднимая подбородок, как смех. Громко, от сердца. Грудная клетка вибрирует</li><li><strong>«ум»</strong> — мягко и протяжно, опуская подбородок. Как в Аум</li></ul><h4>Визуализация</h4><ul><li>«ха»: выплёскиваете радость во Вселенную, Вселенная смеётся с вами</li><li>«ум»: затягиваете ответ Вселенной в себя</li></ul><h4>Ощущения</h4><ul><li>«ха»: наполняете Вселенную позитивом, нет границ</li><li>«ум»: возвращаетесь в свой центр, вы — ось Вселенной</li></ul><p class='muted'>Делить только на «ха» и «ум»</p></div>
+</div>
+<div class="timer-card" id="card_t11">
+<h3>Биджа Хрих (урок 6) <span class="timer-badge">T11</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="timer-display" id="disp_t11">15:00</div>
+<div class="phase-name" id="phase_t11">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t11" style="width:0%"></div></div>
+<div class="chips" id="chips_t11">
+<span class="chip" id="chip_t11_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t11_1">«хр» — одновременно х и р, стр... 4:40</span>
+<span class="chip bija" id="chip_t11_2">«и» — в нёбо, струйка к темечк... 3:20</span>
+<span class="chip bija" id="chip_t11_3">«х» — свободный выдох, Сукхава... 3:20</span>
+<span class="chip" id="chip_t11_4">Остановка, закрытие 1:40</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t11')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t11')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t11')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t11" onchange="loadAudio('t11')">
+<audio id="player_t11" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t11')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t11"><h4>Биджа Хрих — инструкция</h4><h4>Звук</h4><ul><li><strong>«хр»</strong> — одновременно: задняя часть языка к твёрдому нёбу (х), кончик к нёбу за зубами (р)</li><li><strong>«и»</strong> — в центр нёба, к области за глазами и темечку</li><li><strong>«х»</strong> — свободный выдох, без голосовых связок</li></ul><h4>Визуализация</h4><ul><li>«хр»: вибрация стряхивает напряжения, заряжает силой</li><li>«и»: струйка от нёба к темечку, блаженство Земель Сукхавати</li><li>«х»: перенос в Земли Сукхавати — покой, радость, любовь</li></ul><p class='muted'>Можно делить: хр-и-х или хри-х или хр-их</p></div>
+</div>
+<div class="timer-card" id="card_t12">
+<h3>Биджа Ам (урок 7) <span class="timer-badge">T12</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="timer-display" id="disp_t12">15:00</div>
+<div class="phase-name" id="phase_t12">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t12" style="width:0%"></div></div>
+<div class="chips" id="chips_t12">
+<span class="chip" id="chip_t12_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t12_1">«а» — свободно вовне, Брахма 5:00</span>
+<span class="chip bija" id="chip_t12_2">«м» — долго, сознание = Вселен... 5:00</span>
+<span class="chip" id="chip_t12_3">Остановка, закрытие 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t12')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t12')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t12')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t12" onchange="loadAudio('t12')">
+<audio id="player_t12" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t12')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t12"><h4>Биджа Ам — инструкция</h4><h4>Звук</h4><ul><li><strong>«а»</strong> — свободно выпускаете вибрацию вовне</li><li><strong>«м»</strong> — долго и протяжно мычите</li></ul><h4>Визуализация</h4><ul><li>«а»: стираются границы между вами и Вселенной, воссоединение с Брахмой</li><li>«м»: сознание расширяется до Вселенной, сливание с Брахмой</li></ul><h4>Ощущения</h4><ul><li>«а»: вибрация исходит от всего тела равномерно во все стороны</li><li>«м»: вибрация в голове, выходит за пределы тела, объединяет со Вселенной</li></ul></div>
+</div>
+<div class="timer-card" id="card_t13">
+<h3>Дистанционная настройка svetreiki.ru <span class="timer-badge">T13</span></h3>
+<button class="btn-back" onclick="goStage('stage2')">← К расписанию · Этап 2</button>
+<div class="timer-display" id="disp_t13">15:00</div>
+<div class="phase-name" id="phase_t13">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t13" style="width:0%"></div></div>
+<div class="chips" id="chips_t13">
+<span class="chip" id="chip_t13_0">Подготовка — спокойная поза, д... 2:00</span>
+<span class="chip" id="chip_t13_1">Призыв настройки — открыть кан... 3:00</span>
+<span class="chip" id="chip_t13_2">Приём настройки — наблюдать ощ... 7:00</span>
+<span class="chip" id="chip_t13_3">Интеграция — DKM, благодарност... 2:00</span>
+<span class="chip" id="chip_t13_4">Заземление 1:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t13')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t13')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t13')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t13" onchange="loadAudio('t13')">
+<audio id="player_t13" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t13')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t13"><h4>Дистанционная настройка — инструкция</h4><ul><li>Сядьте или лягте в спокойной позе</li><li>Закройте глаза, дышите животом</li><li>Мысленно откройте канал для приёма настройки</li><li>Во время приёма — просто наблюдайте ощущения: тепло, покалывание, вибрация, эмоции</li><li>Не пытайтесь контролировать — позвольте процессу идти</li><li>После — DKM, благодарность, заземление</li></ul></div>
+</div>
+<div class="timer-card" id="card_t14">
+<h3>Работа с чакрой <span class="timer-badge">T14</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t14">15:00</div>
+<div class="phase-name" id="phase_t14">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t14" style="width:0%"></div></div>
+<div class="chips" id="chips_t14">
+<span class="chip" id="chip_t14_0">Заземление + DKM 2:00</span>
+<span class="chip bija" id="chip_t14_1">Биджа-мантра чакры × 9 2:00</span>
+<span class="chip" id="chip_t14_2">Символ Рэйки на чакру 3:00</span>
+<span class="chip" id="chip_t14_3">Кристалл + визуализация Куба н... 3:00</span>
+<span class="chip" id="chip_t14_4">Котодама + аффирмация 2:00</span>
+<span class="chip" id="chip_t14_5">ЭПГ чакры 2:00</span>
+<span class="chip" id="chip_t14_6">Закрытие + заземление 1:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t14')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t14')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t14')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t14" onchange="loadAudio('t14')">
+<audio id="player_t14" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t14')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t14"><h4>Работа с чакрой — инструкция</h4><h4>Таблица чакр</h4><table><tr><th>Чакра</th><th>Биджа</th><th>Символ</th><th>Кристалл</th><th>Аффирмация</th></tr><tr><td>Муладхара</td><td>ЛАМ</td><td>CR</td><td>Гематит</td><td>Я в безопасности</td></tr><tr><td>Свадхистхана</td><td>ВАМ</td><td>SHK</td><td>Карнеол</td><td>Я творю с радостью</td></tr><tr><td>Манипура</td><td>РАМ</td><td>DKM</td><td>Цитрин</td><td>Я силён и уверен</td></tr><tr><td>Анахата</td><td>ЯМ</td><td>DCW</td><td>Роз. кварц</td><td>Я люблю и принимаю</td></tr><tr><td>Вишуддха</td><td>ХАМ</td><td>HS</td><td>Содалит</td><td>Я говорю свою истину</td></tr><tr><td>Аджна</td><td>ОМ</td><td>DKM</td><td>Аметист</td><td>Я вижу ясно</td></tr><tr><td>Сахасрара</td><td>АУМ</td><td>DKM+DFS</td><td>Гор. хрусталь</td><td>Я един с Божественным</td></tr></table><ul><li>Одна чакра в неделю, 7 недель. На 8-й — интеграция всех</li><li><strong>Биджа:</strong> пропевайте или произносите 9 раз</li><li><strong>Символ:</strong> нарисуйте на чакре, активируйте мантрой</li><li><strong>Кристалл:</strong> визуализируйте кристалл на чакре, активируйте светом Куба</li><li><strong>Котодама:</strong> выберите из 4 котодам Кэрэушу по соответствию</li><li><strong>ЭПГ:</strong> нарисуйте состояние чакры после работы</li></ul></div>
+</div>
+<div class="timer-card" id="card_t15">
+<h3>Биджа Аим (урок 8) <span class="timer-badge">T15</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t15">15:00</div>
+<div class="phase-name" id="phase_t15">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t15" style="width:0%"></div></div>
+<div class="chips" id="chips_t15">
+<span class="chip" id="chip_t15_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t15_1">«а» — приподнять голову, вовне... 4:00</span>
+<span class="chip bija" id="chip_t15_2">«и» — приопустить голову, в нё... 4:00</span>
+<span class="chip bija" id="chip_t15_3">«м» — по всей голове 3:00</span>
+<span class="chip" id="chip_t15_4">Остановка, закрытие 2:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t15')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t15')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t15')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t15" onchange="loadAudio('t15')">
+<audio id="player_t15" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t15')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t15"><h4>Биджа Аим — инструкция</h4><h4>Звук</h4><ul><li><strong>«а»</strong> — приподнимите голову, отпустите вибрацию вовне</li><li><strong>«и»</strong> — приопустите голову, направьте в нёбо, струйка между нёбом и макушкой</li><li><strong>«м»</strong> — распространите по всей голове</li></ul><h4>Визуализация</h4><ul><li>«а»: раскрываетесь Вселенной, Сарасвати обнимает вас</li><li>«и»: вы — центр Вселенной, струйка к макушке, потоки любви</li><li>«м»: стираются границы между вашим сознанием и Вселенной</li></ul><h4>Ощущения</h4><ul><li>«а»: нега и истома от Сарасвати</li><li>«и»: расслабление, накопление жизненных сил</li><li>«м»: забытьё, полное расслабление, доверие Сарасвати</li></ul></div>
+</div>
+<div class="timer-card" id="card_t16">
+<h3>Биджа Бам (урок 9) <span class="timer-badge">T16</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t16">15:00</div>
+<div class="phase-name" id="phase_t16">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t16" style="width:0%"></div></div>
+<div class="chips" id="chips_t16">
+<span class="chip" id="chip_t16_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t16_1">«б» — накопить, собрать чувств... 3:20</span>
+<span class="chip bija" id="chip_t16_2">«а» — отпустить, высвободить 3:20</span>
+<span class="chip bija" id="chip_t16_3">«м» — расслабление, умиротворе... 4:00</span>
+<span class="chip" id="chip_t16_4">Остановка, закрытие 2:20</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t16')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t16')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t16')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t16" onchange="loadAudio('t16')">
+<audio id="player_t16" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t16')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t16"><h4>Биджа Бам — инструкция</h4><p>Произносите, а не пропеваете. Делите только на «ба» и «м».</p><h4>Звук</h4><ul><li><strong>«б»</strong> — накапливаете энергию, набираете воздух</li><li><strong>«а»</strong> — отпускаете пружину, звук свободно выходит</li><li><strong>«м»</strong> — вибрация по всей голове</li></ul><h4>Визуализация</h4><ul><li>«б»: чувства собираются в пружинку</li><li>«а»: высвобождаете чувства — даёте себе право чувствовать</li><li>«м»: психика затихает, умиротворение</li></ul><h4>Ощущения</h4><ul><li>«б»: тонус, направленная энергия</li><li>«а»: накопленная сила находит выражение</li><li>«м»: расслабленное, удовлетворённое сознание</li></ul><p class='muted'>Перед практикой выберите лёгкую раздражающую ситуацию для проработки</p></div>
+</div>
+<div class="timer-card" id="card_t17">
+<h3>Биджа Шрим (урок 10) <span class="timer-badge">T17</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t17">15:00</div>
+<div class="phase-name" id="phase_t17">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t17" style="width:0%"></div></div>
+<div class="chips" id="chips_t17">
+<span class="chip" id="chip_t17_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t17_1">«ш» — глубокий, к нёбу, космич... 3:20</span>
+<span class="chip bija" id="chip_t17_2">«ри» — касание языка, в нёбо, ... 3:20</span>
+<span class="chip bija" id="chip_t17_3">«м» — долго, по всей голове 4:20</span>
+<span class="chip" id="chip_t17_4">Остановка, закрытие 2:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t17')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t17')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t17')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t17" onchange="loadAudio('t17')">
+<audio id="player_t17" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t17')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t17"><h4>Биджа Шрим — инструкция</h4><h4>Звук</h4><ul><li><strong>«ш»</strong> — глубокий, кончик языка к центру твёрдого нёба</li><li><strong>«р»</strong> — одно касание языка</li><li><strong>«и»</strong> — в центр нёба, струйка к темечку</li><li><strong>«м»</strong> — долго, вибрации по всей голове</li></ul><h4>Визуализация</h4><ul><li>«ш»: шуршание космических вод, растворение в них</li><li>«ри»: река жизни несёт вас</li><li>«м»: расслабление в космических водах, river of life</li></ul></div>
+</div>
+<div class="timer-card" id="card_t18">
+<h3>Биджа Ум (урок 11) <span class="timer-badge">T18</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t18">15:00</div>
+<div class="phase-name" id="phase_t18">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t18" style="width:0%"></div></div>
+<div class="chips" id="chips_t18">
+<span class="chip" id="chip_t18_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t18_1">«у» — в лобные доли, полуносов... 5:00</span>
+<span class="chip bija" id="chip_t18_2">«м» — по всей голове, нежность 5:00</span>
+<span class="chip" id="chip_t18_3">Остановка, закрытие 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t18')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t18')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t18')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t18" onchange="loadAudio('t18')">
+<audio id="player_t18" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t18')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t18"><h4>Биджа Ум — инструкция</h4><h4>Звук</h4><ul><li><strong>«у»</strong> — направьте в лобные доли. Вибрация через губы И через нос (как «му-му», а не «ку-ку»). Мягкое нёбо перекрывает дыхательные пути</li><li><strong>«м»</strong> — по всей голове</li></ul><h4>Визуализация</h4><ul><li>«у»: лобные доли чистые и гармоничные</li><li>«м»: чувства и мысли расслабляются, психика затихает</li></ul><h4>Ощущения</h4><ul><li>«у»: приятное движение в области лба, наслаждение по телу</li><li>«м»: волны нежности, нега и истома</li></ul><p class='muted'>Эффект: очищение кармы через расслабление лобных долей</p></div>
+</div>
+<div class="timer-card" id="card_t19">
+<h3>Биджа Дум (урок 12) <span class="timer-badge">T19</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t19">15:00</div>
+<div class="phase-name" id="phase_t19">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t19" style="width:0%"></div></div>
+<div class="chips" id="chips_t19">
+<span class="chip" id="chip_t19_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t19_1">«ду» — быстро, взрывной вывод ... 4:40</span>
+<span class="chip bija" id="chip_t19_2">«м» — долго, чистота и защищён... 5:20</span>
+<span class="chip" id="chip_t19_3">Остановка, закрытие 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t19')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t19')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t19')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t19" onchange="loadAudio('t19')">
+<audio id="player_t19" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t19')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t19"><h4>Биджа Дум — инструкция</h4><p>Не разделяйте на отдельные звуки. «Ду» — быстро, «м» — долго.</p><h4>Звук</h4><ul><li><strong>«ду»</strong> — быстро, взрывная волна выводит негатив</li><li><strong>«м»</strong> — долго, наслаждение чистотой</li></ul><h4>Визуализация</h4><ul><li>«д»: переживания собираются в клубок</li><li>«у»: негатив быстрой волной покидает, стряхивается с ауры</li><li>«м»: образ чистый, гармоничный, защищённый</li></ul></div>
+</div>
+<div class="timer-card" id="card_t20">
+<h3>Биджа Рам (урок 13) <span class="timer-badge">T20</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t20">15:00</div>
+<div class="phase-name" id="phase_t20">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t20" style="width:0%"></div></div>
+<div class="chips" id="chips_t20">
+<span class="chip" id="chip_t20_0">Настройка 2:00</span>
+<span class="chip bija" id="chip_t20_1">«ра» — легко, во Вселенную, св... 4:40</span>
+<span class="chip bija" id="chip_t20_2">«м» — в голову, массаж мозга 4:40</span>
+<span class="chip" id="chip_t20_3">Остановка, закрытие 3:40</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t20')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t20')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t20')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t20" onchange="loadAudio('t20')">
+<audio id="player_t20" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t20')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t20"><h4>Биджа Рам — инструкция</h4><h4>Звук</h4><ul><li><strong>«р»</strong> — легко и мягко</li><li><strong>«а»</strong> — выпускаете во вселенское пространство</li><li><strong>«м»</strong> — в голову, массаж мозга и ЦНС</li></ul><h4>Визуализация</h4><ul><li>«ра»: свет просветлённой души воссоединяется с Атманом и Брахмой</li><li>«м»: «мы — дети богов и будущие боги»</li></ul><h4>Ощущения</h4><ul><li>«ра»: растворение в потоках божественной любви</li><li>«м»: вы и есть вселенская любовь и свет</li></ul></div>
+</div>
+<div class="timer-card" id="card_t21">
+<h3>Мастер Биджа-Рэйки (урок 14) <span class="timer-badge">T21</span></h3>
+<button class="btn-back" onclick="goStage('stage3')">← К расписанию · Этап 3</button>
+<div class="timer-display" id="disp_t21">20:00</div>
+<div class="phase-name" id="phase_t21">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t21" style="width:0%"></div></div>
+<div class="chips" id="chips_t21">
+<span class="chip" id="chip_t21_0">Подготовка 2:00</span>
+<span class="chip" id="chip_t21_1">Выбор биджи для сеанса 1:00</span>
+<span class="chip bija" id="chip_t21_2">Пропевание биджи + направление... 6:00</span>
+<span class="chip" id="chip_t21_3">Визуализация: получатель напол... 4:00</span>
+<span class="chip" id="chip_t21_4">Интеграция 4:00</span>
+<span class="chip" id="chip_t21_5">Закрытие, благодарность, зазем... 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t21')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t21')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t21')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t21" onchange="loadAudio('t21')">
+<audio id="player_t21" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t21')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t21"><h4>Мастер Биджа-Рэйки — инструкция</h4><ul><li>Выберите биджу по потребности получателя:<ul><li><strong>Ом</strong> — просветление, покой</li><li><strong>Хум</strong> — очищение от негатива</li><li><strong>Хаум</strong> — смелость, решительность</li><li><strong>Аим</strong> — расслабление, покой</li><li><strong>Бам</strong> — высвобождение чувств</li><li><strong>Шрим</strong> — растворение в космосе</li><li><strong>Ум</strong> — очищение кармы</li><li><strong>Дум</strong> — защита, стряхивание негатива</li><li><strong>Рам</strong> — божественная любовь</li></ul></li><li>Пропевайте биджу и направляйте Рэйки получателю</li><li>Визуализируйте, как получатель наполняется вибрацией</li><li>Остановитесь и позвольте замыслу работать</li></ul></div>
+</div>
+<div class="timer-card" id="card_t22">
+<h3>Медитация лунного диска (DKM) <span class="timer-badge">T22</span></h3>
+<button class="btn-back" onclick="goStage('stage4')">← К расписанию · Этап 4</button>
+<div class="timer-display" id="disp_t22">25:00</div>
+<div class="phase-name" id="phase_t22">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t22" style="width:0%"></div></div>
+<div class="chips" id="chips_t22">
+<span class="chip" id="chip_t22_0">Заземление + DKM в коронной ча... 3:00</span>
+<span class="chip" id="chip_t22_1">Визуализация лунного диска над... 4:00</span>
+<span class="chip" id="chip_t22_2">Сиддхам «а» в центре — свет от... 5:00</span>
+<span class="chip" id="chip_t22_3">Обратный поток — от периферии ... 5:00</span>
+<span class="chip" id="chip_t22_4">Куб + лунный диск — единая стр... 4:00</span>
+<span class="chip" id="chip_t22_5">ЭПГ — рисунок увиденного 3:00</span>
+<span class="chip" id="chip_t22_6">Закрытие + заземление 1:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t22')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t22')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t22')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t22" onchange="loadAudio('t22')">
+<audio id="player_t22" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t22')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t22"><h4>Медитация лунного диска — инструкция</h4><ul><li><strong>DKM:</strong> активируйте мастер-символ в коронной чакре</li><li><strong>Лунный диск:</strong> визуализируйте серебристый диск над головой</li><li><strong>Сиддхам «а»:</strong> в центре диска — санскритский знак «а», источник света</li><li><strong>Прямой поток:</strong> свет от центра диска расходится к периферии — исцеление</li><li><strong>Обратный поток:</strong> свет от периферии возвращается к центру — диагностика, восприятие</li><li><strong>Цикличность:</strong> прямой и обратный потоки чередуются — это особенность Мастерской ступени</li><li><strong>Куб:</strong> Куб Метатрона и лунный диск сливаются в единую структуру</li><li><strong>ЭПГ:</strong> нарисуйте то, что увидели — это ваша личная энергопсихограмма</li></ul></div>
+</div>
+<div class="timer-card" id="card_t23">
+<h3>Три Тайны (Тело · Речь · Ум) <span class="timer-badge">T23</span></h3>
+<button class="btn-back" onclick="goStage('stage4')">← К расписанию · Этап 4</button>
+<div class="timer-display" id="disp_t23">30:00</div>
+<div class="phase-name" id="phase_t23">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t23" style="width:0%"></div></div>
+<div class="chips" id="chips_t23">
+<span class="chip" id="chip_t23_0">Заземление + DKM 3:00</span>
+<span class="chip" id="chip_t23_1">Тайна Тела — мудра, поза, физи... 6:00</span>
+<span class="chip" id="chip_t23_2">Тайна Речи — котодама, мантра,... 6:00</span>
+<span class="chip" id="chip_t23_3">Тайна Ума — визуализация симво... 6:00</span>
+<span class="chip" id="chip_t23_4">Интеграция трёх тайн — единый ... 5:00</span>
+<span class="chip" id="chip_t23_5">ЭПГ — рисунок состояния 3:00</span>
+<span class="chip" id="chip_t23_6">Закрытие + заземление 1:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t23')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t23')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t23')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t23" onchange="loadAudio('t23')">
+<audio id="player_t23" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t23')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t23"><h4>Три Тайны — инструкция</h4><p>Три Тайны (Сандай-мидзу) — буддийская практика из традиции Сингон, источник Рэйки.</p><h4>Тайна Тела</h4><ul><li>Примите позу и мудру. Физическое присутствие — тело как вместилище энергии. Мудра Гассё (ладони вместе) или другая</li></ul><h4>Тайна Речи</h4><ul><li>Произносите котодама или мантру. Звук активирует энергию. Произносите шёпотом на выдохе</li></ul><h4>Тайна Ума</h4><ul><li>Визуализируйте символ (DKM, CR или другой). Созерцайте его внутренним взором</li></ul><h4>Интеграция</h4><ul><li>Три тайны сливаются в единый поток: тело-речь-ум действуют одновременно</li></ul></div>
+</div>
+<div class="timer-card" id="card_t24">
+<h3>Сеанс Биджа-Рэйки (после диплома) <span class="timer-badge">T24</span></h3>
+<button class="btn-back" onclick="goStage('stage4')">← К расписанию · Этап 4</button>
+<div class="timer-display" id="disp_t24">40:00</div>
+<div class="phase-name" id="phase_t24">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t24" style="width:0%"></div></div>
+<div class="chips" id="chips_t24">
+<span class="chip" id="chip_t24_0">Подготовка пространства + зазе... 3:00</span>
+<span class="chip" id="chip_t24_1">Призыв Рэйки + DKM 3:00</span>
+<span class="chip" id="chip_t24_2">Выбор биджи 2:00</span>
+<span class="chip bija" id="chip_t24_3">Пропевание биджи + Рэйки получ... 10:00</span>
+<span class="chip" id="chip_t24_4">Визуализация: наполнение вибра... 6:00</span>
+<span class="chip" id="chip_t24_5">DCW гармонизация 4:00</span>
+<span class="chip" id="chip_t24_6">DFS отсечение 3:00</span>
+<span class="chip" id="chip_t24_7">Закрытие + благодарность + ЭПГ 6:00</span>
+<span class="chip" id="chip_t24_8">Заземление + отдых 3:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t24')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t24')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t24')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t24" onchange="loadAudio('t24')">
+<audio id="player_t24" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t24')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t24"><h4>Сеанс Биджа-Рэйки — инструкция</h4><p>Проводится после получения диплома Биджа-Рэйки.</p><ul><li>Подготовьте пространство — CR в углах</li><li>Активируйте канал — DKM, мантра 3×</li><li>Выберите биджу по потребности получателя (см. таймер T21)</li><li>Пропевайте биджу, направляя Рэйки получателю</li><li>Визуализируйте наполнение вибрацией</li><li>DCW — гармонизация, DFS — лёгкое отсечение</li><li>Закрытие: благодарность, ЭПГ до/после</li></ul></div>
+</div>
+<div class="timer-card" id="card_t25">
+<h3>Световые существа + ЭПГ-ченнелинг <span class="timer-badge">T25</span></h3>
+<button class="btn-back" onclick="goStage('stage4')">← К расписанию · Этап 4</button>
+<div class="timer-display" id="disp_t25">30:00</div>
+<div class="phase-name" id="phase_t25">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t25" style="width:0%"></div></div>
+<div class="chips" id="chips_t25">
+<span class="chip" id="chip_t25_0">Заземление + DKM 3:00</span>
+<span class="chip" id="chip_t25_1">Открытие канала ченнелинга — H... 4:00</span>
+<span class="chip" id="chip_t25_2">Приглашение световых существ 6:00</span>
+<span class="chip" id="chip_t25_3">Получение информации — образы,... 6:00</span>
+<span class="chip" id="chip_t25_4">Спонтанное рисование ЭПГ 6:00</span>
+<span class="chip" id="chip_t25_5">Закрытие канала + благодарност... 3:00</span>
+<span class="chip" id="chip_t25_6">Заземление 2:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t25')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t25')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t25')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t25" onchange="loadAudio('t25')">
+<audio id="player_t25" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t25')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t25"><h4>Световые существа + ЭПГ-ченнелинг — инструкция</h4><ul><li><strong>Открытие канала:</strong> HS + DKM, визуализируйте мост к высшим измерениям</li><li><strong>Приглашение:</strong> мысленно пригласите световых существ, наблюдайте присутствие</li><li><strong>Получение:</strong> не оценивайте, просто записывайте образы, чувства, слова</li><li><strong>Рисование:</strong> возьмите бумагу и рисуйте спонтанно — это ченнелинговая ЭПГ</li><li><strong>Закрытие:</strong> поблагодарите существ, закройте канал, заземлитесь</li></ul><p class='muted'>Как у Сокиркэ — спонтанный рисунок в медитативном состоянии</p></div>
+</div>
+<div class="timer-card" id="card_t26">
+<h3>Утренний ритуал (10 мин) <span class="timer-badge">T26</span></h3>
+<button class="btn-back" onclick="goStage('stage5')">← К расписанию · Этап 5</button>
+<div class="timer-display" id="disp_t26">10:00</div>
+<div class="phase-name" id="phase_t26">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t26" style="width:0%"></div></div>
+<div class="chips" id="chips_t26">
+<span class="chip" id="chip_t26_0">Дыхание харой + 3 принципа Усу... 2:00</span>
+<span class="chip" id="chip_t26_1">DKM + CR — активация канала 3:00</span>
+<span class="chip bija" id="chip_t26_2">Котодама Ай Ко Ё × 3 2:00</span>
+<span class="chip" id="chip_t26_3">Намерение на день + благодарно... 2:00</span>
+<span class="chip" id="chip_t26_4">Заземление 1:00</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t26')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t26')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t26')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t26" onchange="loadAudio('t26')">
+<audio id="player_t26" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t26')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t26"><h4>Утренний ритуал — инструкция</h4><ul><li>3 принципа Усуи: «Именно сегодня — не злись, не тревожься, будь благодарен, работай честно, будь добр ко всем живым существам»</li><li>DKM + CR — активация канала на день</li><li>Котодама <span class='bija-name'>Ай Ко Ё</span> — 3 раза, шёпотом</li><li>Намерение на день — что вы хотите прожить сегодня</li></ul></div>
+</div>
+<div class="timer-card" id="card_t27">
+<h3>Вечерний ритуал (10 мин) <span class="timer-badge">T27</span></h3>
+<button class="btn-back" onclick="goStage('stage5')">← К расписанию · Этап 5</button>
+<div class="timer-display" id="disp_t27">10:00</div>
+<div class="phase-name" id="phase_t27">Готовы к старту</div>
+<div class="progress-bar"><div class="progress-fill" id="prog_t27" style="width:0%"></div></div>
+<div class="chips" id="chips_t27">
+<span class="chip" id="chip_t27_0">Дыхание харой + расслабление 2:00</span>
+<span class="chip" id="chip_t27_1">SHK — освобождение от эмоций д... 2:30</span>
+<span class="chip bija" id="chip_t27_2">Котодама Эй Эй Ки × 3 2:00</span>
+<span class="chip" id="chip_t27_3">ЭПГ-набросок — состояние дня 2:00</span>
+<span class="chip" id="chip_t27_4">DKM + благодарность + заземлен... 1:30</span>
+</div>
+<div class="btn-row">
+<button class="btn btn-start" onclick="startTimer('t27')">▶ Старт</button>
+<button class="btn btn-pause" onclick="pauseTimer('t27')">⏸ Пауза</button>
+<button class="btn btn-reset" onclick="resetTimer('t27')">↺ Сброс</button>
+<button class="btn btn-reset" onclick="toggleSound()">🔊 Звук</button>
+</div>
+<div class="audio-section">
+<label>🎵 Внешний аудиотрек (котодама, биджа, музыка):</label><br>
+<input type="file" accept="audio/*" id="audio_t27" onchange="loadAudio('t27')">
+<audio id="player_t27" loop style="display:none"></audio>
+</div>
+<button class="instr-toggle" onclick="toggleInstr('t27')">📖 Инструкция по выполнению</button>
+<div class="instr-box" id="instr_t27"><h4>Вечерний ритуал — инструкция</h4><ul><li>Расслабление — дыхание харой, отпускание дня</li><li>SHK — освобождение от накопленных эмоций</li><li>Котодама <span class='bija-name'>Эй Эй Ки</span> — 3 раза, гармония</li><li>ЭПГ — быстрый набросок состояния дня</li><li>DKM + благодарность за день, заземление</li></ul></div>
+</div>
+</div>
+<div id="forecast" class="panel">
+<h2>📊 Прогнозы по этапам</h2>
+<div class="stage-header"><span class="stage-badge">Этап 1 · Нед. 1–4</span><span style="font-size:0.9em;color:var(--accent2)">Настройка и углубление</span></div>
+<div class="forecast">
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td><strong>Физический</strong></td><td>Ощущение тепла в ладонях, лёгкая вибрация в теле. Возможна лёгкая усталость — канал перестраивается. Сон может углубиться.</td></tr>
+<tr><td><strong>Эмоциональный</strong></td><td>Спокойствие, устойчивость. Внезапные всплески эмоций — выходят старые блоки через SHK.</td></tr>
+<tr><td><strong>Ментальный</strong></td><td>Ясность ума, меньше «мыслей-жвачки». Появляется привычка замечать поток энергии.</td></tr>
+<tr><td><strong>Духовный</strong></td><td>Ощущение присутствия чего-то большего. DKM раскрывается — чувство связи.</td></tr>
+<tr><td><strong>Котодама</strong></td><td>Звук сначала «пустой», через 1–2 недели — вибрация в теле. К концу 4-й недели — каждое котодама имеет «вкус».</td></tr>
+<tr><td><strong>Биджи</strong></td><td>Ом и Аум — пропевание неловкое, голос неуверенный. К концу — вибрация в животе и голове становится ощутимой.</td></tr>
+<tr><td><strong>ЭПГ</strong></td><td>Рисунки хаотичные, неуверенные. К концу — появляются первые повторяющиеся паттерны.</td></tr>
+<tr><td><strong>Куб/символы</strong></td><td>Символы ощущаются отдельно. Куб — абстракция. К концу — первые связки символ+Куб.</td></tr>
+<tr><td><strong>Йога/цигун</strong></td><td>Тело разминается, улучшается гибкость. Цигун — лёгкое тепло в руках.</td></tr>
+<tr><td><strong>Скорочтение/память</strong></td><td>Шульте — время снижается на 10–15%. Скорочтение — переход от 1 фиксации к 2–3.</td></tr>
+</table>
+</div>
+<div class="stage-header"><span class="stage-badge">Этап 2 · Нед. 5–10</span><span style="font-size:0.9em;color:var(--accent2)">Целительская практика</span></div>
+<div class="forecast">
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td><strong>Физический</strong></td><td>Руки горячие во время сеансов. Более глубокий сон. Возможен кризис очищения — лёгкое недомогание на 1–2 дня.</td></tr>
+<tr><td><strong>Эмоциональный</strong></td><td>Глубокое спокойствие. Меньше реактивности. Бадди-сеансы дают чувство связи.</td></tr>
+<tr><td><strong>Ментальный</strong></td><td>Улучшение концентрации. Появляется «внутренний наблюдатель».</td></tr>
+<tr><td><strong>Духовный</strong></td><td>Ощущение потока — энергия идёт «сама». Меньше усилий, больше доверия.</td></tr>
+<tr><td><strong>Котодама</strong></td><td>Вибрация устойчивая. Звук и символ работают как одно целое.</td></tr>
+<tr><td><strong>Биджи</strong></td><td>Хум, Хаум, Хрих, Ам — каждая биджа даёт отчётливое состояние. Появляется «мышечная память» звука.</td></tr>
+<tr><td><strong>ЭПГ</strong></td><td>Появляются структуры: круги, спирали. До/после сеанса — заметная разница в рисунках.</td></tr>
+<tr><td><strong>Куб/символы</strong></td><td>Символы + Куб работают синергетически. DCW и DFS — чёткое ощущение Инь/Ян.</td></tr>
+<tr><td><strong>Йога/цигун</strong></td><td>Гибкость улучшается. Цигун — поток ци в руках, между ладонями.</td></tr>
+<tr><td><strong>Скорочтение/память</strong></td><td>Шульте — стабильное улучшение. Вертикальное сканирование — 10–15 сек/страница.</td></tr>
+<tr><td><strong>Бадди</strong></td><td>Ощущение энергии получателя на расстоянии. Обратная связь — подтверждение.</td></tr>
+</table>
+</div>
+<div class="stage-header"><span class="stage-badge">Этап 3 · Нед. 11–18</span><span style="font-size:0.9em;color:var(--accent2)">Глубокая работа с чакрами</span></div>
+<div class="forecast">
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td><strong>Физический</strong></td><td>По чакрам: Муладхара — стабильность в ногах; Свадхистхана — теплота в тазу; Манипура — улучшение пищеварения; Анахата — раскрытие груди; Вишуддха — лёгкость в горле; Аджна — давление в лбу; Сахасрара — покалывание на макушке.</td></tr>
+<tr><td><strong>Эмоциональный</strong></td><td>Глубокая проработка:释放 старых эмоций по чакрам. Возможен эмоциональный кризис на 3–4-й чакре — это нормально, проходит за 1–2 дня.</td></tr>
+<tr><td><strong>Ментальный</strong></td><td>Ясность по чакрам: меньше страхов (1), больше творчества (2), уверенность (3), любовь (4), ясная речь (5), видение (6), единство (7).</td></tr>
+<tr><td><strong>Духовный</strong></td><td>Ощущение 7 центров как единой системы. DKM связывает все чакры в один поток.</td></tr>
+<tr><td><strong>Котодама</strong></td><td>Каждое котодама резонирует с определённой чакрой. Звук и аффирмация работают вместе.</td></tr>
+<tr><td><strong>Биджи</strong></td><td>Все 13 бидж изучены. Диплом Биджа-Рэйки. Появляется мастерство — выбор биджи по потребности.</td></tr>
+<tr><td><strong>ЭПГ</strong></td><td>Рисунки структурированные — каждая чакра имеет свой паттерн. Появляются многослойные рисунки.</td></tr>
+<tr><td><strong>Куб/символы</strong></td><td>Куб на каждой чакре — вращение, кристалл, символ. Всё работает как единая система.</td></tr>
+<tr><td><strong>Йога/цигун</strong></td><td>Гибкость заметно улучшается. Цигун — устойчивый поток ци, ощущение меридианов.</td></tr>
+<tr><td><strong>Скорочтение/память</strong></td><td>Итоговый тест — значительное улучшение. Резюмирование — автоматическое.</td></tr>
+</table>
+</div>
+<div class="stage-header"><span class="stage-badge">Этап 4 · Нед. 19–30</span><span style="font-size:0.9em;color:var(--accent2)">Медитативная глубина</span></div>
+<div class="forecast">
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td><strong>Физический</strong></td><td>Глубокое расслабление во время медитаций. Лунный диск — ощущение серебряного света над головой. Три Тайны — тело, речь, ум как единое.</td></tr>
+<tr><td><strong>Эмоциональный</strong></td><td>Редкая эмоциональная реактивность. Состояние «наблюдателя» — эмоции есть, но не захватывают.</td></tr>
+<tr><td><strong>Ментальный</strong></td><td>Тишина ума. Появляется «прямое знание» — понимание без слов.</td></tr>
+<tr><td><strong>Духовный</strong></td><td>Цикличность Мастерской ступени — поток туда-обратно. Ченнелинг — первые спонтанные образы и рисунки.</td></tr>
+<tr><td><strong>Котодама</strong></td><td>Звук работает беззвучно — мысленное пропевание с полным телесным откликом.</td></tr>
+<tr><td><strong>Биджи</strong></td><td>Мастер Биджа-Рэйки — выбор биджи интуитивен. Сеансы с биджами — глубокий эффект на получателей.</td></tr>
+<tr><td><strong>ЭПГ</strong></td><td>Многослойные, ченнелинговые рисунки. Появляются символы, которые вы не осознанно рисуете.</td></tr>
+<tr><td><strong>Куб/символы</strong></td><td>Лунный диск + Куб — единая геометрическая структура. Все 6 символов — один поток.</td></tr>
+<tr><td><strong>Йога/цигун</strong></td><td>Практика становится медитативной. Цигун — циркуляция ци без усилия.</td></tr>
+<tr><td><strong>Бадди</strong></td><td>Глубокая связь. ЭПГ получателя — вы можете «видеть» состояние Бадди на расстоянии.</td></tr>
+</table>
+</div>
+<div class="stage-header"><span class="stage-badge">Этап 5 · Нед. 31+</span><span style="font-size:0.9em;color:var(--accent2)">Интеграция</span></div>
+<div class="forecast">
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td><strong>Физический</strong></td><td>Постоянное ощущение энергии в ладонях. Спонтанное исцеление мелких недомоганий.</td></tr>
+<tr><td><strong>Эмоциональный</strong></td><td>Равновесие — жизнь в состоянии наблюдателя. Эмоции приходят и уходят.</td></tr>
+<tr><td><strong>Ментальный</strong></td><td>Прямое знание — понимание ситуаций без анализа.</td></tr>
+<tr><td><strong>Духовный</strong></td><td>Рэйки — образ жизни. Канал открыт постоянно. Синхронистичность — «случайные» совпадения.</td></tr>
+<tr><td><strong>Котодама</strong></td><td>Звук «всегда с вами» — одно мысленное произнесение мгновенно активирует.</td></tr>
+<tr><td><strong>Биджи</strong></td><td>Любая биджа — одним мысленным произнесением. Тело помнит вибрацию.</td></tr>
+<tr><td><strong>ЭПГ</strong></td><td>Спонтанные рисунки — по необходимости, не по расписанию. Картина вашей энергетики.</td></tr>
+<tr><td><strong>Куб/символы</strong></td><td>Геометрия — внутренний язык. Символы — часть вас, а не инструмент.</td></tr>
+<tr><td><strong>Йога/цигун</strong></td><td>Ежедневная практика — как дыхание. Тело гибкое, энергия течёт свободно.</td></tr>
+<tr><td><strong>Бадди</strong></td><td>Сеть — обмен сеансами, взаимная поддержка. Рэйки-сообщество.</td></tr>
+</table>
+</div>
+<h3>Сводная таблица прогнозов</h3>
+<table>
+<tr><th>Уровень</th><th>1–2 мес</th><th>3–6 мес</th><th>6–12 мес</th></tr>
+<tr><td><strong>Физический</strong></td><td>Тепло в ладонях, лёгкая усталость</td><td>Глубокий сон, горячие руки, кризис очищения</td><td>Спонтанное исцеление, постоянная энергия</td></tr>
+<tr><td><strong>Эмоциональный</strong></td><td>Спокойствие, всплески выхода блоков</td><td>Устойчивость, меньше реактивности</td><td>Равновесие, жизнь в наблюдателе</td></tr>
+<tr><td><strong>Ментальный</strong></td><td>Меньше «мыслей-жвачки»</td><td>Внутренний наблюдатель, концентрация</td><td>Прямое знание, тишина ума</td></tr>
+<tr><td><strong>Духовный</strong></td><td>Ощущение присутствия</td><td>Поток идёт «сам», доверие</td><td>Рэйки — образ жизни, синхронистичность</td></tr>
+<tr><td><strong>Котодама</strong></td><td>Звук «пустой» → вибрация</td><td>Звук+символ=одно, беззвучное произнесение</td><td>Одно мысленное произнесение = активация</td></tr>
+<tr><td><strong>Биджи</strong></td><td>Неловкое пропевание, первые вибрации</td><td>Все 13 изучены, дипломl, мышечная память</td><td>Мастерство — интуитивный выбор, мгновенный эффект</td></tr>
+<tr><td><strong>ЭПГ</strong></td><td>Хаотичные рисунки</td><td>Структурированные, паттерны чакр</td><td>Ченнелинговые, спонтанные</td></tr>
+<tr><td><strong>Куб/символы</strong></td><td>Отдельные элементы</td><td>Синергия, единая система</td><td>Внутренний язык, часть вас</td></tr>
+<tr><td><strong>Йога/цигун</strong></td><td>Разминка, гибкость</td><td>Поток ци, меридианы</td><td>Медитативная практика</td></tr>
+<tr><td><strong>Скорочтение</strong></td><td>Улучшение на 10–15%</td><td>Стабильное, верт. сканирование</td><td>Автоматическое резюмирование</td></tr>
+<tr><td><strong>Бадди</strong></td><td>Первые дистанционные ощущения</td><td>Глубокая связь, ЭПГ получателя</td><td>Рэйки-сеть, сообщество</td></tr>
+</table>
+</div>
+
+<script>
+const timerData = {"t1": {"total": 1680, "phases": [{"name": "Заземление — ноги на пол, дыхание в Хара, корни в землю", "dur": 180, "bija": false, "bname": ""}, {"name": "DKM в коронную чакру — нарисовать символ, мантра 3×", "dur": 300, "bija": false, "bname": ""}, {"name": "Сканирование CR — провести CR вдоль тела, поток", "dur": 300, "bija": false, "bname": ""}, {"name": "SHK на сердечном центре — ментальное исцеление, покой", "dur": 240, "bija": false, "bname": ""}, {"name": "HS-мост — соединить с Кубом Метатрона над головой", "dur": 240, "bija": false, "bname": ""}, {"name": "Котодама Хо Ку Эй × 9 — шёпот на выдохе", "dur": 240, "bija": true, "bname": "Хо Ку Эй"}, {"name": "Закрытие + заземление — DKM, благодарность", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t2": {"total": 1320, "phases": [{"name": "Заземление + DKM", "dur": 240, "bija": false, "bname": ""}, {"name": "Котодама Хо Ку Эй — концентрирующая, CR", "dur": 180, "bija": true, "bname": "Хо Ку Эй"}, {"name": "Котодама Эй Эй Ки — гармония, SHK", "dur": 180, "bija": true, "bname": "Эй Эй Ки"}, {"name": "Котодама Хо А Зэй Хо Нэй — единство, HS", "dur": 180, "bija": true, "bname": "Хо А Зэй Хо Нэй"}, {"name": "Котодама Ай Ко Ё — духовная сила, DKM", "dur": 180, "bija": true, "bname": "Ай Ко Ё"}, {"name": "CR + котодама вместе — звук + форма", "dur": 180, "bija": false, "bname": ""}, {"name": "Рисование энергопсихограммы", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t3": {"total": 1500, "phases": [{"name": "Заземление + DKM", "dur": 240, "bija": false, "bname": ""}, {"name": "Даи-Чо-Ва — гармония, Инь", "dur": 300, "bija": false, "bname": ""}, {"name": "Даи-Фа-Шу — сила, Ян", "dur": 300, "bija": false, "bname": ""}, {"name": "DCW + DFS вместе — баланс Инь-Ян", "dur": 240, "bija": false, "bname": ""}, {"name": "Куб Метатрона + DCW", "dur": 240, "bija": false, "bname": ""}, {"name": "ЭПГ символов 5–6", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t4": {"total": 1800, "phases": [{"name": "Заземление", "dur": 180, "bija": false, "bname": ""}, {"name": "CR + Куб — активация", "dur": 240, "bija": false, "bname": ""}, {"name": "SHK + Куб — ментальное исцеление", "dur": 240, "bija": false, "bname": ""}, {"name": "HS + Куб — мост", "dur": 240, "bija": false, "bname": ""}, {"name": "DKM + Куб — мастер-символ", "dur": 240, "bija": false, "bname": ""}, {"name": "DCW + DFS + Куб", "dur": 300, "bija": false, "bname": ""}, {"name": "Котодама + все символы", "dur": 180, "bija": false, "bname": ""}, {"name": "ЭПГ всей системы", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t5": {"total": 900, "phases": [{"name": "Настройка: ладонь на пупок, дыхание животом, хара", "dur": 120, "bija": false, "bname": ""}, {"name": "Земной канал + космический канал, призыв Рэйки", "dur": 90, "bija": false, "bname": ""}, {"name": "Пропевание «о» → вибрация в живот, хара", "dur": 240, "bija": true, "bname": "Ом — «о»"}, {"name": "Пропевание «м» → вибрация в голову", "dur": 240, "bija": true, "bname": "Ом — «м»"}, {"name": "Остановка — позволить замыслу работать", "dur": 120, "bija": false, "bname": ""}, {"name": "Наблюдение состояния", "dur": 60, "bija": false, "bname": ""}, {"name": "Закрытие — потягушка", "dur": 30, "bija": false, "bname": ""}], "var": false}, "t6": {"total": 900, "phases": [{"name": "Настройка: дыхание харой, каналы, призыв Рэйки", "dur": 120, "bija": false, "bname": ""}, {"name": "«а» — свободно в пространство, триада", "dur": 200, "bija": true, "bname": "Аум — «а»"}, {"name": "«у» — переходный, затягивание триады", "dur": 100, "bija": true, "bname": "Аум — «у»"}, {"name": "«м» — в нёбо, вибрация в голове", "dur": 240, "bija": true, "bname": "Аум — «м»"}, {"name": "Остановка", "dur": 120, "bija": false, "bname": ""}, {"name": "Наблюдение, закрытие", "dur": 120, "bija": false, "bname": ""}], "var": false}, "t7": {"total": 3000, "phases": [{"name": "ЭПГ-диагностика до сеанса", "dur": 180, "bija": false, "bname": ""}, {"name": "Подготовка пространства + заземление — CR", "dur": 240, "bija": false, "bname": ""}, {"name": "DKM активация канала", "dur": 180, "bija": false, "bname": ""}, {"name": "Сканирование тела CR — блоки", "dur": 240, "bija": false, "bname": ""}, {"name": "Лечение SHK + HS", "dur": 720, "bija": false, "bname": ""}, {"name": "DCW гармонизация", "dur": 300, "bija": false, "bname": ""}, {"name": "DFS отсечение", "dur": 240, "bija": false, "bname": ""}, {"name": "Закрытие DKM + благодарность", "dur": 180, "bija": false, "bname": ""}, {"name": "ЭПГ после сеанса", "dur": 180, "bija": false, "bname": ""}, {"name": "Заземление + отдых", "dur": 240, "bija": false, "bname": ""}], "var": false}, "t8": {"total": 600, "phases": [{"name": "ЭПГ-диагностика получателя", "dur": 60, "bija": false, "bname": ""}, {"name": "HS-мост — соединение с Бадди", "dur": 60, "bija": false, "bname": ""}, {"name": "Куб Метатрона над получателем", "dur": 60, "bija": false, "bname": ""}, {"name": "CR + SHK через мост", "dur": 240, "bija": false, "bname": ""}, {"name": "DCW гармонизация", "dur": 60, "bija": false, "bname": ""}, {"name": "DFS очистка", "dur": 30, "bija": false, "bname": ""}, {"name": "Закрытие + ЭПГ после", "dur": 90, "bija": false, "bname": ""}], "var": true}, "t9": {"total": 900, "phases": [{"name": "Настройка: дыхание харой, каналы, Рэйки", "dur": 120, "bija": false, "bname": ""}, {"name": "«ху» — очищение от негатива", "dur": 300, "bija": true, "bname": "Хум — «ху»"}, {"name": "«м» — покой, умиротворение", "dur": 300, "bija": true, "bname": "Хум — «м»"}, {"name": "Остановка, наблюдение, закрытие", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t10": {"total": 900, "phases": [{"name": "Настройка: дыхание харой, каналы, Рэйки", "dur": 120, "bija": false, "bname": ""}, {"name": "«ха» — громко, от сердца, радость", "dur": 300, "bija": true, "bname": "Хаум — «ха»"}, {"name": "«ум» — мягко, в голову", "dur": 300, "bija": true, "bname": "Хаум — «ум»"}, {"name": "Остановка, наблюдение, закрытие", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t11": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«хр» — одновременно х и р, стряхивает напряжение", "dur": 280, "bija": true, "bname": "Хрих — «хр»"}, {"name": "«и» — в нёбо, струйка к темечку", "dur": 200, "bija": true, "bname": "Хрих — «и»"}, {"name": "«х» — свободный выдох, Сукхавати", "dur": 200, "bija": true, "bname": "Хрих — «х»"}, {"name": "Остановка, закрытие", "dur": 100, "bija": false, "bname": ""}], "var": false}, "t12": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«а» — свободно вовне, Брахма", "dur": 300, "bija": true, "bname": "Ам — «а»"}, {"name": "«м» — долго, сознание = Вселенная", "dur": 300, "bija": true, "bname": "Ам — «м»"}, {"name": "Остановка, закрытие", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t13": {"total": 900, "phases": [{"name": "Подготовка — спокойная поза, дыхание", "dur": 120, "bija": false, "bname": ""}, {"name": "Призыв настройки — открыть канал", "dur": 180, "bija": false, "bname": ""}, {"name": "Приём настройки — наблюдать ощущения", "dur": 420, "bija": false, "bname": ""}, {"name": "Интеграция — DKM, благодарность", "dur": 120, "bija": false, "bname": ""}, {"name": "Заземление", "dur": 60, "bija": false, "bname": ""}], "var": false}, "t14": {"total": 900, "phases": [{"name": "Заземление + DKM", "dur": 120, "bija": false, "bname": ""}, {"name": "Биджа-мантра чакры × 9", "dur": 120, "bija": true, "bname": "Биджа чакры"}, {"name": "Символ Рэйки на чакру", "dur": 180, "bija": false, "bname": ""}, {"name": "Кристалл + визуализация Куба на чакре", "dur": 180, "bija": false, "bname": ""}, {"name": "Котодама + аффирмация", "dur": 120, "bija": false, "bname": ""}, {"name": "ЭПГ чакры", "dur": 120, "bija": false, "bname": ""}, {"name": "Закрытие + заземление", "dur": 60, "bija": false, "bname": ""}], "var": false}, "t15": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«а» — приподнять голову, вовне, Сарасвати", "dur": 240, "bija": true, "bname": "Аим — «а»"}, {"name": "«и» — приопустить голову, в нёбо, к макушке", "dur": 240, "bija": true, "bname": "Аим — «и»"}, {"name": "«м» — по всей голове", "dur": 180, "bija": true, "bname": "Аим — «м»"}, {"name": "Остановка, закрытие", "dur": 120, "bija": false, "bname": ""}], "var": false}, "t16": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«б» — накопить, собрать чувства", "dur": 200, "bija": true, "bname": "Бам — «б»"}, {"name": "«а» — отпустить, высвободить", "dur": 200, "bija": true, "bname": "Бам — «а»"}, {"name": "«м» — расслабление, умиротворение", "dur": 240, "bija": true, "bname": "Бам — «м»"}, {"name": "Остановка, закрытие", "dur": 140, "bija": false, "bname": ""}], "var": false}, "t17": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«ш» — глубокий, к нёбу, космические воды", "dur": 200, "bija": true, "bname": "Шрим — «ш»"}, {"name": "«ри» — касание языка, в нёбо, к темечку", "dur": 200, "bija": true, "bname": "Шрим — «ри»"}, {"name": "«м» — долго, по всей голове", "dur": 260, "bija": true, "bname": "Шрим — «м»"}, {"name": "Остановка, закрытие", "dur": 120, "bija": false, "bname": ""}], "var": false}, "t18": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«у» — в лобные доли, полуносовое (му-му)", "dur": 300, "bija": true, "bname": "Ум — «у»"}, {"name": "«м» — по всей голове, нежность", "dur": 300, "bija": true, "bname": "Ум — «м»"}, {"name": "Остановка, закрытие", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t19": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«ду» — быстро, взрывной вывод негатива", "dur": 280, "bija": true, "bname": "Дум — «ду»"}, {"name": "«м» — долго, чистота и защищённость", "dur": 320, "bija": true, "bname": "Дум — «м»"}, {"name": "Остановка, закрытие", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t20": {"total": 900, "phases": [{"name": "Настройка", "dur": 120, "bija": false, "bname": ""}, {"name": "«ра» — легко, во Вселенную, свет души", "dur": 280, "bija": true, "bname": "Рам — «ра»"}, {"name": "«м» — в голову, массаж мозга", "dur": 280, "bija": true, "bname": "Рам — «м»"}, {"name": "Остановка, закрытие", "dur": 220, "bija": false, "bname": ""}], "var": false}, "t21": {"total": 1200, "phases": [{"name": "Подготовка", "dur": 120, "bija": false, "bname": ""}, {"name": "Выбор биджи для сеанса", "dur": 60, "bija": false, "bname": ""}, {"name": "Пропевание биджи + направление Рэйки", "dur": 360, "bija": true, "bname": "Выбранная биджа"}, {"name": "Визуализация: получатель наполняется", "dur": 240, "bija": false, "bname": ""}, {"name": "Интеграция", "dur": 240, "bija": false, "bname": ""}, {"name": "Закрытие, благодарность, заземление", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t22": {"total": 1500, "phases": [{"name": "Заземление + DKM в коронной чакре", "dur": 180, "bija": false, "bname": ""}, {"name": "Визуализация лунного диска над головой", "dur": 240, "bija": false, "bname": ""}, {"name": "Сиддхам «а» в центре — свет от центра к периферии", "dur": 300, "bija": false, "bname": ""}, {"name": "Обратный поток — от периферии к центру", "dur": 300, "bija": false, "bname": ""}, {"name": "Куб + лунный диск — единая структура", "dur": 240, "bija": false, "bname": ""}, {"name": "ЭПГ — рисунок увиденного", "dur": 180, "bija": false, "bname": ""}, {"name": "Закрытие + заземление", "dur": 60, "bija": false, "bname": ""}], "var": false}, "t23": {"total": 1800, "phases": [{"name": "Заземление + DKM", "dur": 180, "bija": false, "bname": ""}, {"name": "Тайна Тела — мудра, поза, физическое присутствие", "dur": 360, "bija": false, "bname": ""}, {"name": "Тайна Речи — котодама, мантра, звук", "dur": 360, "bija": false, "bname": ""}, {"name": "Тайна Ума — визуализация символа, созерцание", "dur": 360, "bija": false, "bname": ""}, {"name": "Интеграция трёх тайн — единый поток", "dur": 300, "bija": false, "bname": ""}, {"name": "ЭПГ — рисунок состояния", "dur": 180, "bija": false, "bname": ""}, {"name": "Закрытие + заземление", "dur": 60, "bija": false, "bname": ""}], "var": false}, "t24": {"total": 2400, "phases": [{"name": "Подготовка пространства + заземление", "dur": 180, "bija": false, "bname": ""}, {"name": "Призыв Рэйки + DKM", "dur": 180, "bija": false, "bname": ""}, {"name": "Выбор биджи", "dur": 120, "bija": false, "bname": ""}, {"name": "Пропевание биджи + Рэйки получателю", "dur": 600, "bija": true, "bname": "Биджа по выбору"}, {"name": "Визуализация: наполнение вибрацией", "dur": 360, "bija": false, "bname": ""}, {"name": "DCW гармонизация", "dur": 240, "bija": false, "bname": ""}, {"name": "DFS отсечение", "dur": 180, "bija": false, "bname": ""}, {"name": "Закрытие + благодарность + ЭПГ", "dur": 360, "bija": false, "bname": ""}, {"name": "Заземление + отдых", "dur": 180, "bija": false, "bname": ""}], "var": false}, "t25": {"total": 1800, "phases": [{"name": "Заземление + DKM", "dur": 180, "bija": false, "bname": ""}, {"name": "Открытие канала ченнелинга — HS + DKM", "dur": 240, "bija": false, "bname": ""}, {"name": "Приглашение световых существ", "dur": 360, "bija": false, "bname": ""}, {"name": "Получение информации — образы, чувства, слова", "dur": 360, "bija": false, "bname": ""}, {"name": "Спонтанное рисование ЭПГ", "dur": 360, "bija": false, "bname": ""}, {"name": "Закрытие канала + благодарность", "dur": 180, "bija": false, "bname": ""}, {"name": "Заземление", "dur": 120, "bija": false, "bname": ""}], "var": false}, "t26": {"total": 600, "phases": [{"name": "Дыхание харой + 3 принципа Усуи", "dur": 120, "bija": false, "bname": ""}, {"name": "DKM + CR — активация канала", "dur": 180, "bija": false, "bname": ""}, {"name": "Котодама Ай Ко Ё × 3", "dur": 120, "bija": true, "bname": "Ай Ко Ё"}, {"name": "Намерение на день + благодарность", "dur": 120, "bija": false, "bname": ""}, {"name": "Заземление", "dur": 60, "bija": false, "bname": ""}], "var": false}, "t27": {"total": 600, "phases": [{"name": "Дыхание харой + расслабление", "dur": 120, "bija": false, "bname": ""}, {"name": "SHK — освобождение от эмоций дня", "dur": 150, "bija": false, "bname": ""}, {"name": "Котодама Эй Эй Ки × 3", "dur": 120, "bija": true, "bname": "Эй Эй Ки"}, {"name": "ЭПГ-набросок — состояние дня", "dur": 120, "bija": false, "bname": ""}, {"name": "DKM + благодарность + заземление", "dur": 90, "bija": false, "bname": ""}], "var": false}};
+
+let audioCtx = null;
+let soundOn = true;
+const activeTimers = {};
+
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function goTimer(tid) {
+  showPanel('timers');
+  setTimeout(() => {
+    const card = document.getElementById('card_' + tid);
+    if (card) card.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+
+function goStage(sid) {
+  showPanel('sched');
+  setTimeout(() => {
+    const el = document.getElementById(sid);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 100);
+}
+
+function toggleInstr(tid) {
+  const box = document.getElementById('instr_' + tid);
+  box.classList.toggle('show');
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  alert(soundOn ? 'Звук включён' : 'Звук выключен');
+}
+
+// Audio
+function loadAudio(tid) {
+  const input = document.getElementById('audio_' + tid);
+  const player = document.getElementById('player_' + tid);
+  if (input.files[0]) {
+    player.src = URL.createObjectURL(input.files[0]);
+    player.loop = true;
+  }
+}
+
+// Sound generation
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+}
+
+function playTone(freq, dur, type='sine', vol=0.3) {
+  if (!soundOn || !audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur);
+}
+
+function playStart() {
+  initAudio();
+  playTone(523, 0.3);
+  setTimeout(() => playTone(784, 0.4), 300);
+}
+
+function playPhaseChange() {
+  initAudio();
+  playTone(440, 0.15);
+  setTimeout(() => playTone(440, 0.15), 200);
+}
+
+function playBell() {
+  initAudio();
+  playTone(880, 1.2, 'sine', 0.2);
+  setTimeout(() => playTone(660, 0.8, 'sine', 0.15), 100);
+}
+
+function playPip() {
+  initAudio();
+  playTone(1000, 0.1, 'square', 0.2);
+}
+
+function playEnd() {
+  initAudio();
+  playTone(784, 0.3);
+  setTimeout(() => playTone(523, 0.3), 300);
+  setTimeout(() => playTone(392, 0.5), 600);
+  setTimeout(() => {
+    playTone(130, 1.5, 'sine', 0.4);
+    setTimeout(() => playTone(165, 1.2, 'sine', 0.3), 50);
+  }, 1100);
+}
+
+// Timer logic
+function setDur(tid, minutes) {
+  document.querySelectorAll('.dur-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  const data = timerData[tid];
+  const newTotal = minutes * 60;
+  const ratio = newTotal / data.total;
+  data._scaledPhases = data.phases.map(p => ({...p, dur: Math.round(p.dur * ratio)}));
+  data._scaledTotal = newTotal;
+  resetTimer(tid);
+  const m = Math.floor(newTotal / 60);
+  const s = newTotal % 60;
+  document.getElementById('disp_' + tid).textContent = m + ':' + String(s).padStart(2,'0');
+}
+
+function startTimer(tid) {
+  initAudio();
+  const data = timerData[tid];
+  const phases = data._scaledPhases || data.phases;
+  const total = data._scaledTotal || data.total;
+  
+  if (activeTimers[tid]) return;
+  
+  playStart();
+  
+  // Start external audio
+  const player = document.getElementById('player_' + tid);
+  if (player.src) {
+    player.play().catch(()=>{});
+  }
+  
+  let elapsed = 0;
+  let phaseIdx = 0;
+  let phaseStart = 0;
+  
+  // Set first phase
+  setPhaseDisplay(tid, phases[0], 0, phases);
+  
+  activeTimers[tid] = setInterval(() => {
+    elapsed++;
+    const phaseElapsed = elapsed - phaseStart;
+    const curPhase = phases[phaseIdx];
+    
+    // Progress
+    const prog = (elapsed / total) * 100;
+    document.getElementById('prog_' + tid).style.width = prog + '%';
+    
+    // Display
+    const remaining = total - elapsed;
+    const m = Math.floor(remaining / 60);
+    const s = remaining % 60;
+    document.getElementById('disp_' + tid).textContent = m + ':' + String(s).padStart(2,'0');
+    
+    // Phase change
+    if (phaseElapsed >= curPhase.dur && phaseIdx < phases.length - 1) {
+      phaseIdx++;
+      phaseStart = elapsed;
+      setPhaseDisplay(tid, phases[phaseIdx], phaseIdx, phases);
+      playPhaseChange();
+    }
+    
+    // 10 sec warning
+    const phaseRemaining = curPhase.dur - phaseElapsed;
+    if (phaseRemaining === 10 && phaseIdx < phases.length - 1) {
+      playBell();
+    }
+    
+    // 3-2-1 countdown
+    if ((phaseRemaining === 3 || phaseRemaining === 2 || phaseRemaining === 1) && phaseIdx < phases.length - 1) {
+      playPip();
+    }
+    
+    // End
+    if (elapsed >= total) {
+      clearInterval(activeTimers[tid]);
+      delete activeTimers[tid];
+      document.getElementById('disp_' + tid).textContent = '00:00';
+      document.getElementById('phase_' + tid).textContent = '✅ Практика завершена';
+      document.getElementById('prog_' + tid).style.width = '100%';
+      playEnd();
+      if (player.src) player.pause();
+      // Reset chips
+      phases.forEach((p, i) => {
+        const chip = document.getElementById('chip_' + tid + '_' + i);
+        if (chip) {
+          chip.classList.remove('active');
+          if (p.bija) chip.classList.add('bija'); else chip.classList.remove('bija');
+        }
+      });
+    }
+  }, 1000);
+}
+
+function setPhaseDisplay(tid, phase, idx, phases) {
+  const nameEl = document.getElementById('phase_' + tid);
+  if (phase.bija && phase.bname) {
+    nameEl.innerHTML = phase.name + ' · <span class="bija-hl">' + phase.bname + '</span>';
+  } else {
+    nameEl.textContent = phase.name;
+  }
+  // Update chips
+  phases.forEach((p, i) => {
+    const chip = document.getElementById('chip_' + tid + '_' + i);
+    if (!chip) return;
+    if (i === idx) {
+      chip.classList.add('active');
+      if (p.bija) chip.classList.add('bija');
+    } else {
+      chip.classList.remove('active');
+    }
+  });
+}
+
+function pauseTimer(tid) {
+  if (activeTimers[tid]) {
+    clearInterval(activeTimers[tid]);
+    delete activeTimers[tid];
+    const player = document.getElementById('player_' + tid);
+    if (player.src) player.pause();
+  } else {
+    // Resume - simplified: just restart
+    startTimer(tid);
+  }
+}
+
+function resetTimer(tid) {
+  if (activeTimers[tid]) {
+    clearInterval(activeTimers[tid]);
+    delete activeTimers[tid];
+  }
+  const data = timerData[tid];
+  const total = data._scaledTotal || data.total;
+  const m = Math.floor(total / 60);
+  const s = total % 60;
+  document.getElementById('disp_' + tid).textContent = m + ':' + String(s).padStart(2,'0');
+  document.getElementById('phase_' + tid).textContent = 'Готовы к старту';
+  document.getElementById('prog_' + tid).style.width = '0%';
+  const phases = data._scaledPhases || data.phases;
+  phases.forEach((p, i) => {
+    const chip = document.getElementById('chip_' + tid + '_' + i);
+    if (chip) {
+      chip.classList.remove('active');
+      if (p.bija) chip.classList.add('bija');
+    }
+  });
+  const player = document.getElementById('player_' + tid);
+  if (player.src) player.pause();
+}
+</script>
+</body></html>

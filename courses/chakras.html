@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дыхание через чакры — 15 дней</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.day-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.day-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.chakra-visual{display:inline-block;width:80px;height:80px;border-radius:50%;margin:5px;text-align:center;line-height:80px;font-size:24px;color:#fff;background:radial-gradient(circle,#7eb8da,#2a6fa0)}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>🌬️ Дыхание через чакры — 15 дней</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" onclick="showTab(event,'days')">📅 15 дней</button>
+<button class="tab-btn" onclick="showTab(event,'rules')">📖 Правила</button>
+<button class="tab-btn" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: 15 дней</h2>
+<p><b>Цель:</b> научиться <b>дышать в каждую чакру</b>. Почувствовать, как дыхание наполняет центр, а выдох — очищает.</p>
+<p><b>Ежедневно 10–15 минут:</b> центрирование в харе → каналы → призыв Рэйки → дыхание в чакру → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> не перескакивать. Два дня на каждую чакру. Только когда чувствуешь дыхание в чакре — переходи к следующей.
+</div>
+
+<h3>7 чакр</h3>
+<table>
+<tr><th>Дни</th><th>Чакра</th><th>Зона</th><th>Смысл</th><th>Цвет</th></tr>
+<tr><td>1–2</td><td>Муладхара</td><td>Корень</td><td>Безопасность, заземление</td><td>Красный</td></tr>
+<tr><td>3–4</td><td>Свадхистхана</td><td>Сакрал</td><td>Эмоции, творчество</td><td>Оранжевый</td></tr>
+<tr><td>5–6</td><td>Манипура</td><td>Солнечное сплетение</td><td>Сила, воля</td><td>Жёлтый</td></tr>
+<tr><td>7–8</td><td>Анахата</td><td>Сердце</td><td>Любовь, гармония</td><td>Зелёный</td></tr>
+<tr><td>9–10</td><td>Вишуддха</td><td>Горло</td><td>Самовыражение</td><td>Голубой</td></tr>
+<tr><td>11–12</td><td>Аджна</td><td>Третий глаз</td><td>Интуиция, ясность</td><td>Синий</td></tr>
+<tr><td>13–14</td><td>Сахасрара</td><td>Корона</td><td>Связь с Высшим</td><td>Фиолетовый</td></tr>
+<tr><td>15</td><td>Все 7</td><td>Всё тело</td><td>Интеграция</td><td>Все цвета</td></tr>
+</table>
+
+<h3>Структура каждого дня</h3>
+<table>
+<tr><th>День</th><th>Что делаем</th></tr>
+<tr><td>1-й день чакры</td><td>Знакомство: где находится, за что отвечает, как звучит</td></tr>
+<tr><td>2-й день чакры</td><td>Дыхание: вдох в чакру, выдох из чакры, 5–10 минут</td></tr>
+</table>
+
+<h3>День 0 — Настройка</h3>
+<p>Перед началом — вводная медитация (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 День 0 — Настройка на дыхание</h2>
+<p>Вводная медитация. Выполняется <b>один раз</b> перед началом работы с чакрами.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Руки удобно. Начинай петь биджу Рэйки. «Рэй» — визуализируй тор, обнимающий Вселенную. «Ки» — центр тора через всё тело.</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">15:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',900)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к дню 1 — Муладхара.</div>
+</div>
+
+<!-- 15 ДНЕЙ -->
+<div id="days" class="tab-content">
+<h2>📅 15 дней — по одной чакре (2 дня)</h2>
+
+<div class="day-card">
+<div class="day-title">День 1 — Муладхара: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Основание позвоночника, между анусом и гениталиями.</p>
+<p><b>За что:</b> Безопасность, выживание, заземление, физическое тело.</p>
+<p><b>Цвет:</b> Красный.</p>
+<p><b>Задание:</b> Сядь. Закрой глаза. Положи ладонь на основание позвоночника. Дыши туда. Чувствуй, как дыхание касается этой зоны. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d1">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d1',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d1')">⏸</button><button class="timer-btn" onclick="resetTimer('d1',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 2 — Муладхара: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в основание позвоночника. Выдох — из основания вниз, в Землю.</p>
+<p><b>Как:</b> Сядь. Ладонь на основание. Вдох носом, направляй в копчик. Выдох ртом, направляй вниз, в землю. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d2">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d2',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d2')">⏸</button><button class="timer-btn" onclick="resetTimer('d2',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 3 — Свадхистхана: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Чуть выше лобковой кости, внизу живота.</p>
+<p><b>За что:</b> Эмоции, творчество, сексуальность, удовольствие.</p>
+<p><b>Цвет:</b> Оранжевый.</p>
+<p><b>Задание:</b> Сядь. Ладонь на низ живота. Дыши туда. Чувствуй, как дыхание касается этой зоны. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d3">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d3',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d3')">⏸</button><button class="timer-btn" onclick="resetTimer('d3',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 4 — Свадхистхана: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в низ живота. Выдох — из низа живота вверх, к сердцу.</p>
+<p><b>Как:</b> Сядь. Ладонь на низ живота. Вдох носом, направляй в низ живота. Выдох ртом, направляй вверх, к сердцу. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d4">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d4',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d4')">⏸</button><button class="timer-btn" onclick="resetTimer('d4',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 5 — Манипура: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Солнечное сплетение, чуть выше пупка.</p>
+<p><b>За что:</b> Сила, воля, уверенность, действие.</p>
+<p><b>Цвет:</b> Жёлтый.</p>
+<p><b>Задание:</b> Сядь. Ладонь на солнечное сплетение. Дыши туда. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d5">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d5',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d5')">⏸</button><button class="timer-btn" onclick="resetTimer('d5',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 6 — Манипура: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в солнечное сплетение. Выдох — из него вверх, к сердцу.</p>
+<p><b>Как:</b> Сядь. Ладонь на солнечное сплетение. Вдох носом, направляй в центр. Выдох ртом, направляй вверх. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d6">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d6',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d6')">⏸</button><button class="timer-btn" onclick="resetTimer('d6',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 7 — Анахата: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Центр груди, на уровне сердца.</p>
+<p><b>За что:</b> Любовь, гармония, сострадание, принятие.</p>
+<p><b>Цвет:</b> Зелёный.</p>
+<p><b>Задание:</b> Сядь. Ладонь на сердце. Дыши туда. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d7">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d7',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d7')">⏸</button><button class="timer-btn" onclick="resetTimer('d7',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 8 — Анахата: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в сердце. Выдох — из сердца, во всё тело.</p>
+<p><b>Как:</b> Сядь. Ладонь на сердце. Вдох носом, направляй в центр груди. Выдох ртом, направляй во всё тело. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d8">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d8',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d8')">⏸</button><button class="timer-btn" onclick="resetTimer('d8',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 9 — Вишуддха: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Горло, ямка над грудиной.</p>
+<p><b>За что:</b> Самовыражение, голос, правда.</p>
+<p><b>Цвет:</b> Голубой.</p>
+<p><b>Задание:</b> Сядь. Ладонь на горло. Дыши туда. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d9">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d9',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d9')">⏸</button><button class="timer-btn" onclick="resetTimer('d9',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 10 — Вишуддха: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в горло. Выдох — из горла, вверх, к третьему глазу.</p>
+<p><b>Как:</b> Сядь. Ладонь на горло. Вдох носом, направляй в горло. Выдох ртом, направляй вверх. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d10">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d10',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d10')">⏸</button><button class="timer-btn" onclick="resetTimer('d10',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 11 — Аджна: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Между бровями, чуть выше.</p>
+<p><b>За что:</b> Интуиция, ясность, видение.</p>
+<p><b>Цвет:</b> Синий.</p>
+<p><b>Задание:</b> Сядь. Палец на точку между бровями. Дыши туда. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d11">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d11',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d11')">⏸</button><button class="timer-btn" onclick="resetTimer('d11',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 12 — Аджна: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в третий глаз. Выдох — из третьего глаза, вверх, к короне.</p>
+<p><b>Как:</b> Сядь. Палец на точку между бровями. Вдох носом, направляй в центр головы. Выдох ртом, направляй вверх. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d12">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d12',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d12')">⏸</button><button class="timer-btn" onclick="resetTimer('d12',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 13 — Сахасрара: знакомство</div>
+<div class="day-detail">
+<p><b>Где:</b> Макушка, чуть выше.</p>
+<p><b>За что:</b> Связь с Высшим, духовность, единство.</p>
+<p><b>Цвет:</b> Фиолетовый.</p>
+<p><b>Задание:</b> Сядь. Ладонь над макушкой. Дыши туда. 5 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d13">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d13',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d13')">⏸</button><button class="timer-btn" onclick="resetTimer('d13',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 14 — Сахасрара: дыхание</div>
+<div class="day-detail">
+<p><b>Дыхание:</b> Вдох — в макушку. Выдох — из макушки, вверх, в пространство.</p>
+<p><b>Как:</b> Сядь. Ладонь над макушкой. Вдох носом, направляй в макушку. Выдох ртом, направляй вверх. 10 минут.</p>
+<div class="timer-box"><div class="timer-display" id="t_d14">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d14',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d14')">⏸</button><button class="timer-btn" onclick="resetTimer('d14',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 15 — Все 7 чакр: интеграция</div>
+<div class="day-detail">
+<p><b>Задание:</b> Сядь. Дыши последовательно в каждую чакру:</p>
+<ol>
+<li>Муладхара — 1 мин</li>
+<li>Свадхистхана — 1 мин</li>
+<li>Манипура — 1 мин</li>
+<li>Анахата — 1 мин</li>
+<li>Вишуддха — 1 мин</li>
+<li>Аджна — 1 мин</li>
+<li>Сахасрара — 1 мин</li>
+</ol>
+<p>Потом — всё тело: вдох — во всё тело, выдох — из всего тела. 3 мин.</p>
+<div class="timer-box"><div class="timer-display" id="t_d15">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d15',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d15')">⏸</button><button class="timer-btn" onclick="resetTimer('d15',900)">↺</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 Правила дыхания через чакры</h2>
+
+<h3>1. Центрирование в харе</h3>
+<div class="note">Перед каждой чакрой — 1–2 мин в харе. Пупок. Дыхание.</div>
+
+<h3>2. Каналы Земля/Космос</h3>
+<div class="note">От ног — вниз. От макушки — вверх. Связь.</div>
+
+<h3>3. Призыв Рэйки</h3>
+<div class="note">Свет сверху. В макушку. По телу. К центру Земли.</div>
+
+<h3>4. Дыхание в чакру</h3>
+<div class="note">
+<p>• <b>Вдох:</b> носом, направляй в зону чакры.</p>
+<p>• <b>Выдох:</b> ртом, направляй из зоны (вверх, вниз или в тело — по инструкции дня).</p>
+<p>• <b>Руки:</b> ладонь на зону (или палец на точку).</p>
+</div>
+
+<h3>5. Три уровня дыхания</h3>
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td>Поверхностный</td><td>Дыхание касается зоны. Легко.</td></tr>
+<tr><td>Средний</td><td>Дыхание входит в зону. Тепло.</td></tr>
+<tr><td>Глубокий</td><td>Дыхание наполняет зону. Поток.</td></tr>
+</table>
+
+<h3>6. Завершение</h3>
+<div class="note">Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй. Дыхание — мягкое.</p>
+<p>• Если голова кружится — дыши обычно.</p>
+<p>• Если чувствуешь боль — уменьши амплитуду.</p>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по чакрам</h2>
+
+<h3>Муладхара (дни 1–2)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в основании позвоночника. Заземление.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Меньше тревоги.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность. Меньше «шума».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Землёй.</td></tr>
+</table>
+
+<h3>Свадхистхана (дни 3–4)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в низу живота. Лёгкость.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Радость. Творческий подъём.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Гибкость. Новые идеи.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Водой.</td></tr>
+</table>
+
+<h3>Манипура (дни 5–6)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в солнечном сплетении. Энергия.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Уверенность. Сила.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Воля. Решимость.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Огнём.</td></tr>
+</table>
+
+<h3>Анахата (дни 7–8)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в сердце. Лёгкость в груди.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Любовь. Принятие.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Гармония. Покой.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Воздухом.</td></tr>
+</table>
+
+<h3>Вишуддха (дни 9–10)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в горле. Голос.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Свобода. Самовыражение.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность в словах.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Эфиром.</td></tr>
+</table>
+
+<h3>Аджна (дни 11–12)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в голове. Лёгкость.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Ясность.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Интуиция. Видение.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Духом.</td></tr>
+</table>
+
+<h3>Сахасрара (дни 13–14)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в макушке. Лёгкость.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Блаженство. Покой.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Единство. Тишина.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Высшим.</td></tr>
+</table>
+
+<h3>Все 7 (день 15)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Целостность. Поток.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Гармония. Радость.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность. Единство.</td></tr>
+<tr><td><b>Духовный</b></td><td>Все 7 чакр работают как система.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если дыхание «не идёт» — останься на чакре дольше. Это нормально.</div>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Дыхание в чакру</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Тишина 30 сек</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>День (0–15):</b></p>
+<input type="text" id="diary_day" placeholder="1–15" oninput="saveDiary()">
+<p><b>Чакра:</b></p>
+<input type="text" id="diary_chakra" placeholder="Муладхара / Свадхистхана / ..." oninput="saveDiary()">
+<p><b>Дыхание (1–10):</b></p>
+<input type="text" id="diary_breath" placeholder="Насколько ярко чувствовал" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_chakras_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_chakras_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["day", "chakra", "breath", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_chakras_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["day", "chakra", "breath", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_chakras_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

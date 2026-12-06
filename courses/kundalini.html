@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кундалини — 14 дней</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.day-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.day-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>🐍 Кундалини — 14 дней</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" onclick="showTab(event,'days')">📅 14 дней</button>
+<button class="tab-btn" onclick="showTab(event,'rules')">📖 Правила</button>
+<button class="tab-btn" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+<button class="tab-btn" onclick="showTab(event,'what')">💭 Что это и зачем</button>
+<button class="tab-btn" onclick="showTab(event,'transfer')">🔄 Передача и настройка</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: 14 дней</h2>
+<p><b>Цель:</b> научиться <b>чувствовать</b> Кундалини (энергию в позвоночнике и крестце). Не «форсировать», а <b>позволять</b>.</p>
+<p><b>Ежедневно 10–15 минут:</b> центрирование в харе → каналы → призыв Рэйки → дыхание в позвоночник → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> Кундалини — <b>не «форсаж»</b>. Это энергия, которая <b>поднимается</b>, когда ты <b>готов</b>. <b>Не «заставлять»</b>. <b>Позволять</b>.
+</div>
+
+<h3>Что такое Кундалини</h3>
+<p><b>Кундалини</b> (санскр. «свёрнутая змея») — энергия, которая <b>спит</b> в <b>основании позвоночника</b> (крестец). Когда она <b>просыпается</b>, она <b>поднимается</b> по позвоночнику через <b>7 чакр</b> — к <b>короне</b>.</p>
+
+<h3>Структура курса</h3>
+<table>
+<tr><th>Неделя</th><th>Дни</th><th>Что делаем</th></tr>
+<tr><td>1</td><td>1–7</td><td>Знакомство: что такое Кундалини, как работает, подготовка</td></tr>
+<tr><td>2</td><td>8–14</td><td>Практика: дыхание, медитация, интеграция</td></tr>
+</table>
+
+<h3>День 0 — Настройка</h3>
+<p>Перед началом — вводная медитация (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 День 0 — Настройка на Кундалини</h2>
+<p>Вводная медитация. Выполняется <b>один раз</b> перед началом работы с Кундалини.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Призови Кундалини. Скажи мысленно: «Я открыт(а) Кундалини. Я позволяю энергии подниматься».</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">15:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',900)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к дню 1 — знакомство с Кундалини.</div>
+</div>
+
+<!-- 14 ДНЕЙ -->
+<div id="days" class="tab-content">
+<h2>📅 14 дней — Кундалини</h2>
+
+<div class="day-card">
+<div class="day-title">День 1 — Знакомство: что такое Кундалини</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Положи ладонь на крестец (основание позвоночника). Дыши туда. Чувствуй: тепло? покалывание? пульсация?</p>
+<p><b>Задание:</b> 5 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d1">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d1',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d1')">⏸</button><button class="timer-btn" onclick="resetTimer('d1',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 2 — Крестец: чувство тепла</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на крестец. Дыши туда. Замечай: тепло? покалывание? пульсация?</p>
+<p><b>Задание:</b> 5 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d2">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d2',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d2')">⏸</button><button class="timer-btn" onclick="resetTimer('d2',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 3 — Позвоночник: чувство потока</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на крестец. Дыши в крестец. На выдохе — веди внимание вверх по позвоночнику (крестец → поясница → спина). Замечай: где тепло? где покалывание?</p>
+<p><b>Задание:</b> 10 минут. Записывай: где отозвалось?</p>
+<div class="timer-box"><div class="timer-display" id="t_d3">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d3',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d3')">⏸</button><button class="timer-btn" onclick="resetTimer('d3',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 4 — Позвоночник: до сердца</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Дыши в крестец. На выдохе — веди внимание вверх до сердца (крестец → поясница → спина → сердце). Замечай: где тепло? где покалывание?</p>
+<p><b>Задание:</b> 10 минут. Записывай: где отозвалось?</p>
+<div class="timer-box"><div class="timer-display" id="t_d4">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d4',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d4')">⏸</button><button class="timer-btn" onclick="resetTimer('d4',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 5 — Позвоночник: до горла</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Дыши в крестец. На выдохе — веди внимание вверх до горла (крестец → поясница → спина → сердце → горло). Замечай: где тепло? где покалывание?</p>
+<p><b>Задание:</b> 10 минут. Записывай: где отозвалось?</p>
+<div class="timer-box"><div class="timer-display" id="t_d5">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d5',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d5')">⏸</button><button class="timer-btn" onclick="resetTimer('d5',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 6 — Позвоночник: до третьего глаза</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Дыши в крестец. На выдохе — веди внимание вверх до третьего глаза (крестец → ... → горло → третий глаз). Замечай: где тепло? где покалывание?</p>
+<p><b>Задание:</b> 10 минут. Записывай: где отозвалось?</p>
+<div class="timer-box"><div class="timer-display" id="t_d6">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d6',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d6')">⏸</button><button class="timer-btn" onclick="resetTimer('d6',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 7 — Позвоночник: до короны</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Дыши в крестец. На выдохе — веди внимание вверх до короны (крестец → ... → третий глаз → корона). Замечай: где тепло? где покалывание?</p>
+<p><b>Задание:</b> 15 минут. Записывай: где отозвалось?</p>
+<div class="timer-box"><div class="timer-display" id="t_d7">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d7',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d7')">⏸</button><button class="timer-btn" onclick="resetTimer('d7',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 8 — Дыхание Кундалини: вверх</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Вдох — в крестец. Выдох — веди внимание вверх по позвоночнику до короны. Медленно, 10 циклов.</p>
+<p><b>Задание:</b> 10 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d8">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d8',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d8')">⏸</button><button class="timer-btn" onclick="resetTimer('d8',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 9 — Дыхание Кундалини: вниз</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Вдох — в корону. Выдох — веди внимание вниз по позвоночнику до крестца. Медленно, 10 циклов.</p>
+<p><b>Задание:</b> 10 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d9">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d9',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d9')">⏸</button><button class="timer-btn" onclick="resetTimer('d9',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 10 — Дыхание Кундалини: вверх и вниз</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Вдох — в крестец. Выдох — вверх до короны. Вдох — в корону. Выдох — вниз до крестца. Медленно, 10 циклов.</p>
+<p><b>Задание:</b> 15 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d10">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d10',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d10')">⏸</button><button class="timer-btn" onclick="resetTimer('d10',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 11 — Медитация: поток</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Дыши. Позволь Кундалини течь вверх и вниз. Не «заставляй». Просто «позволь».</p>
+<p><b>Задание:</b> 15 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d11">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d11',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d11')">⏸</button><button class="timer-btn" onclick="resetTimer('d11',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 12 — Медитация: тишина</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Просто сиди в тишине. Позволь Кундалини течь, как она хочет.</p>
+<p><b>Задание:</b> 15 минут. Записывай: что приходит?</p>
+<div class="timer-box"><div class="timer-display" id="t_d12">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d12',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d12')">⏸</button><button class="timer-btn" onclick="resetTimer('d12',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 13 — Интеграция: всё тело</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Дыши. Почувствуй Кундалини во всём теле — от крестца до короны. Не «заставляй». Просто «замечай».</p>
+<p><b>Задание:</b> 15 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d13">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d13',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d13')">⏸</button><button class="timer-btn" onclick="resetTimer('d13',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 14 — Итоги</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Вспомни все 14 дней. Запиши: что изменилось?</p>
+<p><b>Задание:</b> 15 минут. Записывай: что понял?</p>
+<div class="timer-box"><div class="timer-display" id="t_d14">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d14',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d14')">⏸</button><button class="timer-btn" onclick="resetTimer('d14',900)">↺</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 Правила работы с Кундалини</h2>
+
+<h3>1. Центрирование в харе</h3>
+<div class="note">Перед каждым дыханием — 1–2 мин в харе. Пупок. Дыхание.</div>
+
+<h3>2. Каналы Земля/Космос</h3>
+<div class="note">От ног — вниз. От макушки — вверх. Связь.</div>
+
+<h3>3. Призыв Рэйки</h3>
+<div class="note">Свет сверху. В макушку. По телу. К центру Земли.</div>
+
+<h3>4. Дыхание в позвоночник</h3>
+<div class="note">
+<p>• <b>Вдох:</b> в крестец.</p>
+<p>• <b>Выдох:</b> вверх по позвоночнику (до короны).</p>
+<p>• <b>Медленно:</b> 10 циклов.</p>
+<p>• <b>Не «заставляй»:</b> просто «позволь».</p>
+</div>
+
+<h3>5. Три уровня Кундалини</h3>
+<table>
+<tr><th>Уровень</th><th>Что происходит</th></tr>
+<tr><td>Поверхностный</td><td>Тепло в крестце. Легко.</td></tr>
+<tr><td>Средний</td><td>Тепло поднимается по позвоночнику. Поток.</td></tr>
+<tr><td>Глубокий</td><td>Кундалини течёт вверх и вниз. Свободно.</td></tr>
+</table>
+
+<h3>6. Завершение</h3>
+<div class="note">Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй. Кундалини — не «форсаж».</p>
+<p>• Если голова кружится — дыши обычно.</p>
+<p>• Если чувствуешь боль — уменьши амплитуду.</p>
+<p>• Кундалини — <b>не «магия»</b>, а <b>энергия</b>.</p>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по неделям</h2>
+
+<h3>Неделя 1 (дни 1–7) — Знакомство</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в крестце. Покалывание. Первые ощущения.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Любопытство. Удивление.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Внимание к телу.</td></tr>
+<tr><td><b>Духовный</b></td><td>Первое ощущение «энергия есть».</td></tr>
+</table>
+
+<h3>Неделя 2 (дни 8–14) — Практика</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Поток по позвоночнику. Тепло. Покалывание.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Интерес.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Понимание «как работает».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Кундалини.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если Кундалини «не идёт» — это нормально. Навык развивается постепенно.</div>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Дыхание в позвоночник</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Тишина 30 сек</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>День (0–14):</b></p>
+<input type="text" id="diary_day" placeholder="1–14" oninput="saveDiary()">
+<p><b>Ощущение (1–10):</b></p>
+<input type="text" id="diary_feel" placeholder="Насколько ярко чувствовал" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+</div>
+<!-- ЧТО ЭТО И ЗАЧЕМ -->
+<div id="what" class="tab-content">
+<h2>💭 Кундалини: что это и зачем</h2>
+<p>Кундалини — <b>не «магия»</b> и <b>не «форсаж»</b>. Это <b>дремлющая энергия</b>, которая <b>есть у каждого</b>. Разберём <b>8</b> аспектов.</p>
+
+<h3>1. Что это за энергия</h3>
+<div class="note">
+<p><b>Кундалини</b> (санскр. «свёрнутая змея») — это <b>дремлющая энергия</b>, которая <b>есть у каждого</b>. В йоге и тантре она описывается как <b>«змея»</b>, свёрнутая в <b>3,5 оборота</b> в <b>основании позвоночника</b> (крестец).</p>
+<p><b>Проще:</b> это <b>резерв</b> твоей жизненной силы. Как <b>аккумулятор</b>, который не используется полностью.</p>
+</div>
+
+<h3>2. Почему она в позвоночнике</h3>
+<div class="note">
+<p><b>Позвоночник</b> — это <b>«ось»</b> тела. В йоге он называется <b>«Меруданда»</b> (ось Меру). Через него проходят <b>3 канала</b>: <b>Ида</b> (левый, луна, инь), <b>Пингала</b> (правый, солнце, ян), <b>Сушумна</b> (центральный, баланс).</p>
+<p><b>Кундалини</b> спит в основании <b>Сушумны</b> (крестец). Когда она просыпается, она поднимается по <b>Сушумне</b> — через <b>7 чакр</b> — к <b>короне</b>.</p>
+</div>
+
+<h3>3. Почему она спит</h3>
+<div class="note">
+<p><b>Кундалини</b> спит не потому, что «наказана». Она спит потому, что <b>ты не готов её использовать</b>.</p>
+</div>
+<table>
+<tr><th>Причина</th><th>Что это</th></tr>
+<tr><td><b>Эмоциональные блоки</b></td><td>Страхи, травмы, подавленные эмоции</td></tr>
+<tr><td><b>Ментальные блоки</b></td><td>Убеждения («я не достоин», «это опасно»)</td></tr>
+<tr><td><b>Физические блоки</b></td><td>Зажимы в теле (спина, шея)</td></tr>
+<tr><td><b>Отсутствие базы</b></td><td>Нет навыка чувствования (Бёсен, чакры)</td></tr>
+</table>
+
+<h3>4. Что будет, если разбудить</h3>
+<div class="warning">
+<b>Честно:</b> последствия могут быть <b>разными</b>. Не «всегда» хорошими.
+</div>
+<table>
+<tr><th>Если база есть</th><th>Если базы нет</th></tr>
+<tr><td>Тепло (поток)</td><td>Головокружение (энергия «бьёт» в голову)</td></tr>
+<tr><td>Покалывание (движение)</td><td>Тревога (энергия «застревает»)</td></tr>
+<tr><td>Покой (ум затихает)</td><td>Бессонница (ум не может успокоиться)</td></tr>
+<tr><td>Ясность (ответы приходят)</td><td>«Крышу снесло» (психика не готова)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> Кундалини — как <b>огонь</b>. Если есть <b>«печь»</b> (база) — тепло. Если нет — <b>пожар</b>.
+</div>
+
+<h3>5. Как и где применять</h3>
+<table>
+<tr><th>Для себя</th><th>Для других</th></tr>
+<tr><td>Больше энергии</td><td>Сеансы Рэйки сильнее</td></tr>
+<tr><td>Ясность</td><td>Бёсен точнее</td></tr>
+<tr><td>Радость</td><td>Исцеление глубже</td></tr>
+<tr><td>Связь</td><td>Присутствие ярче</td></tr>
+</table>
+<div class="warning">
+<b>Важно:</b> не «применять» Кундалини напрямую к другим. Это не «магия». Это <b>твоя</b> энергия. Другим — <b>через Рэйки</b> (канал), не через Кундалини (резерв).
+</div>
+
+<h3>6. Как изменится жизнь</h3>
+<table>
+<tr><th>Что меняется</th><th>Что не меняется</th></tr>
+<tr><td>Энергия (больше)</td><td>Проблемы (не исчезают)</td></tr>
+<tr><td>Ясность (больше)</td><td>Характер (не меняется)</td></tr>
+<tr><td>Радость (больше)</td><td>Ответственность (не уходит)</td></tr>
+<tr><td>Связь (глубже)</td><td>Работа (не делается сама)</td></tr>
+</table>
+
+<h3>7. Спонтанное развитие</h3>
+<div class="note">
+<p><b>Да</b>, Кундалини может развиваться <b>спонтанно</b>. Особенно если: ты регулярно практикуешь (Рэйки, медитация), ты открыт к ощущениям, ты не форсируешь.</p>
+<p><b>Спонтанное развитие</b> — это не «опасно». Это естественно. Но — если есть <b>база</b>. Без базы — спонтанное развитие может быть «неприятным» (тревога, бессонница). С базой — «плавным».</p>
+</div>
+
+<h3>8. Надо ли поддерживать</h3>
+<div class="note">
+<p><b>Да.</b> Кундалини — не «один раз». Это <b>регулярная</b> практика.</p>
+</div>
+<table>
+<tr><th>Что поддерживает</th><th>Что «гасит»</th></tr>
+<tr><td>Регулярность (10–15 мин/день)</td><td>Пропуски (энергия уходит)</td></tr>
+<tr><td>База (Бёсен, чакры)</td><td>Без базы (энергия «спит»)</td></tr>
+<tr><td>Открытость (не форсировать)</td><td>Форсаж (энергия «бьёт»)</td></tr>
+<tr><td>Дневник (записывать)</td><td>Без дневника (не видно прогресса)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> Кундалини — как <b>мышца</b>. Тренируешь — растёт. Не тренируешь — атрофируется.
+</div>
+
+<h3>💡 Итог</h3>
+<table>
+<tr><th>Вопрос</th><th>Ответ</th></tr>
+<tr><td><b>Что это</b></td><td>Дремлющая энергия (резерв)</td></tr>
+<tr><td><b>Почему в позвоночнике</b></td><td>Это «ось» тела</td></tr>
+<tr><td><b>Почему спит</b></td><td>Блоки (эмоции, ум, тело)</td></tr>
+<tr><td><b>Что будет</b></td><td>Зависит от базы</td></tr>
+<tr><td><b>Как применять</b></td><td>Для себя (энергия), для других — через Рэйки</td></tr>
+<tr><td><b>Как изменится</b></td><td>Больше энергии, ясности, радости</td></tr>
+<tr><td><b>Спонтанно?</b></td><td>Да, если есть база</td></tr>
+<tr><td><b>Поддерживать?</b></td><td>Да (регулярность + база)</td></tr>
+</table>
+</div>
+<!-- ПЕРЕДАЧА И НАСТРОЙКА -->
+<div id="transfer" class="tab-content">
+<h2>🔄 Передача и настройка</h2>
+<p>«Передавать Кундалини Рэйки» — это <b>делать сеансы</b> другому человеку. Но <b>важно</b> понимать <b>разницу</b> между <b>инициацией</b> и <b>настройкой</b>.</p>
+
+<h3>1. «Передавать» — что это значит</h3>
+<table>
+<tr><th>Что можно</th><th>Что нельзя</th></tr>
+<tr><td>Проводить сеанс (канал Рэйки + Кундалини)</td><td>«Передавать» Кундалини напрямую (это не магия)</td></tr>
+<tr><td>Быть проводником (Рэйки течёт через тебя)</td><td>«Давать» Кундалини (это не твоя энергия)</td></tr>
+<tr><td>Помогать (если просят)</td><td>«Лечить» (это не медицина)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> Кундалини Рэйки — это <b>сеанс</b> (как обычный Рэйки), но с акцентом на <b>позвоночник</b> и <b>крестец</b>. Ты — <b>проводник</b>. Не «дающий».
+</div>
+
+<h3>2. Настройка перед каждым занятием или один раз</h3>
+<table>
+<tr><th>Что</th><th>Когда</th></tr>
+<tr><td><b>Инициация</b></td><td><b>Один раз</b> (мастерская ступень)</td></tr>
+<tr><td><b>Настройка</b> (призыв Рэйки, каналы)</td><td><b>Каждый раз</b> (перед сеансом)</td></tr>
+<tr><td><b>Призыв Кундалини</b></td><td><b>Каждый раз</b> (перед сеансом)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> Инициация — <b>«ключ»</b> (один раз). Настройка — <b>«включение»</b> (каждый раз).
+</div>
+
+<h3>3. Общий план прохождения (у тебя много курсов)</h3>
+<p>Ты прав: много курсов — нужен план. Вот <b>реалистичный</b> план:</p>
+
+<h4>Этап 1: База (2–3 месяца)</h4>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Дыхание через чакры</b></td><td>15</td><td>База (чувствование центра)</td></tr>
+<tr><td><b>Бёсен</b></td><td>21</td><td>База (чувствование ладонями)</td></tr>
+<tr><td><b>Медитации на символы</b></td><td>49 (7 нед)</td><td>База (оживление символов)</td></tr>
+</table>
+<p><b>Итого:</b> ~85 дней (3 месяца).</p>
+
+<h4>Этап 2: Углубление (2–3 месяца)</h4>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Котодама</b></td><td>35 (5 нед)</td><td>Звук (вибрация)</td></tr>
+<tr><td><b>Биджи</b></td><td>105 (15 нед)</td><td>Звук (семя-звуки)</td></tr>
+<tr><td><b>Кундалини</b></td><td>14</td><td>Энергия (позвоночник)</td></tr>
+</table>
+<p><b>Итого:</b> ~154 дня (5 месяцев).</p>
+
+<h4>Этап 3: Синтез (1–2 месяца)</h4>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Хара и Анахара</b></td><td>14</td><td>Центры (хара, анахара)</td></tr>
+<tr><td><b>Ангелы</b></td><td>21</td><td>Связь (световые существа)</td></tr>
+<tr><td><b>Куб Метатрона</b></td><td>1–2 (обзор)</td><td>Сакральная геометрия</td></tr>
+</table>
+<p><b>Итого:</b> ~36 дней (1–2 месяца).</p>
+
+<h4>Этап 4: Мастерство (постоянно)</h4>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Путь Мастера</b></td><td>30 (по книге)</td><td>Полная практика</td></tr>
+<tr><td><b>Глубокие сессии</b></td><td>раз в 2 нед</td><td>Интеграция</td></tr>
+</table>
+
+<h3>4. Последовательность практики для каждого дня</h3>
+<p><b>Ежедневный шаблон (15–30 минут):</b></p>
+<table>
+<tr><th>Время</th><th>Что</th></tr>
+<tr><td><b>Утро (5–10 мин)</b></td><td>Дыхание через чакры (по одной чакре в день)</td></tr>
+<tr><td><b>День (5 мин)</b></td><td>Бёсен (сканирование одной зоны)</td></tr>
+<tr><td><b>Вечер (10–15 мин)</b></td><td>Символ (один символ в неделю)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> Утро — чакры. День — Бёсен. Вечер — символы.
+</div>
+<p><b>Когда закончишь базу — добавь:</b></p>
+<table>
+<tr><th>Время</th><th>Что</th></tr>
+<tr><td><b>Утро</b></td><td>Чакры + Кундалини (5 мин)</td></tr>
+<tr><td><b>День</b></td><td>Бёсен</td></tr>
+<tr><td><b>Вечер</b></td><td>Символы + ангелы (5 мин)</td></tr>
+</table>
+
+<h3>5. Выбор что делать ежедневно</h3>
+<p>Если не хочешь «жёсткий» план — выбирай по состоянию:</p>
+<table>
+<tr><th>Состояние</th><th>Что делать</th></tr>
+<tr><td><b>Усталость</b></td><td>Дыхание чакры (5 мин)</td></tr>
+<tr><td><b>Тревога</b></td><td>Бёсен (5 мин)</td></tr>
+<tr><td><b>Апатия</b></td><td>Символы (5 мин)</td></tr>
+<tr><td><b>Боль</b></td><td>Бёсен (10 мин)</td></tr>
+<tr><td><b>Нет энергии</b></td><td>Кундалини (5 мин)</td></tr>
+<tr><td><b>Нет ясности</b></td><td>Ангелы (5 мин)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> слушай тело. Оно подскажет.
+</div>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_kundalini_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_kundalini_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["day", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_kundalini_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["day", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_kundalini_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

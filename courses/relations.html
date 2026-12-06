@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рейки Бот — 14 дней гармонии в отношениях</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0;cursor:pointer}
+.day-card:hover{background:#22344e}
+.day-title{font-size:15px;color:#7eb8da;font-weight:bold}
+.day-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2a4060}
+.day-detail.show{display:block}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px}
+.timer-btn:hover{background:#3a7fb0}
+.technique-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.technique-title{font-size:15px;color:#7eb8da;font-weight:bold;cursor:pointer}
+.technique-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2a4060}
+.technique-body.show{display:block}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.pos-hint{font-size:14px;color:#7eb8da;margin-top:8px;font-family:sans-serif;font-weight:bold;letter-spacing:0.5px}
+.timer-bar{width:100%;height:4px;background:#0a1628;border-radius:2px;margin:8px 0;overflow:hidden}
+.timer-fill{height:100%;background:#2a6fa0;border-radius:2px;transition:width 0.5s;opacity:0.7}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>Рейки Бот — 14 дней гармонии в отношениях</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'morning')">🌅 Утро</button>
+<button class="tab-btn" onclick="showTab(event,'evening')">🌙 Вечер</button>
+<button class="tab-btn" onclick="showTab(event,'tech')">🛠 Техники</button>
+<button class="tab-btn" onclick="showTab(event,'dary')">💛 8 Даров</button>
+<button class="tab-btn" onclick="showTab(event,'henta')">💚 Хентацу</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+</div>
+
+<div id="plan" class="tab-content active">
+<h2>📋 План на 14 дней</h2>
+<p><b>Цель:</b> исцелить сердце, отпустить обиды, вернуть способность любить и принимать любовь.</p>
+<p><b>Утро 5–10 мин:</b> Дыхание сердцем → Намерение → Гассё</p>
+<p><b>Вечер 15–20 мин:</b> Сеанс на сердце → Прощение → Гокай</p>
+
+<h3>Неделя 1 — Исцеление сердца</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 1 — Открытие сердца</div>
+<div class="day-detail">
+<p><b>🌅 Утро (7 мин):</b> Дыхание сердцем 5 мин → Намерение 2 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: сердце 10 мин → Гокай 5 мин</p>
+<p><b>💛 Хентацу:</b> «Любовь — это боль» → «Любовь — это безопасно»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 2 — Принятие себя</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: сердце + солнечное сплетение 15 мин</p>
+<p><b>💛 Хентацу:</b> «Я недостоин(на) любви» → «Я достоин(на) любви просто так»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 3 — Обиды</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (20 мин):</b> Сеанс: сердце 10 мин → Прощение 10 мин</p>
+<p><b>💛 Хентацу:</b> «Прощать — слабость» → «Прощать — свобода»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 4 — Гнев</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание 4–4–6 5 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: солнечное сплетение + сердце 15 мин</p>
+<p><b>💛 Хентацу:</b> «Гнев — это плохо» → «Гнев — это сигнал, я его слышу»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 5 — Одиночество</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: сердце + третий глаз 15 мин</p>
+<p><b>💛 Хентацу:</b> «Я один(а)» → «Я связан(а) со всем сущим»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 6 — Доверие</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (20 мин):</b> Сеанс: все позиции 20 мин → Гокай</p>
+<p><b>💛 Хентацу:</b> «Людям нельзя доверять» → «Я открыт(а) доверию»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 7 — Интеграция</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин → Благодарность 2 мин</p>
+<p><b>🌙 Вечер (20 мин):</b> Глубокий сеанс 20 мин → Обзор недели</p>
+<p><b>💛 Хентацу:</b> «Я закрыт(а)» → «Я открыт(а) любви»</p>
+</div>
+</div>
+
+<h3>Неделя 2 — Любовь и принятие</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 8 — Любовь к себе</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: сердце 10 мин → Самопосвящение 5 мин</p>
+<p><b>💛 Хентацу:</b> «Любить себя — эгоизм» → «Любить себя — необходимость»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 9 — Внутренний ребёнок</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (20 мин):</b> Сеанс: внутренний ребёнок 20 мин</p>
+<p><b>💛 Хентацу:</b> «Внутренний ребёнок — слабость» → «Внутренний ребёнок — источник силы»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 10 — Прощение родителей</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание 4–7–8 5 мин</p>
+<p><b>🌙 Вечер (20 мин):</b> Прощение родителей 20 мин</p>
+<p><b>💛 Хентацу:</b> «Они виноваты» → «Я отпускаю и свободен(на)»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 11 — Партнёр</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: сердце + горло 15 мин</p>
+<p><b>💛 Хентацу:</b> «Меня не понимают» → «Я говорю от сердца»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 12 — Благодарность</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (15 мин):</b> Сеанс: сердце 15 мин → Благодарность</p>
+<p><b>💛 Хентацу:</b> «Я не ценю то, что есть» → «Я благодарен(на) за всё»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 13 — Любовь без условий</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин</p>
+<p><b>🌙 Вечер (20 мин):</b> Сеанс: все символы + ДКМ 20 мин</p>
+<p><b>💛 Хентацу:</b> «Любовь нужно заслужить» → «Любовь — моя природа»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 14 — Итоги</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Дыхание сердцем 5 мин → Благодарность</p>
+<p><b>🌙 Вечер:</b> Подведение итогов → Запись результатов</p>
+<p><b>💛 Хентацу:</b> «Я боюсь близости» → «Я открыт(а) близости»</p>
+</div>
+</div>
+</div>
+
+<div id="morning" class="tab-content">
+<h2>🌅 Утренний ритуал — 5–10 минут</h2>
+
+<h3>Шаг 1. Дыхание сердцем — 5 мин</h3>
+<div class="step">Сядьте. Руки на сердце. Дышите в сердце: вдох — в грудь, выдох — из груди. 5 минут.</div>
+<div class="timer-box">
+<div class="timer-display" id="t_m1">05:00</div>
+<button class="timer-btn" onclick="startTimer('t_m1',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_m1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_m1',300)">↺ Сброс</button>
+</div>
+
+<h3>Шаг 2. Намерение — 2 мин</h3>
+<div class="step">«Я прошу Рейки исцелить моё сердце, отпустить обиды, открыть меня любви. Я достоин(на) любви. Гассё.»</div>
+<div class="timer-box">
+<div class="timer-display" id="t_m2">02:00</div>
+<button class="timer-btn" onclick="startTimer('t_m2',120)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_m2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_m2',120)">↺ Сброс</button>
+</div>
+</div>
+
+<div id="evening" class="tab-content">
+<h2>🌙 Вечерние практики</h2>
+<p>Выберите день — запустится общий таймер с сигналами при смене позиции рук.</p>
+
+<h3>Схема по дням</h3>
+<table>
+<tr><th>День</th><th>Техника</th><th>Время</th></tr>
+<tr><td>1</td><td>Сеанс: сердце + Гокай</td><td>15 мин</td></tr>
+<tr><td>2</td><td>Сеанс: сердце + солнечное сплетение</td><td>15 мин</td></tr>
+<tr><td>3</td><td>Сеанс: сердце + прощение</td><td>20 мин</td></tr>
+<tr><td>4</td><td>Сеанс: солнечное сплетение + сердце</td><td>15 мин</td></tr>
+<tr><td>5</td><td>Сеанс: сердце + третий глаз</td><td>15 мин</td></tr>
+<tr><td>6</td><td>Все позиции + Гокай</td><td>20 мин</td></tr>
+<tr><td>7</td><td>Глубокий сеанс + обзор</td><td>20 мин</td></tr>
+<tr><td>8</td><td>Сердце + самопосвящение</td><td>15 мин</td></tr>
+<tr><td>9</td><td>Внутренний ребёнок</td><td>20 мин</td></tr>
+<tr><td>10</td><td>Прощение родителей</td><td>20 мин</td></tr>
+<tr><td>11</td><td>Сердце + горло</td><td>15 мин</td></tr>
+<tr><td>12</td><td>Сердце + благодарность</td><td>15 мин</td></tr>
+<tr><td>13</td><td>Все символы + ДКМ</td><td>20 мин</td></tr>
+<tr><td>14</td><td>Итоги</td><td>—</td></tr>
+</table>
+
+<h3>Сеанс: сердце (10 мин)</h3>
+<div class="step"><span class="step-num">1.</span> Сердце — 10 мин</div>
+<div class="timer-box">
+<div class="timer-display" id="t_seance_heart">10:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance_heart" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance('heart', 600, [600])">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance_heart')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance('heart', 600)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_heart">Позиция 1: Сердце</div>
+</div>
+
+<h3>Сеанс: сердце + солнечное сплетение (15 мин)</h3>
+<div class="step"><span class="step-num">1.</span> Сердце — 7 мин</div>
+<div class="step"><span class="step-num">2.</span> Солнечное сплетение — 7 мин</div>
+<div class="timer-box">
+<div class="timer-display" id="t_seance_heart_sun">15:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance_heart_sun" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance('heart_sun', 900, [420, 420])">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance_heart_sun')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance('heart_sun', 900)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_heart_sun">Позиция 1: Сердце</div>
+</div>
+
+<h3>Сеанс: сердце + прощение (20 мин)</h3>
+<div class="step"><span class="step-num">1.</span> Сердце — 10 мин</div>
+<div class="step"><span class="step-num">2.</span> Прощение (руки на сердце, мысленно) — 10 мин</div>
+<div class="timer-box">
+<div class="timer-display" id="t_seance_forgive">20:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance_forgive" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance('forgive', 1200, [600, 600])">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance_forgive')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance('forgive', 1200)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_forgive">Позиция 1: Сердце</div>
+</div>
+
+<h3>Сеанс: сердце + третий глаз (15 мин)</h3>
+<div class="step"><span class="step-num">1.</span> Сердце — 7 мин</div>
+<div class="step"><span class="step-num">2.</span> Третий глаз — 7 мин</div>
+<div class="timer-box">
+<div class="timer-display" id="t_seance_heart_eye">15:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance_heart_eye" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance('heart_eye', 900, [420, 420])">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance_heart_eye')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance('heart_eye', 900)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_heart_eye">Позиция 1: Сердце</div>
+</div>
+
+<h3>Сеанс: сердце + горло (15 мин)</h3>
+<div class="step"><span class="step-num">1.</span> Сердце — 7 мин</div>
+<div class="step"><span class="step-num">2.</span> Горло — 7 мин</div>
+<div class="timer-box">
+<div class="timer-display" id="t_seance_heart_throat">15:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance_heart_throat" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance('heart_throat', 900, [420, 420])">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance_heart_throat')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance('heart_throat', 900)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_heart_throat">Позиция 1: Сердце</div>
+</div>
+
+<h3>Сеанс: все позиции + Гокай (20 мин)</h3>
+<div class="step"><span class="step-num">1.</span> Глаза и лоб — 3 мин</div>
+<div class="step"><span class="step-num">2.</span> Виски — 3 мин</div>
+<div class="step"><span class="step-num">3.</span> Затылок — 3 мин</div>
+<div class="step"><span class="step-num">4.</span> Горло — 3 мин</div>
+<div class="step"><span class="step-num">5.</span> Сердце — 3 мин</div>
+<div class="step"><span class="step-num">6.</span> Солнечное сплетение — 3 мин</div>
+<div class="step"><span class="step-num">7.</span> Низ живота — 2 мин</div>
+<div class="timer-box">
+<div class="timer-display" id="t_seance_all">20:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_seance_all" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startSeance('all', 1200, [180,180,180,180,180,180,120])">▶ Старт сеанса</button>
+<button class="timer-btn" onclick="pauseTimer('seance_all')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetSeance('all', 1200)">↺ Сброс</button>
+</div>
+<div class="pos-hint" id="pos_hint_all">Позиция 1: Глаза и лоб</div>
+</div>
+
+<div class="note">
+<p><b>Как это работает:</b> нажимаешь «Старт сеанса» — включается общий таймер. При переходе к следующей позиции звучит двойной сигнал, а текст под таймером меняется: «Позиция 2: …» и т.д. В конце — тройной сигнал.</p>
+</div>
+</div>
+
+<div id="tech" class="tab-content">
+<h2>🛠 Техники — 8 пошаговых</h2>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">1. Дыхание сердцем (5 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, руки на сердце.</div>
+<div class="step"><span class="step-num">2.</span> Вдох — в грудь. Выдох — из груди. Медленно.</div>
+<div class="step"><span class="step-num">3.</span> Представьте, что дышит само сердце.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_0">05:00</div>
+<button class="timer-btn" onclick="startTimer('tech_0',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_0')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_0',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">2. Сеанс на сердце (10 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Руки на сердце. Гассё перед началом.</div>
+<div class="step"><span class="step-num">2.</span> Намерение: «Я открываю сердце любви».</div>
+<div class="step"><span class="step-num">3.</span> Держите руки 10 мин. Завершение: Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_1">10:00</div>
+<button class="timer-btn" onclick="startTimer('tech_1',600)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_1',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">3. Прощение (15 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Гассё. Обратитесь мысленно к человеку.</div>
+<div class="step"><span class="step-num">2.</span> «Я прощаю тебя. Я отпускаю. Я свободен(на)».</div>
+<div class="step"><span class="step-num">3.</span> Вообразите нить между вами — разрежьте светом.</div>
+<div class="step"><span class="step-num">4.</span> Глубокий выдох — отпускание. 3 раза.</div>
+<div class="step"><span class="step-num">5.</span> Ангельская сфера вокруг вас. Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_2">15:00</div>
+<button class="timer-btn" onclick="startTimer('tech_2',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_2',900)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">4. Сеанс: сердце + солнечное сплетение (15 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Руки на сердце — 7 мин</div>
+<div class="step"><span class="step-num">2.</span> Руки на солнечное сплетение — 7 мин</div>
+<div class="step"><span class="step-num">3.</span> Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_3">15:00</div>
+<button class="timer-btn" onclick="startTimer('tech_3',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_3')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_3',900)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">5. Внутренний ребёнок (20 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Гассё. Намерение: «Я соединяюсь с внутренним ребёнком».</div>
+<div class="step"><span class="step-num">2.</span> Представьте себя в детстве.</div>
+<div class="step"><span class="step-num">3.</span> Направьте свет Рейки в образ. Заполните.</div>
+<div class="step"><span class="step-num">4.</span> Скажите: «Я тебя вижу. Я тебя люблю. Ты в безопасности».</div>
+<div class="step"><span class="step-num">5.</span> Тишина. Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_4">20:00</div>
+<button class="timer-btn" onclick="startTimer('tech_4',1200)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_4')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_4',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">6. Прощение родителей (20 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Гассё. Обратитесь к матери / отцу мысленно.</div>
+<div class="step"><span class="step-num">2.</span> «Я принимаю тебя таким(ой), какой(ая) ты есть. Я отпускаю обиды».</div>
+<div class="step"><span class="step-num">3.</span> Руки на сердце 10 мин.</div>
+<div class="step"><span class="step-num">4.</span> Глубокий выдох. Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_5">20:00</div>
+<button class="timer-btn" onclick="startTimer('tech_5',1200)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_5')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_5',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">7. Самопосвящение (10 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Гассё. ДКМ ×3.</div>
+<div class="step"><span class="step-num">2.</span> Сформируйте шар любви между ладонями.</div>
+<div class="step"><span class="step-num">3.</span> Вложите в сердце.</div>
+<div class="step"><span class="step-num">4.</span> Тишина. Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_6">10:00</div>
+<button class="timer-btn" onclick="startTimer('tech_6',600)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_6')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_6',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">8. Глубокий сеанс (20 мин)</div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Все позиции Усуи.</div>
+<div class="step"><span class="step-num">2.</span> Все символы по очереди.</div>
+<div class="step"><span class="step-num">3.</span> Гассё. Благодарность.</div>
+<div class="timer-box">
+<div class="timer-display" id="tech_7">20:00</div>
+<button class="timer-btn" onclick="startTimer('tech_7',1200)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_7')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_7',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="dary" class="tab-content">
+<h2>💛 8 Даров Мастера — через сердце</h2>
+<p>Каждый дар — это код, который вы произносите мысленно, а затем отправляете ДКМ в сердце.</p>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">1. Видеть сердцем</div>
+<div class="technique-body">
+<p>Код: «Покажи, подскажи, дай увидеть» → ДКМ в сердце.</p>
+<div class="timer-box">
+<div class="timer-display" id="d1">05:00</div>
+<button class="timer-btn" onclick="startTimer('d1',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d1',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">2. Слышать сердцем</div>
+<div class="technique-body">
+<p>Код: «Дай услышать то, что важно» → ДКМ в сердце.</p>
+<div class="timer-box">
+<div class="timer-display" id="d2">05:00</div>
+<button class="timer-btn" onclick="startTimer('d2',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d2',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">3. Чувствовать сердцем</div>
+<div class="technique-body">
+<p>Код: «Научи чувствовать через сердце» → ДКМ в сердце.</p>
+<div class="timer-box">
+<div class="timer-display" id="d3">05:00</div>
+<button class="timer-btn" onclick="startTimer('d3',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d3')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d3',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">4. Говорить сердцем</div>
+<div class="technique-body">
+<p>Код: «Научи говорить через сердце» → ДКМ в горло и сердце.</p>
+<div class="timer-box">
+<div class="timer-display" id="d4">05:00</div>
+<button class="timer-btn" onclick="startTimer('d4',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d4')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d4',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">5. Жить через сердце</div>
+<div class="technique-body">
+<p>Код: «Научи быть честным, жить через сердце» → ДКМ в сердце.</p>
+<div class="timer-box">
+<div class="timer-display" id="d5">05:00</div>
+<button class="timer-btn" onclick="startTimer('d5',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d5')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d5',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">6. Наслаждаться сердцем</div>
+<div class="technique-body">
+<p>Код: «Научи наслаждаться жизнью» → ДКМ в сердце.</p>
+<div class="timer-box">
+<div class="timer-display" id="d6">05:00</div>
+<button class="timer-btn" onclick="startTimer('d6',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d6')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d6',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">7. Исцелять сердцем</div>
+<div class="technique-body">
+<p>Код: «Покажи, как исцелять» → ДКМ в сердце и ладони.</p>
+<div class="timer-box">
+<div class="timer-display" id="d7">05:00</div>
+<button class="timer-btn" onclick="startTimer('d7',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d7')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d7',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">8. Просветление через сердце</div>
+<div class="technique-body">
+<p>Код: «Покажи, как связаться с высшими силами» → ДКМ в сердце и третий глаз.</p>
+<div class="timer-box">
+<div class="timer-display" id="d8">05:00</div>
+<button class="timer-btn" onclick="startTimer('d8',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('d8')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('d8',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+</div>
+
+<div id="henta" class="tab-content">
+<h2>💚 Хентацу — 14 убеждений</h2>
+<div class="step"><span class="step-num">1.</span> Вдох — примите убеждение.</div>
+<div class="step"><span class="step-num">2.</span> Выдох — в Землю.</div>
+<div class="step"><span class="step-num">3.</span> Вдох — новое из Источника.</div>
+<div class="step"><span class="step-num">4.</span> Выдох — по телу.</div>
+<div class="step"><span class="step-num">5.</span> 3–5 циклов. Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="t_henta">05:00</div>
+<button class="timer-btn" onclick="startTimer('t_henta',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_henta')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_henta',300)">↺ Сброс</button>
+</div>
+
+<h3>Убеждения по дням</h3>
+<table>
+<tr><th>День</th><th>Выгружаем</th><th>Загружаем</th></tr>
+<tr><td>1</td><td>Любовь — это боль</td><td>Любовь — это безопасно</td></tr>
+<tr><td>2</td><td>Я недостоин(на) любви</td><td>Я достоин(на) любви просто так</td></tr>
+<tr><td>3</td><td>Прощать — слабость</td><td>Прощать — свобода</td></tr>
+<tr><td>4</td><td>Гнев — это плохо</td><td>Гнев — это сигнал, я его слышу</td></tr>
+<tr><td>5</td><td>Я один(а)</td><td>Я связан(а) со всем сущим</td></tr>
+<tr><td>6</td><td>Людям нельзя доверять</td><td>Я открыт(а) доверию</td></tr>
+<tr><td>7</td><td>Я закрыт(а)</td><td>Я открыт(а) любви</td></tr>
+<tr><td>8</td><td>Любить себя — эгоизм</td><td>Любить себя — необходимость</td></tr>
+<tr><td>9</td><td>Внутренний ребёнок — слабость</td><td>Внутренний ребёнок — источник силы</td></tr>
+<tr><td>10</td><td>Они виноваты</td><td>Я отпускаю и свободен(на)</td></tr>
+<tr><td>11</td><td>Меня не понимают</td><td>Я говорю от сердца</td></tr>
+<tr><td>12</td><td>Я не ценю то, что есть</td><td>Я благодарен(на) за всё</td></tr>
+<tr><td>13</td><td>Любовь нужно заслужить</td><td>Любовь — моя природа</td></tr>
+<tr><td>14</td><td>Я боюсь близости</td><td>Я открыт(а) близости</td></tr>
+</table>
+</div>
+
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Утреннее дыхание сердцем</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Хентацу (убеждение дня)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Вечерний сеанс на сердце</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Дар дня</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Благодарность</label></div>
+</div>
+
+<h3>Дневник</h3>
+<p><b>Состояние сердца (1–10):</b></p>
+<input type="text" id="diary_mood" placeholder="Например: 7" oninput="saveDiary()">
+<p><b>Что чувствую:</b></p>
+<input type="text" id="diary_phrase" placeholder="Тепло, тяжесть, свобода..." oninput="saveDiary()">
+<p><b>Гокай — благодарен за:</b></p>
+<input type="text" id="diary_gokai" placeholder="За что благодарен сегодня" oninput="saveDiary()">
+<p><b>Заметки:</b></p>
+<textarea id="diary_notes" rows="4" placeholder="Что заметили в практике" oninput="saveDiary()"></textarea>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+function toggleDay(elem) {
+    var detail = elem.querySelector(".day-detail");
+    if (detail) {
+        if (detail.className.indexOf("show") >= 0) detail.className = "day-detail";
+        else detail.className = "day-detail show";
+    }
+}
+
+function toggleTech(elem) {
+    var body = elem.nextElementSibling;
+    if (body) {
+        if (body.className.indexOf("show") >= 0) body.className = "technique-body";
+        else body.className = "technique-body show";
+    }
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() {
+    playTone(660, 0.25, 0.35);
+    setTimeout(function() { playTone(880, 0.25, 0.35); }, 300);
+    setTimeout(function() { playTone(1100, 0.4, 0.4); }, 600);
+}
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById(id);
+    if (!display) return;
+    function updateDisplay() {
+        var m = Math.floor(remaining / 60);
+        var s = remaining % 60;
+        display.innerHTML = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+    startBeep();
+    updateDisplay();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) {
+            clearInterval(timers[id]); timers[id] = null;
+            updateDisplay(); endBeep(); return;
+        }
+        updateDisplay();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id] = null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id] = null; }
+    var display = document.getElementById(id);
+    if (display) {
+        var m = Math.floor(secs / 60); var s = secs % 60;
+        display.innerHTML = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 5; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_rel_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 5; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_rel_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["mood", "phrase", "gokai", "notes"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_rel_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["mood", "phrase", "gokai", "notes"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_rel_diary_" + fields[i]) || "";
+    }
+}
+// ============ СЕАНСЫ С ПОЗИЦИЯМИ ============
+var seanceState = {};
+
+function startSeance(key, totalSecs, positions) {
+    var id = 'seance_' + key;
+    if (timers[id]) clearInterval(timers[id]);
+    if (seanceState[key]) clearInterval(seanceState[key].interval);
+
+    var remaining = totalSecs;
+    var posIndex = 0;
+    var posRemaining = positions[0];
+    var totalRemaining = totalSecs;
+
+    var display = document.getElementById('t_' + id);
+    var fill = document.getElementById('f_' + id);
+    var hint = document.getElementById('pos_hint_' + key);
+    var posNames = getPosNames(key);
+
+    function updateDisplay() {
+        var m = Math.floor(totalRemaining / 60);
+        var s = totalRemaining % 60;
+        display.innerHTML = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        if (fill) fill.style.width = (totalRemaining / totalSecs * 100) + '%';
+    }
+
+    function showPosition(idx) {
+        if (posNames[idx]) hint.textContent = 'Позиция ' + (idx + 1) + ': ' + posNames[idx];
+    }
+
+    startBeep();
+    updateDisplay();
+    showPosition(0);
+
+    seanceState[key] = {
+        interval: setInterval(function() {
+            totalRemaining--;
+            posRemaining--;
+            updateDisplay();
+
+            if (posRemaining <= 0 && posIndex < positions.length - 1) {
+                posIndex++;
+                posRemaining = positions[posIndex];
+                playTone(770, 0.4, 0.35);
+                setTimeout(function(){ playTone(990, 0.4, 0.35); }, 200);
+                showPosition(posIndex);
+            }
+
+            if (totalRemaining <= 0) {
+                clearInterval(seanceState[key].interval);
+                seanceState[key] = null;
+                updateDisplay();
+                endBeep();
+                hint.textContent = 'Сеанс завершён. Гассё.';
+            }
+        }, 1000)
+    };
+    timers[id] = seanceState[key].interval;
+}
+
+function pauseTimer(id) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id] = null; }
+    var key = id.replace('seance_', '');
+    if (seanceState[key]) {
+        clearInterval(seanceState[key].interval);
+        seanceState[key] = null;
+    }
+}
+
+function resetSeance(key, totalSecs) {
+    var id = 'seance_' + key;
+    if (timers[id]) { clearInterval(timers[id]); timers[id] = null; }
+    if (seanceState[key]) { clearInterval(seanceState[key].interval); seanceState[key] = null; }
+    var display = document.getElementById('t_' + id);
+    var fill = document.getElementById('f_' + id);
+    var hint = document.getElementById('pos_hint_' + key);
+    var m = Math.floor(totalSecs / 60);
+    var s = totalSecs % 60;
+    display.innerHTML = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    if (fill) fill.style.width = '100%';
+    if (hint) hint.textContent = 'Нажми «Старт сеанса»';
+}
+
+function getPosNames(key) {
+    var names = {
+        heart: ['Сердце'],
+        heart_sun: ['Сердце', 'Солнечное сплетение'],
+        forgive: ['Сердце', 'Прощение'],
+        heart_eye: ['Сердце', 'Третий глаз'],
+        heart_throat: ['Сердце', 'Горло'],
+        all: ['Глаза и лоб', 'Виски', 'Затылок', 'Горло', 'Сердце', 'Солнечное сплетение', 'Низ живота']
+    };
+    return names[key] || [];
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

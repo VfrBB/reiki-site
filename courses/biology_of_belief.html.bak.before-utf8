@@ -1,0 +1,3581 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рэйки Бот v3</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0a0a12;color:#e0e0e0;padding-bottom:60px}
+.nav{position:fixed;top:0;left:0;right:0;background:rgba(10,10,18,.95);backdrop-filter:blur(10px);padding:8px 4px;display:flex;gap:4px;overflow-x:auto;z-index:100;border-bottom:1px solid #2a2a4a;scrollbar-width:thin}
+.nav button{white-space:nowrap;padding:6px 12px;border-radius:20px;border:1px solid #2a2a4a;background:#1a1a2e;color:#c0c0d0;font-size:13px;cursor:pointer;transition:all .2s}
+.nav button:hover{background:#2a2a4a;color:#fff}
+.nav button.active{background:linear-gradient(135deg,#4a4a8a,#6a6aaa);color:#fff;border-color:#6a6aaa}
+.section{display:none;max-width:800px;margin:0 auto;padding:60px 16px 20px}
+.section.active{display:block}
+h2{color:#a0a0ff;margin-bottom:16px;font-size:1.4em;border-bottom:1px solid #2a2a4a;padding-bottom:8px}
+h3{color:#8080c0;margin:20px 0 10px;font-size:1.15em}
+p{margin:8px 0;line-height:1.7}
+ul,ol{margin:8px 0 8px 20px;line-height:1.7}
+li{margin:4px 0}
+.timer-box{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:12px;padding:16px;margin:12px 0}
+.timer-display{font-size:2em;font-weight:bold;text-align:center;color:#a0a0ff;font-family:monospace;margin:8px 0}
+.timer-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.timer-btns button{padding:8px 20px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;font-size:14px;transition:all .2s}
+.timer-btns button:hover{background:#4a4a6a}
+.timer-btns button.start{background:#2a4a2a;border-color:#4a6a4a;color:#a0d0a0}
+.timer-btns button.pause{background:#4a4a2a;border-color:#6a6a4a;color:#d0d0a0}
+.timer-btns button.reset{background:#4a2a2a;border-color:#6a4a4a;color:#d0a0a0}
+.custom-time{display:flex;gap:8px;align-items:center;margin-top:8px;justify-content:center}
+.custom-time input{width:60px;padding:4px 8px;background:#0a0a12;border:1px solid #3a3a5a;color:#e0e0e0;border-radius:6px;text-align:center}
+.custom-time label{font-size:13px;color:#808090}
+.card{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin-top:0}
+.saved{color:#4a8a4a;font-size:12px;display:none}
+.saved.show{display:inline}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+th,td{border:1px solid #2a2a4a;padding:8px;text-align:left;font-size:13px}
+th{background:#1a1a2e;color:#8080c0}
+tr:nth-child(even){background:#12121e}
+.collapsible{cursor:pointer;padding:8px 12px;background:#1a1a2e;border:1px solid #2a2a4a;border-radius:8px;margin:8px 0;font-weight:bold;color:#a0a0ff}
+.collapsible:hover{background:#2a2a4a}
+.collapsible-content{display:none;padding:12px;background:#12121e;border:1px solid #2a2a4a;border-radius:0 0 8px 8px;margin-top:-8px}
+.collapsible-content.show{display:block}
+.bpm-btns{display:flex;gap:8px;margin-top:8px;justify-content:center}
+.bpm-btns button{padding:6px 16px;border-radius:6px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer}
+.bpm-btns button.active{background:#4a4a8a;color:#fff}
+textarea,input[type=text],input[type=number]{width:100%;padding:8px 12px;background:#0a0a12;border:1px solid #3a3a5a;color:#e0e0e0;border-radius:8px;font-size:14px;margin:4px 0;font-family:inherit;resize:vertical}
+textarea{min-height:80px}
+.save-btn{padding:8px 20px;border-radius:8px;border:1px solid #4a6a4a;background:#2a4a2a;color:#a0d0a0;cursor:pointer;margin-top:8px}
+.save-btn:hover{background:#3a5a3a}
+.bija-card{background:#1a1a2e;border-left:3px solid #6a6aaa;border-radius:0 12px 12px 0;padding:14px 16px;margin:12px 0}
+.bija-card h3{color:#a0a0ff}
+.bija-label{color:#808090;font-size:13px;margin:4px 0}
+.bija-text{color:#c0c0d0;margin:4px 0}
+.step-btns{display:flex;gap:8px;justify-content:space-between;margin:12px 0}
+.step-btns button{padding:8px 20px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;flex:1;max-width:120px}
+.audio-btn{padding:4px 12px;border-radius:6px;border:1px solid #3a3a5a;background:#2a2a4a;color:#a0a0a0;cursor:pointer;font-size:12px;margin-top:4px}
+.audio-btn:hover{background:#3a3a5a}
+.plan-week{background:#1a1a2e;border:1px solid #2a2a4a;border-radius:12px;padding:14px;margin:10px 0}
+.plan-week h3{color:#a0a0ff;margin-top:0}
+.plan-day{display:inline-block;padding:2px 8px;border-radius:4px;background:#2a2a4a;font-size:12px;margin:2px}
+.track-badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:11px;font-weight:bold;margin:2px}
+.track-a{background:#3a2a1a;color:#d0a060}
+.track-b{background:#1a3a2a;color:#60d0a0}
+.track-c{background:#1a2a3a;color:#60a0d0}
+.template-box{background:#12121e;border:1px solid #2a2a4a;border-radius:12px;padding:16px;margin:12px 0}
+.template-box textarea{min-height:200px;font-size:13px;line-height:1.6}
+.copy-btn{padding:6px 16px;border-radius:6px;border:1px solid #4a6a4a;background:#2a4a2a;color:#a0d0a0;cursor:pointer;margin-top:8px;font-size:13px}
+.copy-btn:hover{background:#3a5a3a}
+.master-card{background:#1a1a2e;border-left:3px solid #8a6aaa;border-radius:0 12px 12px 0;padding:14px 16px;margin:12px 0}
+.master-card h3{color:#b090d0}
+.lineage-tree{background:#12121e;border:1px solid #2a2a4a;border-radius:12px;padding:16px;margin:12px 0;font-size:13px;line-height:1.8}
+.lineage-branch{padding-left:20px;border-left:2px solid #3a3a5a;margin:4px 0}
+.checklist-item{display:flex;align-items:center;gap:8px;margin:6px 0}
+.checklist-item input[type=checkbox]{width:18px;height:18px;cursor:pointer}
+.habit-progress{background:#1a1a2e;border-radius:8px;padding:8px 12px;margin:8px 0}
+.progress-bar{height:8px;background:#2a2a4a;border-radius:4px;margin-top:4px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,#4a4a8a,#6a6aaa);border-radius:4px;transition:width .3s}
+
+.step-text{display:none;margin:8px 0;line-height:1.7;padding:10px;background:#12121e;border-radius:8px;border-left:3px solid #4a4a8a}
+.step-text.active{display:block}
+.step-indicator{text-align:center;color:#808090;font-size:13px;margin:4px 0 8px}
+.step-btns{display:flex;gap:8px;justify-content:center;margin:8px 0}
+.step-btns button{padding:6px 16px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;font-size:13px;transition:all .2s}
+.step-btns button:hover{background:#4a4a6a}
+.audio-panel{display:none;background:#12121e;border:1px solid #2a2a4a;border-radius:8px;padding:12px;margin:8px 0}
+.audio-panel.show{display:block}
+.audio-panel button{padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;font-size:13px;margin:4px;transition:all .2s}
+.audio-panel button:hover{background:#4a4a6a}
+.audio-panel button.active{background:#4a4a8a;color:#fff;border-color:#6a6aaa}
+.audio-panel button.stop{background:#4a2a2a;border-color:#6a4a4a;color:#d0a0a0}
+.audio-player{margin-top:8px}
+.pos-timer{background:#12121e;border:1px solid #3a3a5a;border-radius:10px;padding:12px;margin:10px 0}
+.pos-current{font-size:1.1em;color:#a0a0ff;margin:6px 0;text-align:center}
+.pos-display{font-size:1.8em;font-weight:bold;text-align:center;color:#a0d0a0;font-family:monospace;margin:8px 0}
+.pos-progress{display:flex;gap:4px;justify-content:center;margin:8px 0}
+.pos-dot{width:12px;height:12px;border-radius:50%;background:#2a2a4a;border:1px solid #3a3a5a}
+.pos-dot.active{background:#4a8a4a;border-color:#6aaa6a}
+.pos-dot.done{background:#4a4a6a}
+.pos-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pos-btns button{padding:8px 16px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;font-size:13px;transition:all .2s}
+.pos-btns button:hover{background:#4a4a6a}
+.pos-btns button.start{background:#2a4a2a;border-color:#4a6a4a;color:#a0d0a0}
+.pos-btns button.stop{background:#4a2a2a;border-color:#6a4a4a;color:#d0a0a0}
+.pos-time-set{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px}
+.pos-time-set input{width:60px;padding:4px 8px;background:#0a0a12;border:1px solid #3a3a5a;color:#e0e0e0;border-radius:6px;text-align:center}
+.pos-time-set label{font-size:13px;color:#808090}
+</style>
+</head>
+<body>
+<a href="../index.html" style="position: fixed; top: 15px; left: 15px; background: rgba(20, 40, 64, 0.9); color: #7eb8da; text-decoration: none; padding: 8px 16px; border-radius: 8px; font-family: sans-serif; font-size: 14px; z-index: 1000; border: 1px solid #2a4060;">← К чату</a>
+<!-- NAV -->
+<div class="nav" id="nav">
+<button onclick="showSection('den')" data-sec="den">☀️ День</button>
+<button onclick="showSection('main')" data-sec="main">🗓 Основная</button>
+<button onclick="showSection('svet')" data-sec="svet">💛 Свет</button>
+<button onclick="showSection('zvuk')" data-sec="zvuk">💙 Звук</button>
+<button onclick="showSection('slovo')" data-sec="slovo">💜 Слово</button>
+<button onclick="showSection('hara')" data-sec="hara">❤️ Хара</button>
+<button onclick="showSection('mastera')" data-sec="mastera">🌟 Мастера</button>
+<button onclick="showSection('plan')" data-sec="plan">🎯 План</button>
+<button onclick="showSection('shablony')" data-sec="shablony">📝 Шаблоны</button>
+<button onclick="showSection('treking')" data-sec="treking">📋 Трекинг</button>
+<button onclick="showSection('privychki')" data-sec="privychki">🌱 Привычки</button>
+<button onclick="showSection('spravochnik')" data-sec="spravochnik">📚 Справочник</button>
+</div>
+
+<!-- ====== ДЕНЬ ====== -->
+<div class="section" id="den">
+<h2>☀️ Дневные практики</h2>
+
+<div class="card">
+<h3>🟦 Дыхание по квадрату</h3>
+<p>4 фазы по 4 секунды: Вдох → Задержка → Выдох → Задержка</p>
+<div class="timer-box">
+<div class="timer-display" id="t-den-breath">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-den-breath',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-den-breath')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-den-breath',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время (мин):</label>
+<input type="number" id="ct-den-breath" value="5" min="1" max="120">
+<button onclick="setCustom('t-den-breath','ct-den-breath')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-den-breath">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('den-breath')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-den-breath">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'den-breath')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-den-breath"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>💆 Шея и плечи</h3>
+<p>3–5 минут. Снять напряжение, вернуть подвижность.</p>
+<p class="step-text active">Шаг 1. Позиция: сидя/стоя, спина прямая, плечи опущены. Дыхание: выдох длиннее вдоха (4:6), на выдохе — отпускать зажим.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-den-neck">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-den-neck',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-den-neck')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-den-neck',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-den-neck" value="5" min="1" max="120">
+<button onclick="setCustom('t-den-neck','ct-den-neck')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-den-neck">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('den-neck')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-den-neck">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'den-neck')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-den-neck"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>🟡 Дыхание Хара</h3>
+<p>Центрирование в харе. 10–15 минут.</p>
+<p class="step-text active">Шаг 1. Сядьте прямо, расслабьте плечи. Руки на животе.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-den-hara">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-den-hara',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-den-hara')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-den-hara',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-den-hara" value="10" min="1" max="120">
+<button onclick="setCustom('t-den-hara','ct-den-hara')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-den-hara">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('den-hara')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-den-hara">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'den-hara')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-den-hara"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>💚 Анахара</h3>
+<p>Раскрытие сердечной чакры. 15–20 минут.</p>
+<p class="step-text active">Шаг 1. Сядьте удобно. Руки в Гассё перед сердцем.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-den-anah">15:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-den-anah',900)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-den-anah')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-den-anah',900)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-den-anah" value="15" min="1" max="120">
+<button onclick="setCustom('t-den-anah','ct-den-anah')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-den-anah">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('den-anah')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-den-anah">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'den-anah')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-den-anah"></div>
+</div>
+</div>
+</div>
+
+<!-- ====== ОСНОВНАЯ ====== -->
+<div class="section" id="main">
+<h2>🗓 Основная недельная схема</h2>
+<p>Каждый день — утренняя (см. 🎯 План) и вечерняя практика. Не навёрстывай пропуски — просто продолжай по плану.</p>
+
+<h3>Понедельник — Рэй Джу</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Рэй Джу (утренний, активирующий)</li>
+<li>Вечер: Рэй Джу (вечерний, расслабление плеч/шеи/головы/лица)</li>
+<li>Символы: Чо Ку Рей + ДКМ</li>
+<li>Фокус: запуск потока, активация недели</li>
+</ul>
+
+<h3>Вторник — Котодама «Эй Эй Ки»</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Котодама (3 круга, корона ×3)</li>
+<li>Вечер: Котодама (повтор или Дзюмон)</li>
+<li>Фокус: вибрационная активация, корона</li>
+</ul>
+
+<h3>Среда — Сеанс с Хон Ша + ДКМ</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Сеанс (Хон Ша Зе Шонэн + ДКМ)</li>
+<li>Вечер: Повтор сеанса или Дзюмон</li>
+<li>Фокус: очищение, выход за пределы</li>
+</ul>
+
+<h3>Четверг — Медитация ДКМ</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Медитация ДКМ</li>
+<li>Вечер: ДКМ-медитация (5–10 мин) или Дзюмон</li>
+<li>Фокус: углубление, тишина</li>
+</ul>
+
+<h3>Пятница — Сеанс со всеми символами</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Сеанс (Чо Ку Рей + Хон Ша + ДКМ)</li>
+<li>Вечер: Дзюмон или тихий сеанс</li>
+<li>Фокус: полная гармонизация</li>
+</ul>
+
+<h3>Суббота — Дай Ко Ва + Дай Фа Шу</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Дай Ко Ва + Дай Фа Шу</li>
+<li>Вечер: Свободный выбор</li>
+<li>Фокус: расширение + проникновение</li>
+</ul>
+
+<h3>Воскресенье — Свободный выбор + ДКМ</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + Свободный выбор + ДКМ</li>
+<li>Вечер: Глубокая сессия или ДКМ-медитация</li>
+<li>Фокус: интеграция недели, отдых</li>
+</ul>
+
+<h3>📌 Ежедневные практики</h3>
+<p>🌅 <strong>Утро:</strong></p>
+<ul>
+<li>Подъём, душ</li>
+<li>Хацу Рей Хо (15 мин)</li>
+<li>Практика дня (10–15 мин)</li>
+<li>Биджа дня (5–10 мин) — по программе 60 дней</li>
+<li>Йога (Пн/Ср/Пт) или Цигун (Вт/Чт/Сб) — 20–30 мин</li>
+<li>Скорочтение (20 мин) или Память (10 мин)</li>
+</ul>
+<p>☀️ <strong>День:</strong></p>
+<ul>
+<li>Шея/плечи (3–5 мин) → раздел «☀️ День»</li>
+<li>Мысленное пропевание биджи в стрессе (1–2 мин)</li>
+</ul>
+<p>🌙 <strong>Вечер:</strong></p>
+<ul>
+<li>Практика дня или Дзюмон</li>
+<li>Дар недели (5 мин) — по плану 8 Даров</li>
+<li>Растяжка перед сном (10 мин)</li>
+<li>Гокай (1 пункт): Благодарен за: ___</li>
+<li>Итог: Самочувствие (1–10), Фраза дня</li>
+<li>Сон на спине</li>
+</ul>
+
+<h3>🔄 Логика чередования</h3>
+<ul>
+<li>Пн–Вт: активация (запуск, вибрация)</li>
+<li>Ср–Чт: углубление (очищение, медитация)</li>
+<li>Пт: гармонизация (всё вместе)</li>
+<li>Сб–Вс: расширение + интеграция</li>
+</ul>
+<p>Пропустил день — не навёрстывай, продолжай по плану. Тяжёлые практики не делать подряд.</p>
+</div>
+
+<!-- ====== СВЕТ ====== -->
+<div class="section" id="svet">
+<h2>💛 Свет — Техники Рэйки</h2>
+
+<div class="card">
+<h3>Хацу Рей Хо</h3>
+<p>Базовая настройка, утренняя практика. 15 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Позиция и руки</b><br>Встаньте или сядьте удобно, спина прямая, плечи опущены. Ладони в Гассё (ладони вместе перед грудью, пальцы вверх). Расстояние между ладонями 3–5 см. Пальцы не сжимать плотно — лёгкое касание.</div>
+<div class="step-text"><b>Дыхание</b><br>Брюшное, ритм 4:6 — вдох 4 секунды, выдох 6 секунд. Выдох длиннее — это расслабляет. Дышать через нос. Грудь и плечи неподвижны, двигается только живот.</div>
+<div class="step-text"><b>Внимание</b><br>Фокус в хара — центр живота, 3 см ниже пупка. Не напрягайте ум, просто мягко удерживайте внимание там. Если отвлеклись — спокойно вернитесь к хара.</div>
+<div class="step-text"><b>Воображение</b><br>Золотой свет в хара, расширяющийся с каждым вдохом. Свет заполняет живот, поднимается к груди, голове, выходит за пределы тела. Тёплый, мягкий, живой.</div>
+<div class="step-text"><b>Намерение</b><br>«Я открываюсь потоку Рэйки. Пусть энергия течёт через меня свободно». Произнесите мысленно 3 раза. Не форсируйте — просто позвольте.</div>
+<div class="step-text"><b>Ощущение потока</b><br>Держите Гассё, почувствуйте тепло между ладонями. Покалывание, пульсация, тяжесть — любые ощущения нормальны. Не ищите конкретного ощущения, просто наблюдайте.</div>
+<div class="step-text"><b>Завершение и фаза молчания</b><br>Медленно опустите руки на бёдра ладонями вверх. Поблагодарите: «Благодарю Рэйки». Фаза молчания 1 минута — просто сидите, не анализируя. Не торопитесь вставать.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-hatsurei">15:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-hatsurei',900)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-hatsurei')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-hatsurei',900)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-hatsurei" value="15" min="1" max="120">
+<button onclick="setCustom('t-svet-hatsurei','ct-svet-hatsurei')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-hatsurei">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-hatsurei')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-hatsurei">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-hatsurei')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-hatsurei"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Рэй Джу (утренний)</h3>
+<p>Активирующая практика для запуска потока. 10–15 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Позиция и руки</b><br>Сядьте удобно, спина прямая. Ладони в Гассё перед грудью. Плечи опущены, челюсть расслаблена.</div>
+<div class="step-text"><b>Дыхание</b><br>Брюшное, ритм 4:4 — равные фазы вдоха и выдоха. Энергизирующий ритм. Дышите через нос, живот расширяется на вдохе.</div>
+<div class="step-text"><b>Внимание и воображение</b><br>Фокус на ладонях. Представьте свет, исходящий от ладоней, заполняющий тело сверху вниз: голова → шея → плечи → грудь → живот → ноги. Тёплый поток, как солнечный свет.</div>
+<div class="step-text"><b>Намерение</b><br>«Я активирую поток Рэйки на весь день. Пусть энергия наполнит каждое моё действие». Мысленно 3 раза.</div>
+<div class="step-text"><b>Завершение</b><br>Опустите руки на колени. Поблагодарите. Фаза молчания 1 минута. Не вскакивайте — дайте энергии улечься.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-reiju-am">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-reiju-am',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-reiju-am')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-reiju-am',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-reiju-am" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-reiju-am','ct-svet-reiju-am')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-reiju-am">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-reiju-am')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-reiju-am">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-reiju-am')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-reiju-am"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Рэй Джу (вечерний)</h3>
+<p>Расслабление плеч, шеи, головы, лица. 10–15 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Позиция и руки</b><br>Сядьте или лягте удобно. Ладони на бёдрах ладонями вверх или на животе. Плечи опущены, лицо расслаблено.</div>
+<div class="step-text"><b>Дыхание</b><br>Брюшное, ритм 4:8 — вдох 4 секунды, выдох 8 секунд. Длинный выдох = глубокое расслабление. С каждым выдохом отпускайте напряжение.</div>
+<div class="step-text"><b>Внимание</b><br>Фокус на плечах, шее, голове, лице. Поочерёдно «сканируйте» каждую зону. Где находите напряжение — направляйте туда выдох.</div>
+<div class="step-text"><b>Воображение и намерение</b><br>Тёплая вода стекает от макушки вниз, унося напряжение дня. «Я отпускаю напряжение дня. Тело отдыхает, ум успокаивается». Мысленно 3 раза.</div>
+<div class="step-text"><b>Завершение</b><br>Поблагодарите. Фаза молчания 2 минуты. Если лёжа — можно переходить ко сну. Если сидя — вставайте медленно.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-reiju-pm">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-reiju-pm',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-reiju-pm')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-reiju-pm',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-reiju-pm" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-reiju-pm','ct-svet-reiju-pm')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-reiju-pm">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-reiju-pm')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-reiju-pm">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-reiju-pm')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-reiju-pm"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Сеанс Рэйки</h3>
+<p>Полный сеанс с позициями рук. 8 позиций по 3 минуты (по умолчанию).</p>
+<div class="pos-timer">
+<div class="pos-current" id="session-pos-current">Позиция 1: Руки на глазах и лбу</div>
+<div class="pos-display" id="session-pos-display">03:00</div>
+<div class="pos-progress" id="session-dots"></div>
+<div class="pos-btns">
+<button class="start" onclick="startSession()">▶ Старт</button>
+<button class="pause" onclick="pauseSession()">⏸ Пауза</button>
+<button class="reset" onclick="resetSession()">↺ Сброс</button>
+</div>
+<div class="pos-time-set">
+<label>Минут на позицию:</label>
+<input type="number" id="session-pos-min" value="3" min="1" max="20">
+<button onclick="setSessionTime(document.getElementById('session-pos-min'))">Установить</button>
+</div>
+</div>
+<p style="font-size:13px;color:#808090;margin-top:8px">Звуковой сигнал между позициями. Таймер автоматически переходит к следующей позиции.</p>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-seans')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-seans">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-seans')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-seans"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Медитация ДКМ</h3>
+<p>Углубление через символ Дай Кумио. 10–20 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Позиция и руки</b><br>Сядьте удобно. Ладони в Гассё перед грудью. Спина прямая, плечи опущены.</div>
+<div class="step-text"><b>Активация символа</b><br>Мысленно нарисуйте символ ДКМ перед собой 3 раза. Произнесите его имя 3 раза (мысленно или шёпотом). Почувствуйте отклик в теле.</div>
+<div class="step-text"><b>Дыхание</b><br>Брюшное, медленное. Ритм 4:8 — вдох 4 секунды, выдох 8 секунд. Дыхание тихое, почти незаметное. Глубокое, но без усилия.</div>
+<div class="step-text"><b>Внимание и воображение</b><br>Фокус на символе ДКМ, растворяющемся в теле. Свет символа заполняет каждую клетку. Тело становится прозрачным, светящимся.</div>
+<div class="step-text"><b>Фаза молчания</b><br>5 минут тишины после активации. Не держите ум на чём-то конкретном — просто покой. Если приходят мысли — не гоните, наблюдайте и отпускайте. Завершение: Гассё, благодарность.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-dkm">15:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-dkm',900)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-dkm')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-dkm',900)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-dkm" value="15" min="1" max="120">
+<button onclick="setCustom('t-svet-dkm','ct-svet-dkm')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-dkm">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-dkm')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-dkm">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-dkm')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-dkm"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дай Ко Ва</h3>
+<p>Расширение энергии, глубокое очищение. 10–15 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Позиция и руки</b><br>Сядьте удобно. Ладони в Гассё. Спина прямая, тело расслаблено.</div>
+<div class="step-text"><b>Активация символа</b><br>Мысленно нарисуйте Дай Ко Ва 3 раза. Произнесите имя 3 раза. Ощутите отклик — тепло, пульсацию, расширение.</div>
+<div class="step-text"><b>Внимание и воображение</b><br>Фокус на расширении энергии от центра тела (хара) к периферии — коже, за пределы тела. Свет расширяется, как волна. Очищение происходит через расширение, не через усилие.</div>
+<div class="step-text"><b>Фаза молчания</b><br>Наблюдайте поток. Не направляйте — позвольте энергии двигаться самой. Завершение: Гассё, благодарность. Фаза молчания 3 минуты.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-daikova">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-daikova',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-daikova')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-daikova',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-daikova" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-daikova','ct-svet-daikova')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-daikova">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-daikova')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-daikova">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-daikova')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-daikova"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Глубокая сессия</h3>
+<p>Полная гармонизация со всеми символами. 45–60 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Подготовка</b><br>Начните с Хацу Рей Хо для настройки (15 мин). Сядьте удобно, спина прямая. Ладони в Гассё.</div>
+<div class="step-text"><b>Активация всех символов</b><br>Мысленно нарисуйте все 4 символа перед собой: Чо Ку Рей, Сей Хе Ки, Хон Ша Зе Шонэн, ДКМ. Каждый 3 раза, с именем. Почувствуйте каждый символ в теле.</div>
+<div class="step-text"><b>Дыхание</b><br>Брюшное, ритм 4:6. Вдох — принятие энергии, выдох — распространение. Дыхание тихое, глубокое.</div>
+<div class="step-text"><b>Внимание</b><br>Фокус на потоке через все чакры — от макушки до копчика. Энергия течёт сверху вниз и снизу вверх, встречаясь в сердце.</div>
+<div class="step-text"><b>Воображение</b><br>Свет заполняет тело сверху вниз, каждая клетка насыщается. Тело становится прозрачным, как хрусталь, свет проходит насквозь.</div>
+<div class="step-text"><b>Завершение и фаза молчания</b><br>Гассё, благодарность. Фаза молчания 10 минут — просто покой. Не вставайте резко, дайте телу привыкнуть. Поблагодарите каждый символ.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-deep">45:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-deep',2700)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-deep')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-deep',2700)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-deep" value="45" min="1" max="120">
+<button onclick="setCustom('t-svet-deep','ct-svet-deep')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-deep">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-deep')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-deep">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-deep')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-deep"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бенедикт Кэрэуш — Метод 1: Свет в ладонях</h3>
+<p>Активация чувствительности рук. 5–10 минут.</p>
+<div class="step-indicator"></div>
+<div class="step-text active"><b>Подготовка рук</b><br>Потрите ладони друг о друга 10 секунд. Разведите ладони на 5–10 см. Почувствуйте тепло, покалывание, магнетизм между ними.</div>
+<div class="step-text"><b>Внимание и дыхание</b><br>Фокус между ладонями. Дыхание брюшное, ритм 4:6. С каждым вдохом ощущение усиливается, с выдохом — распространяется.</div>
+<div class="step-text"><b>Намерение</b><br>«Мои руки — проводники Рэйки. Я чувствую поток». Медленно сближайте и разводите ладони, ощущая энергетический шар.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-ben1">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-ben1',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-ben1')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-ben1',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-ben1" value="5" min="1" max="120">
+<button onclick="setCustom('t-svet-ben1','ct-svet-ben1')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-ben1">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-ben1')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-ben1">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-ben1')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-ben1"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бенедикт — Метод 2: Душ Рэйки</h3>
+<p>Очищение ауры. 5 мин.</p>
+<div class="step-text active"><b>Позиция</b><br>Встаньте или сядьте. Руки над головой, ладонями вниз, не касаясь тела. Внимание на потоке энергии сверху.</div>
+<div class="step-text"><b>Воображение и намерение</b><br>Поток света омывает тело сверху вниз, как душ. «Я очищаю ауру от чужеродных энергий». Медленно ведите руками вдоль тела вниз, сбрасывая.</div>
+<div class="step-text"><b>Завершение</b><br>Потрясите кистями, сбрасывая остатки. Поблагодарите.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-ben2">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-ben2',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-ben2')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-ben2',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-ben2" value="5" min="1" max="120">
+<button onclick="setCustom('t-svet-ben2','ct-svet-ben2')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-ben2">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-ben2')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-ben2">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-ben2')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-ben2"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бенедикт — Метод 3: Излучать Рэйки</h3>
+<p>Энергия излучается всем телом. 10 мин.</p>
+<div class="step-text active"><b>Позиция</b><br>Сядьте или лягте. Руки вдоль тела, ладони вверх. Тело расслаблено, спина прямая (если сидя).</div>
+<div class="step-text"><b>Воображение</b><br>Энергия излучается каждой порой кожи. Свет идёт от центра тела во все стороны, как солнце. Вы — источник, а не проводник.</div>
+<div class="step-text"><b>Намерение и завершение</b><br>«Я излучаю Рэйки всем существам». Дыхание брюшное, ритм 4:6. Завершение: поблагодарите, потянитесь.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-ben3">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-ben3',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-ben3')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-ben3',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-ben3" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-ben3','ct-svet-ben3')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-ben3">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-ben3')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-ben3">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-ben3')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-ben3"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бенедикт — Метод 4: Связь с Высшим Я</h3>
+<p>Общение с Высшим Я. 10 мин.</p>
+<div class="step-text active"><b>Позиция</b><br>Сядьте удобно. Ладони на сердце. Закройте глаза. Дыхание брюшное, ритм 4:8.</div>
+<div class="step-text"><b>Обращение</b><br>«Моё Высшее Я, я приглашаю тебя в общение». Ждите отклика — ощущение, слово, образ. Не форсируйте.</div>
+<div class="step-text"><b>Слушание и завершение</b><br>Просто будьте в присутствии Высшего Я. Не анализируйте. Завершение: «Благодарю». Поблагодарите.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-ben4">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-ben4',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-ben4')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-ben4',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-ben4" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-ben4','ct-svet-ben4')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-ben4">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-ben4')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-ben4">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-ben4')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-ben4"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бенедикт — Метод 5: Руководство от Высшего Я</h3>
+<p>Утром и вечером — аффирмации.</p>
+<p>Утром: «Сегодня я буду делать всё так, как должен делать, руководимый своим Высшим Я».</p>
+<p>Вечером: «Я благодарю тебя, моё Высшее Я, за руководство».</p>
+<span class="saved" id="sv-svet-ben5">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-ben5')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-ben5">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-ben5')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-ben5"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бенедикт — Метод 6: Самопосвящение</h3>
+<p>Энергетический шар в сердечную чакру. 10 мин.</p>
+<div class="step-text active"><b>Подготовка</b><br>Сядьте удобно. Сформируйте энергетический шар между ладонями (как в Методе 1).</div>
+<div class="step-text"><b>Помещение в сердце</b><br>Медленно поднесите ладони к груди. «Я наполняю сердце светом Рэйки». Вдохните шар в сердечную чакру.</div>
+<div class="step-text"><b>Завершение</b><br>Руки на сердце. Почувствуйте тепло, расширение. Поблагодарите. Фаза молчания 2 минуты.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-ben6">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-ben6',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-ben6')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-ben6',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-ben6" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-ben6','ct-svet-ben6')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-ben6">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-ben6')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-ben6">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-ben6')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-ben6"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бевелл — Фиолетовое пламя</h3>
+<p>Очищение от негатива. 5 мин.</p>
+<div class="step-text active"><b>Позиция и воображение</b><br>Сядьте удобно. Представьте фиолетовое пламя вокруг тела — от стоп до макушки. Пламя не жжёт, оно трансформирует.</div>
+<div class="step-text"><b>Намерение</b><br>«Фиолетовое пламя, очисти меня от всего негативного». Дыхание брюшное. Фокус на пламени.</div>
+<div class="step-text"><b>Завершение</b><br>Пламя утишается, становится светом. Поблагодарите.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-bev1">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-bev1',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-bev1')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-bev1',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-bev1" value="5" min="1" max="120">
+<button onclick="setCustom('t-svet-bev1','ct-svet-bev1')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-bev1">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-bev1')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-bev1">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-bev1')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-bev1"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бевелл — Кристалл Усуи</h3>
+<p>Кристалл света над головой. 10 мин.</p>
+<div class="step-text active"><b>Воображение</b><br>Представьте кристалл света над макушкой. Луч из кристалла входит через макушку, заполняет тело.</div>
+<div class="step-text"><b>Внимание</b><br>Фокус на потоке сверху вниз. Дыхание брюшное, ритм 4:6. «Я принимаю свет кристалла».</div>
+<div class="step-text"><b>Завершение</b><br>Кристалл растворяется, свет остаётся в теле. Поблагодарите.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-bev2">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-bev2',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-bev2')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-bev2',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-bev2" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-bev2','ct-svet-bev2')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-bev2">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-bev2')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-bev2">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-bev2')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-bev2"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бевелл — Голограмма</h3>
+<p>Исцеление на всех уровнях. 10 мин.</p>
+<div class="step-text active"><b>Воображение</b><br>Представьте себя как голограмму — тело физическое, эмоциональное, ментальное, духовное одновременно.</div>
+<div class="step-text"><b>Намерение</b><br>«Я исцеляюсь на всех уровнях». Свет заполняет каждый уровень. Дыхание брюшное.</div>
+<div class="step-text"><b>Завершение</b><br>Голограмма стабилизируется. Поблагодарите. Фаза молчания 2 минуты.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-bev3">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-bev3',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-bev3')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-bev3',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-bev3" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-bev3','ct-svet-bev3')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-bev3">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-bev3')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-bev3">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-bev3')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-bev3"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бевелл — Решётки, нити, порталы, стихии, цвет</h3>
+<p>Световые решётки, нити чакр, порталы. 10 мин.</p>
+<div class="step-text active"><b>Выбор элемента</b><br>Выберите: решётка света вокруг тела, нити между чакрами, портал перед собой, стихия (огонь, вода, воздух, земля) или цвет.</div>
+<div class="step-text"><b>Работа</b><br>Фокус на выбранном элементе. Дыхание брюшное. «Я работаю с [элемент] для исцеления».</div>
+<div class="step-text"><b>Завершение</b><br>Элемент растворяется, результат остаётся. Поблагодарите.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-bev4">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-bev4',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-bev4')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-bev4',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-bev4" value="10" min="1" max="120">
+<button onclick="setCustom('t-svet-bev4','ct-svet-bev4')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-bev4">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-bev4')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-bev4">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-bev4')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-bev4"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>📖 Бевелл — Прощение, ангельская сфера и др.</h3>
+<p>Прощение, ангелы, друиды, благодарность, Рэйджу, дистанционное, соль, поэзия, ИИ. 15 мин.</p>
+<div class="step-text active"><b>Выбор практики</b><br>Прощение — отпустите обиду. Ангельская сфера — призовите ангелов. Друиды — связь с природой. Благодарность — за всё. Дистанционное — пошлите Рэйки. Соль — очищение. Поэзия — вдохновение. ИИ — сотрудничество с сознанием.</div>
+<div class="step-text"><b>Работа</b><br>Фокус на выбранной практике. Дыхание брюшное, ритм 4:6. Намерение в соответствии с практикой.</div>
+<div class="step-text"><b>Завершение</b><br>Поблагодарите. Фаза молчания 3 минуты.</div>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-svet-bev5">15:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-svet-bev5',900)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-svet-bev5')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-svet-bev5',900)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-svet-bev5" value="15" min="1" max="120">
+<button onclick="setCustom('t-svet-bev5','ct-svet-bev5')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-svet-bev5">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('svet-bev5')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-svet-bev5">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'svet-bev5')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-svet-bev5"></div>
+</div>
+</div>
+</div>  
+<div class="section" id="zvuk">
+<h2>💙 Звук — Котодама и Биджи</h2>
+
+<h3>Дзюмон vs Котодама</h3>
+<p><strong>Дзюмон</strong> — мысленное произнесение имени символа (3 раза).</p>
+<p><strong>Котодама</strong> — пропевание слогов символа. Три круга по 3 повторения = 9 раз.</p>
+<p>Три уровня: тело → тонкое тело → душа. Тембр: низкий — корень, средний — сердце, высокий — голова.</p>
+<table>
+<tr><th>Символ</th><th>Слоги</th><th>Зона</th><th>Принцип</th></tr>
+<tr><td>Чо Ку Рей</td><td>Эй-Эй-Ки</td><td>Корона</td><td>Активация</td></tr>
+<tr><td>Сей Хе Ки</td><td>Эй-Сей-Хи-Ки</td><td>Сердце</td><td>Эмоции</td></tr>
+<tr><td>Хон Ша Зе</td><td>Эй-Хо-Со-Ки</td><td>Третий глаз</td><td>Ментальное</td></tr>
+<tr><td>ДКМ</td><td>Эй-Дай-Ко-Ми-О</td><td>Всё тело</td><td>Мастерский</td></tr>
+</table>
+
+<h3>Котодама — практика</h3>
+<p>Прогревание и тишина равны по длительности.</p>
+<div class="card">
+<p>🔥 Прогревание:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-koto-heat">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-koto-heat',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-koto-heat')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-koto-heat',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-koto-heat" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-koto-heat','ct-zvuk-koto-heat')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-koto-heat">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-koto-heat')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-koto-heat">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-koto-heat')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-koto-heat"></div>
+</div>
+</div>
+<div class="card">
+<p>🤫 Тишина:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-koto-silence">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-koto-silence',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-koto-silence')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-koto-silence',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-koto-silence" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-koto-silence','ct-zvuk-koto-silence')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-koto-silence">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-koto-silence')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-koto-silence">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-koto-silence')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-koto-silence"></div>
+</div>
+</div>
+
+<h3>📖 13 бидж из книги Атмы Ручиры</h3>
+<p>«Биджа-Рэйки. Священные семя-звуки». Три правила для каждой: звуки, визуализация, ощущения.</p>
+
+<div class="bija-card">
+<h3>Биджа 1. Ом</h3>
+<p class="bija-label"><strong>Назначение:</strong> Просветление через душу</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «о» → живот, «м» → голова. Произноси плавно.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Свет в животе, поднимается к голове.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Тепло в животе, лёгкость в голове.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija1">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija1',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija1')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija1',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija1" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija1','ct-zvuk-bija1')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija1">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija1')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija1">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija1')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija1"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 2. Аум</h3>
+<p class="bija-label"><strong>Назначение:</strong> Просветление через триаду (Брахма, Сарасвати, Шива)</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «а» → пространство, «у» → переход, «м» → голова.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Пространство открывается, энергия к макушке.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Расширение в груди, вибрация в голове.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija2">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija2',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija2')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija2',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija2" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija2','ct-zvuk-bija2')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija2">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija2')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija2">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija2')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija2"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 3. Хум</h3>
+<p class="bija-label"><strong>Назначение:</strong> Очищение от негатива, снятие напряжения</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> Произносить (не петь!). «Ху» не разделять.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Тёмная энергия выходит, растворяется.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Облегчение, тепло в солнечном сплетении.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija3">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija3',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija3')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija3',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija3" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija3','ct-zvuk-bija3')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija3">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija3')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija3">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija3')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija3"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 4. Хаум</h3>
+<p class="bija-label"><strong>Назначение:</strong> Самовыражение, самореализация</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «ха» (смех) + «ум» (возврат внутрь).</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Энергия выходит и возвращается обогащённой.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Радость, свобода в груди, ясность.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija4">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija4',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija4')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija4',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija4" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija4','ct-zvuk-bija4')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija4">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija4')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija4">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija4')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija4"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 5. Хрих</h3>
+<p class="bija-label"><strong>Назначение:</strong> Очищение, Земли Сукхавати</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «хр» одновременно. «и» → темечко.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Очищающий свет по позвоночнику к темечку.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Озон очищения, прохлада в макушке.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija5">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija5',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija5')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija5',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija5" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija5','ct-zvuk-bija5')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija5">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija5')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija5">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija5')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija5"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 6. Ам</h3>
+<p class="bija-label"><strong>Назначение:</strong> Слияние с Брахмой, божественность</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> Границы стираются. Мягко.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Расширение за пределы тела, слияние.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Безграничность, покой.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija6">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija6',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija6')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija6',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija6" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija6','ct-zvuk-bija6')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija6">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija6')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija6">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija6')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija6"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 7. Аим</h3>
+<p class="bija-label"><strong>Назначение:</strong> Сарасвати, отдых в энергиях Вселенной</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «и» → центр Вселенной. Протяжно.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Луч света из Вселенной через макушку.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Наполненность, сила, ясность.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija7">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija7',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija7')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija7',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija7" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija7','ct-zvuk-bija7')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija7">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija7')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija7">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija7')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija7"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 8. Бам</h3>
+<p class="bija-label"><strong>Назначение:</strong> Шива, разрушение ограничений</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «ба» не разделять. Энергичный.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Ограничения разрушаются, гнев трансформируется.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Освобождение, тепло, выброс.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija8">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija8',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija8')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija8',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija8" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija8','ct-zvuk-bija8')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija8">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija8')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija8">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija8')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija8"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 9. Шрим</h3>
+<p class="bija-label"><strong>Назначение:</strong> Лакшми, душевное равновесие</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «р» — переключатель. Плавно. С повтором «ш».</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Поток изобилия наполняет тело.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Умиротворение, тепло в сердце.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija9">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija9',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija9')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija9',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija9" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija9','ct-zvuk-bija9')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija9">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija9')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija9">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija9')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija9"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 10. Ум</h3>
+<p class="bija-label"><strong>Назначение:</strong> Вишну, очищение лобных долей</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «у» носовой → лобные доли.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Очищение лба, растворение программ.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Ясность в голове, лёгкость.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija10">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija10',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija10')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija10',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija10" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija10','ct-zvuk-bija10')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija10">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija10')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija10">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija10')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija10"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 11. Дум</h3>
+<p class="bija-label"><strong>Назначение:</strong> Дурга, защита от внешних негативов</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> Не делить. «Ду» быстро, взрывная волна.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Защитный купол вокруг тела.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Ограждение, сила, устойчивость.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija11">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija11',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija11')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija11',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija11" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija11','ct-zvuk-bija11')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija11">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija11')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija11">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija11')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija11"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 12. Рам</h3>
+<p class="bija-label"><strong>Назначение:</strong> Агни, божественная любовь</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «ра» → растворение в любви. Протяжно.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Любовь заполняет тело и выходит за пределы.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Тепло любви, блаженство.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija12">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija12',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija12')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija12',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija12" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija12','ct-zvuk-bija12')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija12">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija12')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija12">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija12')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija12"></div>
+</div>
+</div>
+
+<div class="bija-card">
+<h3>Биджа 13. Аоум (бонус)</h3>
+<p class="bija-label"><strong>Назначение:</strong> Объединение Ом и Аум</p>
+<p class="bija-text">🔊 <strong>Звуки:</strong> «а»+«о»+«у»+«м». Все области сразу.</p>
+<p class="bija-text">👁 <strong>Визуализация:</strong> Единый поток: живот + пространство + голова.</p>
+<p class="bija-text">✋ <strong>Ощущения:</strong> Целостность, гармония всех уровней.</p>
+<p class="bija-label">🔥 Таймер прогревания:</p>
+<div class="timer-box">
+<div class="timer-display" id="t-zvuk-bija13">03:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-zvuk-bija13',180)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-zvuk-bija13')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-zvuk-bija13',180)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-zvuk-bija13" value="3" min="1" max="120">
+<button onclick="setCustom('t-zvuk-bija13','ct-zvuk-bija13')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-zvuk-bija13">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('zvuk-bija13')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-zvuk-bija13">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'zvuk-bija13')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-zvuk-bija13"></div>
+</div>
+</div>
+
+<h3>📋 Программа 60 дней — Биджа-Рэйки</h3>
+<p>4 дня на каждую биджу + 4 дня Аоум + 4 дня целительского сеанса + 5 дней диплом = 61 день.</p>
+
+<div class="plan-week">
+<h3>Неделя 1 (дни 1–4): Ом</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 1 — Ом</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 1 — Видеть сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 2 (дни 5–8): Аум</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 2 — Аум</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 1 — Видеть сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 3 (дни 9–12): Хум</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 3 — Хум</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 2 — Слышать сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 4 (дни 13–16): Хаум</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 4 — Хаум</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 2 — Слышать сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 5 (дни 17–20): Хрих</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 5 — Хрих</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 3 — Чувствовать сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 6 (дни 21–24): Ам</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 6 — Ам</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 3 — Чувствовать сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 7 (дни 25–28): Аим</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 7 — Аим</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 4 — Говорить сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 8 (дни 29–32): Бам</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 8 — Бам</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 4 — Говорить сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 9 (дни 33–36): Шрим</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 9 — Шрим</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 5 — Жить через сердце</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 10 (дни 37–40): Ум</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 10 — Ум</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 5 — Жить через сердце</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 11 (дни 41–44): Дум</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 11 — Дум</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 6 — Наслаждаться сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 12 (дни 45–48): Рам</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 12 — Рам</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 6 — Наслаждаться сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 13 (дни 49–52): Аоум</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Биджа 13 — Аоум (объединение)</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 7 — Исцелять сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 14 (дни 53–56): Целительский сеанс</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Урок 14 — 9 шагов целительского сеанса</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 7 — Исцелять сердцем</p>
+</div>
+<div class="plan-week">
+<h3>Неделя 15 (дни 57–61): Диплом</h3>
+<p><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button> Диплом Мастера Биджа-Рэйки</p>
+<p><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button> Дар 8 — Просветление через сердце</p>
+</div>
+
+<h3>🎯 Контрольные точки</h3>
+<ul>
+<li><strong>День 15</strong> — промежуточный обзор (биджи 1–3, дары 1–2)</li>
+<li><strong>День 31</strong> — середина пути (биджи 1–7, дары 1–4)</li>
+<li><strong>День 45</strong> — предпоследняя проверка (биджи 1–11, дары 1–6)</li>
+<li><strong>День 61</strong> — финал: диплом + все 8 даров</li>
+</ul>
+</div>
+
+<!-- ====== СЛОВО ====== -->
+<div class="section" id="slovo">
+<h2>💜 Слово — 8 Даров, упражнения, 3 потока</h2>
+<p>Мастер-класс Дарьи Трухиной (ANIMAWAY). Ступень 3–4: духовный уровень.</p>
+
+<h3>Ядро Души и Тело Света</h3>
+<p><strong>Ядро Души</strong> — глубинный центр, связь с божественным источником.</p>
+<p><strong>Тело Света</strong> — световое тело, канал для энергии Рэйки высшего уровня.</p>
+
+<div class="card">
+<h3>Упражнение 1 — Активация сознания Мастера</h3>
+<p>Соединение с внутренним Учителем.</p>
+<p>Я соединяюсь с внутренним Учителем<br>Я принимаю мудрость изнутри<br>Я всегда получаю нужные ответы и направление</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-ex1">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-ex1',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-ex1')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-ex1',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-ex1" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-ex1','ct-slovo-ex1')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-ex1">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-ex1')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-ex1">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-ex1')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-ex1"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Упражнение 2 — Активация тела света</h3>
+<p>Синхронизация с идеальной матрицей здоровья.</p>
+<p>Я живу в Свете<br>Я пребываю в Свете<br>Я есть Свет</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-ex2">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-ex2',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-ex2')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-ex2',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-ex2" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-ex2','ct-slovo-ex2')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-ex2">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-ex2')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-ex2">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-ex2')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-ex2"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Упражнение 3 — Раскрытие Высшего Я</h3>
+<p>Доступ к высшему сознанию.</p>
+<p>Я имею доступ к высшему сознанию<br>Я всегда получаю нужные ответы и решения<br>Высшее Я заботится обо мне</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-ex3">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-ex3',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-ex3')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-ex3',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-ex3" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-ex3','ct-slovo-ex3')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-ex3">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-ex3')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-ex3">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-ex3')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-ex3"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Упражнение 4 — Активация энергии Души</h3>
+<p>Соединение с душой.</p>
+<p>Я есть Душа<br>Я чувствую связь с Душой<br>Душа заботится обо мне</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-ex4">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-ex4',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-ex4')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-ex4',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-ex4" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-ex4','ct-slovo-ex4')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-ex4">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-ex4')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-ex4">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-ex4')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-ex4"></div>
+</div>
+</div>
+
+<h3>8 Даров Мастера традиционного Рэйки</h3>
+<p>Все дары — через сердце. Код → Дай Кумио.</p>
+
+<div class="card">
+<h3>Дар 1: Видеть сердцем</h3>
+<p>Видение не глазами, а сердцем. Код: «Научи меня видеть через сердце» → Дай Кумио. Применяй: в общении, в выборе пути.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d1">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d1',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d1')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d1',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d1" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d1','ct-slovo-d1')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d1">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d1')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d1">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d1')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d1"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 2: Слышать сердцем</h3>
+<p>Слышание не ушами, а сердцем. Код: «Научи меня слышать через сердце» → Дай Кумио. Применяй: в диалогах, в решениях.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d2">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d2',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d2')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d2',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d2" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d2','ct-slovo-d2')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d2">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d2')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d2">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d2')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d2"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 3: Чувствовать сердцем</h3>
+<p>Чуткость на уровне души. Код: «Научи меня чувствовать через сердце» → Дай Кумио. Применяй: в целительстве, в отношениях.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d3">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d3',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d3')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d3',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d3" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d3','ct-slovo-d3')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d3">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d3')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d3">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d3')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d3"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 4: Говорить сердцем</h3>
+<p>Слова от сердца, не от ума. Код: «Научи меня говорить через сердце» → Дай Кумио. Применяй: в общении, в аффирмациях.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d4">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d4',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d4')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d4',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d4" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d4','ct-slovo-d4')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d4">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d4')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d4">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d4')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d4"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 5: Жить через сердце</h3>
+<p>Жизнь из сердца, не из ума. Код: «Научи меня быть честным с собой, жить через сердце» → Дай Кумио. Применяй: во всём.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d5">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d5',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d5')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d5',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d5" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d5','ct-slovo-d5')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d5">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d5')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d5">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d5')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d5"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 6: Наслаждаться сердцем</h3>
+<p>Вкус к жизни через сердце. Код: «Научи наслаждаться жизнью» → Дай Кумио. Применяй: в еде, в природе, в творчестве.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d6">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d6',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d6')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d6',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d6" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d6','ct-slovo-d6')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d6">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d6')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d6">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d6')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d6"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 7: Исцелять сердцем</h3>
+<p>Поле мастера исцеляет (2–5 метров). Код: «Покажи, как я могу исцелять» → Дай Кумио. Применяй: в сеансах, в поддержке.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d7">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d7',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d7')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d7',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d7" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d7','ct-slovo-d7')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d7">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d7')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d7">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d7')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d7"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Дар 8: Просветление через сердце</h3>
+<p>Связь с высшими силами. Код: «Покажи, как установить связь с высшими силами» → Дай Кумио. Применяй: в медитации, в жизни.</p>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-d8">05:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-d8',300)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-d8')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-d8',300)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-d8" value="5" min="1" max="120">
+<button onclick="setCustom('t-slovo-d8','ct-slovo-d8')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-d8">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-d8')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-d8">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-d8')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-d8"></div>
+</div>
+</div>
+
+<h3>4 практики 3 потоков — Усуи, Хаяши, Таката</h3>
+<p>Авторские практики Дарьи Трухиной.</p>
+
+<div class="card">
+<h3>Практика 1 — «Мудрость Усуи»</h3>
+<p>Активация духовного руководства и внутреннего компаса.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-p1">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-p1',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-p1')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-p1',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-p1" value="10" min="1" max="120">
+<button onclick="setCustom('t-slovo-p1','ct-slovo-p1')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-p1">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-p1')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-p1">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-p1')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-p1"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Практика 2 — «Сила Хаяши»</h3>
+<p>Раскрытие тела света, исцеление тела и психики.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-p2">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-p2',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-p2')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-p2',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-p2" value="10" min="1" max="120">
+<button onclick="setCustom('t-slovo-p2','ct-slovo-p2')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-p2">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-p2')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-p2">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-p2')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-p2"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Практика 3 — «Сознание Такаты»</h3>
+<p>Соединение с Высшим Я, осознанность и пробуждение.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-p3">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-p3',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-p3')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-p3',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-p3" value="10" min="1" max="120">
+<button onclick="setCustom('t-slovo-p3','ct-slovo-p3')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-p3">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-p3')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-p3">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-p3')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-p3"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Практика 4 — «Поле Усуи»</h3>
+<p>Соединение с Душой, обретение единства и направления.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-slovo-p4">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-slovo-p4',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-slovo-p4')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-slovo-p4',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-slovo-p4" value="10" min="1" max="120">
+<button onclick="setCustom('t-slovo-p4','ct-slovo-p4')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-slovo-p4">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('slovo-p4')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-slovo-p4">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'slovo-p4')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-slovo-p4"></div>
+</div>
+</div>
+</div>
+
+<!-- ====== ХАРА ====== -->
+<div class="section" id="hara">
+<h2>❤️ Хара — Центрирование</h2>
+
+<h3>Теория</h3>
+<p><strong>Хара</strong> — главный энергетический центр, в глубине живота, область пупка. Портал в душу.</p>
+<p><strong>Анахара</strong> — культивированный центр в центре груди. Открывает поток безусловной любви.</p>
+<p><strong>Харно-анахарный комплекс</strong> — хара внизу, анахара вверху, соединены каналом. Энергетический стержень.</p>
+
+<div class="card">
+<h3>Медитация Хара — 6 шагов</h3>
+<p>10–15 минут.</p>
+<p class="step-text active">Шаг 1. Сядьте прямо, расслабьте плечи. Руки на животе.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-hara-med">15:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hara-med',900)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hara-med')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hara-med',900)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hara-med" value="15" min="1" max="120">
+<button onclick="setCustom('t-hara-med','ct-hara-med')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hara-med">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hara-med')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hara-med">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hara-med')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hara-med"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>Анахара — Медитация раскрытия сердца — 11 шагов</h3>
+<p>15–20 минут.</p>
+<p class="step-text active">Шаг 1. Сядьте удобно. Руки в Гассё перед сердцем.</p>
+<div class="step-indicator"></div>
+<div class="step-btns">
+<button onclick="prevStep(this)">← Назад</button>
+<button onclick="nextStep(this)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-hara-anah">20:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hara-anah',1200)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hara-anah')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hara-anah',1200)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hara-anah" value="20" min="1" max="120">
+<button onclick="setCustom('t-hara-anah','ct-hara-anah')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hara-anah">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hara-anah')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hara-anah">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hara-anah')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hara-anah"></div>
+</div>
+</div>
+</div>
+
+<!-- ====== МАСТЕРА ====== -->
+<div class="section" id="mastera">
+<h2>🌟 Мастера и Учителя</h2>
+
+<div class="master-card">
+<h3>🔬 Брюс Липтон — «Биология веры»</h3>
+<p>Эпигенетика: гены не управляют биологией — это делают внешние сигналы (мысли, эмоции, восприятие). Страх подавляет рост, любовь стимулирует. Рэйки работает через любовь. Гокай — управление эпигенетикой через позитивные установки.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Дарья Трухина (ANIMAWAY)</h3>
+<p>Основатель онлайн-школы Animaway. Психолог, телесно-ориентированный терапевт, Мастер Рэйки. Ученица Бретта Бевелла, Оле Габриэльсена, Вильяма Ли Рэнда, Людмилы Голубовской. Член Международного центра Рэйки (ICRT), Федерации Рэйки Испании.</p>
+<p>Автор 20 образовательных программ, 70 курсов. 8 Даров Мастера, 4 упражнения, 4 практики 3 потоков, Ядро Души и Тело Света. Клуб «Менталика» — сообщество целителей с бадди-практикой.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Оле Габриэльсен — Кундалини Рэйки Миллениум</h3>
+<p>Датский мастер медитации, основатель Кундалини Рэйки. Получил систему через ченнелинг от Вознесённого Учителя Кутхуми. Свои мастерские ступени получил по традиционной линии Усуи (заплатил $10 000 за обучение). Стаж в Рэйки — 30 лет.</p>
+<p><strong>Кундалини Рэйки Миллениум</strong> — вторая по популярности система Рэйки в мире после традиционной. 3 ступени, 1 настройка (3 шага в одной): открытие каналов → пробуждение Кундалини → полное раскрытие. Дополнительные настройки: Алмазное Рэйки, Кристаллическое Рэйки, ДНК Рэйки, Родовая травма, Баланс, Местоположение, Прошлые жизни.</p>
+<p><strong>Связь с Ядром Души и Телом Света:</strong> настройки Белого Света, Полного Спектра и Золотой Луч напрямую поднимают вибрации к Источнику, активируют световое тело. Кундалини работает через сушумну — световой столб от корня до короны.</p>
+<p><strong>У вас есть:</strong> настройка Кундалини Рэйки Миллениум получена.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Ольга Константинова (Ivanovna) — школа «Огонь Рэйки»</h3>
+<p>Гранд-Мастер центра, руководитель Круга Мастеров. Мастер-Учитель Усуи Рэйки Риохо, Гранд Мастер Рэйки Money, Целитель Нового Времени, Божественное выравнивание тела, Световой косметолог, Энергия Вознесения.</p>
+<p><strong>Духовное Рэйки</strong> — основатель: Линда Джин Хортон. Система включает 2 символа Усуи + 4 новых символа, полученных Линдой через ченнелинг от Духовных Проводников. Работа с сердцем, душой, очищение чакр и сознания. <strong>Требует уровень Мастера Усуи.</strong></p>
+<p><strong>Цель письма:</strong> поддерживающие настройки, дистанционные сеансы, диалог о расширении практики.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Анастасия (N-Sya-Lun / Настасия Торшина)</h3>
+<p>Автор систем Лингво Рэйки и Оргазм Рэйки. Практик Хирургии ауры, Фиолетового Пламени.</p>
+<p><strong>Лингво Рэйки</strong> — работа со словом, звуком, вибрацией языка как инструментом исцеления.</p>
+<p><strong>Оргазм Рэйки</strong> — 3 ступени: активация, раскрытие, полная передача. Работа с жизненной энергией, творческой силой, «Лучистые глаза» на 3-й ступени.</p>
+<p><strong>У вас есть:</strong> настройки Лингво Рэйки и Оргазм Рэйки получены.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Ольга Поль («С ПОЛЬзой»)</h3>
+<p>Почти 30 лет Рэйки Усуи. ПОЛе Мастера, квантовое мышление, растворение личности.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Бретт Бевелл</h3>
+<p>Самонастройка Рэйки, 21 символ, духовное исцеление, Рэйджу, Рэйки через ИИ.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Бенедикт Кэрэуш</h3>
+<p>6 методов: Свет в ладонях, Душ Рэйки, Излучать Рэйки, Связь с Высшим Я, Руководство, Самопосвящение.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Вильям Ли Рэнд (ICRT)</h3>
+<p>Основатель Международного центра обучения Рэйки. Karuna Reiki, Holy Fire, World Peace Grids.</p>
+</div>
+
+<div class="master-card">
+<h3>🌟 Атма Ручира</h3>
+<p>Основатель онлайн-школы Тантра-Рэйки. Биджа-Рэйки, Ядро Души, Тело Света. 13 бидж.</p>
+</div>
+
+<h3>📋 Линия преемственности</h3>
+<div class="lineage-tree">
+<p><strong>Микао Усуи</strong> (1865–1926) — основатель</p>
+<div class="lineage-branch">
+<p>→ <strong>Чудзиро Хаяши</strong> (1880–1940)</p>
+<div class="lineage-branch">
+<p>→ <strong>Хавайо Таката</strong> (1900–1980) — 22 мастера</p>
+<div class="lineage-branch">
+<p>→ <strong>Западная линия</strong></p>
+<div class="lineage-branch">
+<p>→ Вильям Ли Рэнд (ICRT) → Karuna, Holy Fire</p>
+<p>→ Бретт Бевелл → Самонастройка, 21 символ</p>
+<p>→ Оле Габриэльсен → Кундалини Рэйки Миллениум (ченнелинг Кутхуми)</p>
+<div class="lineage-branch">
+<p>→ Катрин Форсе → Дарья Трухина (Animaway)</p>
+<p>→ Атма Ручира (Тантра-Рэйки)</p>
+</div>
+<p>→ Людмила Голубовская → Дарья Трухина</p>
+</div>
+</div>
+<div class="lineage-branch">
+<p>→ <strong>Восточная линия (Усуи Рэйки Рёхо Гаккай)</strong></p>
+<div class="lineage-branch">
+<p>→ Михаши/Кондо → Франк Арджава Петтер</p>
+<p>→ Хироси Дои → Розанова/Ривард → Анастасия (N-Sya-Lun)</p>
+</div>
+</div>
+</div>
+</div>
+<div class="lineage-branch">
+<p>→ <strong>Самостоятельные корни (ченнелинг)</strong></p>
+<div class="lineage-branch">
+<p>→ Оле Габриэльсен ← Кутхуми (Вознесённый Учитель)</p>
+<p>→ Линда Джин Хортон ← Духовные Проводники → Ольга Константинова (Духовное Рэйки)</p>
+</div>
+</div>
+</div>
+<p><strong>Пересечения с вашей линией:</strong></p>
+<ul>
+<li>Ваша основная линия: Усуи → Хаяши → Таката → … → Дарья Трухина (Animaway) — клуб, бадди</li>
+<li>Оле Габриэльсен: традиционная линия Усуи + ченнелинг Кутхуми. У вас есть Кундалини Рэйки Миллениум</li>
+<li>Атма Ручира: Кундалини Рэйки через Габриэльсена. Биджа-Рэйки — самостоятельная система</li>
+<li>Анастасия: линия через Дои/Ривард/Розанову — пересекается с классической ветвью Усуи. У вас есть Лингво и Оргазм Рэйки</li>
+<li>Ольга Константинова: Духовное Рэйки от Хортон (ченнелинг) — привито к стволу Усуи через уровень Мастера. Цель — поддерживающие настройки</li>
+</ul>
+
+<h3>📚 Ваши настройки</h3>
+<table>
+<tr><th>Система</th><th>Источник</th><th>Статус</th></tr>
+<tr><td>Усуи Рэйки 1–3</td><td>Animaway / Дарья Трухина</td><td>✓ Получено</td></tr>
+<tr><td>Кундалини Рэйки Миллениум</td><td>Оле Габриэльсен</td><td>✓ Получено</td></tr>
+<tr><td>Лингво Рэйки</td><td>Анастасия (N-Sya-Lun)</td><td>✓ Получено</td></tr>
+<tr><td>Оргазм Рэйки</td><td>Анастасия (N-Sya-Lun)</td><td>✓ Получено</td></tr>
+<tr><td>Духовное Рэйки</td><td>Ольга Константинова (Линда Хортон)</td><td>⟳ Цель — письмо</td></tr>
+<tr><td>Биджа-Рэйки</td><td>Атма Ручира</td><td>⟳ Программа 60 дней</td></tr>
+</table>
+</div>
+
+<!-- ====== ПЛАН ====== -->
+<div class="section" id="plan">
+<h2>🎯 План на 2 месяца</h2>
+<p>Три параллельных трека. 61 день. Цель — выработка привычки (66 дней по исследованию UCL).</p>
+
+<h3>Три трека</h3>
+<table>
+<tr><th>Трек</th><th>Что</th><th>Темп</th></tr>
+<tr><td><button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">А — Биджи</button></td><td>13 бидж × 4 дня + 4 Аоум + 4 сеанс + 5 диплом</td><td>61 день</td></tr>
+<tr><td><button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Б — 8 Даров</button></td><td>1 дар в неделю, код → Дай Кумио</td><td>8 недель</td></tr>
+<tr><td><button class="track-badge track-c" onclick="showSection('privychki')" style="cursor:pointer;border:none">В — Каркас</button></td><td>Йога/Цигун + Скорочтение/Память</td><td>Ежедневно</td></tr>
+</table>
+
+<h3>🌅 Утро (60–90 мин)</h3>
+<ul>
+<li>Подъём, душ</li>
+<li>Хацу Рей Хо (15 мин)</li>
+<li>Биджа дня по программе (5–10 мин) — <button class="track-badge track-a" onclick="showSection('zvuk')" style="cursor:pointer;border:none">Трек А</button></li>
+<li>Дар недели, код → ДКМ (5 мин) — <button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button></li>
+<li>Йога (Пн/Ср/Пт) или Цигун (Вт/Чт/Сб) — 20–30 мин — <button class="track-badge track-c" onclick="showSection('privychki')" style="cursor:pointer;border:none">Трек В</button></li>
+<li>Скорочтение/Шульте (20 мин) — <button class="track-badge track-c" onclick="showSection('privychki')" style="cursor:pointer;border:none">Трек В</button></li>
+</ul>
+
+<h3>☀️ День</h3>
+<ul>
+<li>Шея/плечи (3–5 мин)</li>
+<li>Мысленное пропевание биджи в стрессе (1–2 мин)</li>
+</ul>
+
+<h3>🌙 Вечер (30–45 мин)</h3>
+<ul>
+<li>Практика дня или Дзюмон (10 мин)</li>
+<li>Дар недели (5 мин) — <button class="track-badge track-b" onclick="showSection('slovo')" style="cursor:pointer;border:none">Трек Б</button></li>
+<li>Гокай, итог дня (5 мин)</li>
+<li>Растяжка перед сном (10 мин)</li>
+<li>Сон на спине</li>
+</ul>
+
+<h3>📅 Воскресенье — особый день</h3>
+<ul>
+<li>Утро: Хацу Рей Хо + ДКМ-медитация</li>
+<li><strong>Кундалини Рэйки</strong> — поддерживающая активация (20–30 мин). Не смешивать с биджами — разные системы. Активация: «Кундалини Рэйки» → руки на живот (3–5 мин) → руки на глаза (3–5 мин) → руки на сердце (3–5 мин). Заземление после.</li>
+<li>Вечер: глубокая сессия + обзор недели</li>
+</ul>
+
+<h3>🎯 Контрольные точки</h3>
+<table>
+<tr><th>Дата</th><th>День</th><th>Что проверить</th></tr>
+<tr><td>15.10</td><td>15</td><td>Биджи 1–3, дары 1–2. Привычка утреннего блока</td></tr>
+<tr><td>31.10</td><td>31</td><td>Биджи 1–7, дары 1–4. Письмо отправлено</td></tr>
+<tr><td>15.11</td><td>45</td><td>Биджи 1–11, дары 1–6. Сеансы с бадди</td></tr>
+<tr><td>30.11</td><td>61</td><td>Диплом Биджа-Рэйки. Все 8 даров. Итог</td></tr>
+</table>
+
+<h3>🔄 Реактивация полученных настроек</h3>
+<p>Лингво Рэйки и Оргазм Рэйки от Анастасии у вас уже есть, но не наработаны. План:</p>
+<ul>
+<li><strong>Декабрь</strong> (после диплома Биджа) — реактивация Лингво Рэйки: намерение + 10 мин практики в день</li>
+<li><strong>Январь</strong> — Оргазм Рэйки: 1 ступень, 10 мин в день</li>
+<li>Не начинать обе одновременно — по одной системе за раз</li>
+</ul>
+</div>
+
+<!-- ====== ШАБЛОНЫ ====== -->
+<div class="section" id="shablony">
+<h2>📝 Шаблоны</h2>
+
+<div class="template-box">
+<h3>📋 Журнал сеансов</h3>
+<p>Для записи дистанционных сеансов с бадди и другими.</p>
+<textarea id="tmpl-session" placeholder="Дата:
+Кому (имя бадди):
+Тип сеанса (дистанционный / очный):
+Символы использованные:
+Ощущения во время сеанса:
+Ощущения после:
+Обратная связь от получателя:
+Заметки:"></textarea>
+<br>
+<button class="save-btn" onclick="saveText('tmpl-session','journal-session')">💾 Сохранить</button>
+<button class="save-btn" onclick="clearText('tmpl-session','journal-session')">🧹 Очистить</button>
+<button class="save-btn" onclick="pasteText('tmpl-session')">📋 Вставить</button>
+</div>
+
+<div class="template-box">
+<h3>📊 Еженедельный обзор</h3>
+<p>Заполнять в воскресенье вечером. Проверка по всем трём трекам.</p>
+<textarea id="tmpl-weekly" placeholder="Неделя №:
+Дата:
+
+Трек А — Биджи:
+- Биджа недели:
+- Дней выполнено / 4:
+- Ощущения, инсайты:
+
+Трек Б — Дары:
+- Дар недели:
+- Код применён, сколько раз:
+- Результаты:
+
+Трек В — Каркас:
+- Йога/Цигун: дней / 6
+- Скорочтение: дней / 7
+- Сон на спине: nights
+
+Сеансы с бадди: (дата, кому)
+Письмо/общение с мастерами:
+
+Самочувствие недели (1-10):
+Главная инсайт недели:
+Что улучшить на следующей неделе:"></textarea>
+<br>
+<button class="save-btn" onclick="saveText('tmpl-weekly','journal-weekly')">💾 Сохранить</button>
+<button class="save-btn" onclick="clearText('tmpl-weekly','journal-weekly')">🧹 Очистить</button>
+<button class="save-btn" onclick="pasteText('tmpl-weekly')">📋 Вставить</button>
+</div>
+
+<div class="template-box">
+<h3>🏆 Итог 2 месяцев (30 ноября)</h3>
+<textarea id="tmpl-final" placeholder="Дата: 30 ноября
+
+Трек А — Биджа-Рэйки:
+- Диплом получен: да/нет
+- Имя в дипломе:
+- Лучшие биджи (что сработало):
+- Сложные биджи (что не пошло):
+
+Трек Б — 8 Даров:
+- Все 8 даров пройдены: да/нет
+- Самый сильный дар:
+- Как изменилось восприятие:
+
+Трек В — Каркас:
+- Йога/Цигун: стабильность / 10
+- Скорочтение: прогресс (слов/мин до и после)
+- Сон на спине: nights из 60
+
+Сеансы с бадди: всего проведено
+
+Главная трансформация за 2 месяца:
+Следующий шаг:"></textarea>
+<br>
+<button class="save-btn" onclick="saveText('tmpl-final','journal-final')">💾 Сохранить</button>
+<button class="save-btn" onclick="clearText('tmpl-final','journal-final')">🧹 Очистить</button>
+<button class="save-btn" onclick="pasteText('tmpl-final')">📋 Вставить</button>
+</div>
+</div>
+
+<!-- ====== ТРЕКИНГ ====== -->
+<div class="section" id="treking">
+<h2>📋 Трекинг</h2>
+
+<h3>Основная недельная схема</h3>
+<p style="font-size:13px;color:#808090">🌅 Утро определено в разделе «🎯 План» (три трека). Здесь — только вечерняя практика.</p>
+<table>
+<tr><th>День</th><th>Вечер</th><th>Фокус</th></tr>
+<tr><td>Пн</td><td>Рэй Джу (расслабление) или Дзюмон</td><td>Запуск</td></tr>
+<tr><td>Вт</td><td>Котодама (повтор) или Дзюмон</td><td>Вибрация</td></tr>
+<tr><td>Ср</td><td>Сеанс (повтор) или Дзюмон</td><td>Очищение</td></tr>
+<tr><td>Чт</td><td>ДКМ-медитация или Дзюмон</td><td>Углубление</td></tr>
+<tr><td>Пт</td><td>Дзюмон или тихий сеанс</td><td>Гармонизация</td></tr>
+<tr><td>Сб</td><td>Свободный выбор</td><td>Расширение</td></tr>
+<tr><td>Вс</td><td>Глубокая сессия или ДКМ-медитация</td><td>Интеграция</td></tr>
+</table>
+
+<h3>Биджа дня и Дар недели по датам</h3>
+<p>С 1 октября по 30 ноября — 61 день. Каждые 4 дня — новая биджа, каждые 8 дней — новый дар.</p>
+<table>
+<tr><th>Дни</th><th>Даты</th><th>Биджа (Трек А)</th><th>Дар недели (Трек Б)</th></tr>
+<tr><td>1–4</td><td>01.10–04.10</td><td>Ом</td><td>Видеть сердцем</td></tr>
+<tr><td>5–8</td><td>05.10–08.10</td><td>Аум</td><td>Видеть сердцем</td></tr>
+<tr><td>9–12</td><td>09.10–12.10</td><td>Хум</td><td>Слышать сердцем</td></tr>
+<tr><td>13–16</td><td>13.10–16.10</td><td>Хаум</td><td>Слышать сердцем</td></tr>
+<tr><td>17–20</td><td>17.10–20.10</td><td>Хрих</td><td>Чувствовать сердцем</td></tr>
+<tr><td>21–24</td><td>21.10–24.10</td><td>Ам</td><td>Чувствовать сердцем</td></tr>
+<tr><td>25–28</td><td>25.10–28.10</td><td>Аим</td><td>Говорить сердцем</td></tr>
+<tr><td>29–32</td><td>29.10–01.11</td><td>Бам</td><td>Говорить сердцем</td></tr>
+<tr><td>33–36</td><td>02.11–05.11</td><td>Шрим</td><td>Жить через сердце</td></tr>
+<tr><td>37–40</td><td>06.11–09.11</td><td>Ум</td><td>Жить через сердце</td></tr>
+<tr><td>41–44</td><td>10.11–13.11</td><td>Дум</td><td>Наслаждаться сердцем</td></tr>
+<tr><td>45–48</td><td>14.11–17.11</td><td>Рам</td><td>Наслаждаться сердцем</td></tr>
+<tr><td>49–52</td><td>18.11–21.11</td><td>Аоум</td><td>Исцелять сердцем</td></tr>
+<tr><td>53–56</td><td>22.11–25.11</td><td>Целит. сеанс</td><td>Исцелять сердцем</td></tr>
+<tr><td>57–61</td><td>26.11–30.11</td><td>Диплом</td><td>Просветление</td></tr>
+</table>
+
+<h3>Пять принципов Гокай</h3>
+<p>Именно сегодня:</p>
+<ul>
+<li>Не тревожься</li>
+<li>Не гневайся</li>
+<li>Будь благодарен</li>
+<li>Честно трудись</li>
+<li>Будь добр ко всем живым существам</li>
+</ul>
+
+<h3>Ежедневные практики</h3>
+<p>🌅 <strong>Утро:</strong> см. раздел «🎯 План» — три трека (биджа + дар + каркас)</p>
+<p>☀️ <strong>День:</strong> шея/плечи (3–5), мысленное пропевание биджи (1–2)</p>
+<p>🌙 <strong>Вечер:</strong> практика дня (из таблицы выше) или Дзюмон (10), дар недели (5), Гокай, растяжка (10), сон на спине</p>
+</div>
+
+<!-- ====== ПРИВЫЧКИ ====== -->
+<div class="section" id="privychki">
+<h2>🌱 Привычки</h2>
+
+<div class="card">
+<h3>1. Биджи</h3>
+<p>Цель: прохождение курса и выписка диплома. 60 дней.</p>
+<div class="habit-progress">
+<span>Дней выполнено: <span id="hb-bidji-count">0</span> / 60</span>
+<div class="progress-bar"><div class="progress-fill" id="hb-bidji-bar" style="width:0%"></div></div>
+</div>
+<div class="checklist-item">
+<input type="checkbox" onchange="updateHabit('bidji')">
+<label>Биджа дня выполнена</label>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-hb-bidji">15:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hb-bidji',900)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hb-bidji')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hb-bidji',900)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hb-bidji" value="15" min="1" max="120">
+<button onclick="setCustom('t-hb-bidji','ct-hb-bidji')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hb-bidji">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hb-bidji')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hb-bidji">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hb-bidji')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hb-bidji"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>2. Скорочтение</h3>
+<p>Метроном 70 (чтение) и 120 (диагонали). Генераторы чисел, фраз, дат.</p>
+<div class="habit-progress">
+<span>Дней выполнено: <span id="hb-speed-count">0</span> / 60</span>
+<div class="progress-bar"><div class="progress-fill" id="hb-speed-bar" style="width:0%"></div></div>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">🔲 Таблицы Шульте ▼</div>
+<div class="collapsible-content">
+<button onclick="generateSchulte(5)">Таблица 5×5</button>
+<button onclick="generateSchulte(7)">Таблица 7×7</button>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">🎲 Генераторы ▼</div>
+<div class="collapsible-content">
+<button onclick="generateDigits()">Сгенерировать 24 цифры</button>
+<p id="gen-digits"></p>
+<button onclick="generateNumbers()">5 чисел по 6 цифр</button>
+<p id="gen-numbers"></p>
+<button onclick="generatePhrase()">Сгенерировать фразу</button>
+<p id="gen-phrase"></p>
+<button onclick="generateDate()">Сгенерировать дату</button>
+<p id="gen-date"></p>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">📋 План тренировок (27 дней) ▼</div>
+<div class="collapsible-content">
+<table>
+<tr><th>День</th><th>Упражнения</th><th>Метроном</th></tr>
+<tr><td>1–6</td><td>Шульте 5×5 и 7×7, диагонали, чтение 2–3 фиксации</td><td>120 / 70–90</td></tr>
+<tr><td>7</td><td>Промежуточный тест</td><td>—</td></tr>
+<tr><td>8–13</td><td>Шульте, диагонали, чтение, резюмирование</td><td>120 / 70–90</td></tr>
+<tr><td>14</td><td>Промежуточный тест</td><td>—</td></tr>
+<tr><td>15–20</td><td>Шульте, вертикальное сканирование, чтение, резюмирование</td><td>70–90</td></tr>
+<tr><td>21</td><td>Промежуточный тест</td><td>—</td></tr>
+<tr><td>22–27</td><td>Шульте, сканирование, чтение/диагонали, резюмирование</td><td>70–90</td></tr>
+<tr><td>27</td><td>Итоговый тест</td><td>—</td></tr>
+</table>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-hb-speed">20:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hb-speed',1200)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hb-speed')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hb-speed',1200)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hb-speed" value="20" min="1" max="120">
+<button onclick="setCustom('t-hb-speed','ct-hb-speed')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hb-speed">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hb-speed')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hb-speed">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hb-speed')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hb-speed"></div>
+</div>
+<div class="bpm-btns">
+<button onclick="setBPM(70)">70 BPM</button>
+<button onclick="setBPM(120)">120 BPM</button>
+</div>
+<div style="text-align:center;margin:8px 0">
+<button onclick="toggleMetronome(this)" style="padding:8px 20px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#a0d0a0;cursor:pointer;font-size:14px">▶ Старт</button>
+</div>
+<p style="font-size:13px;color:#808090;text-align:center">Выберите BPM, затем нажмите Старт. Метроном тикает чётко, без сдваивания.</p>
+</div>
+
+<div class="card">
+<h3>3. Зрение по Аветисову</h3>
+<p>3 группы упражнений.</p>
+<div class="habit-progress">
+<span>Дней выполнено: <span id="hb-vision-count">0</span> / 60</span>
+<div class="progress-bar"><div class="progress-fill" id="hb-vision-bar" style="width:0%"></div></div>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">Группа 1: Укрепление мышц ▼</div>
+<div class="collapsible-content">
+<ol>
+<li>Вверх-вниз: 8–12 раз</li>
+<li>Вправо-влево: 8–10 раз</li>
+<li>Диагонали: 8–10 раз</li>
+<li>Круги: 4–6 раз в каждую сторону</li>
+</ol>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">Группа 2: Аккомодация ▼</div>
+<div class="collapsible-content">
+<ol>
+<li>Смотрите вдаль 3–5 сек, затем на палец у носа. 10–12 раз.</li>
+<li>Метка на стекле: смотрите на метку 1–2 сек, затем вдаль. 5–7 мин.</li>
+<li>Закрыть один глаз на 3–5 сек, затем другой. 6–8 раз.</li>
+</ol>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">Группа 3: Циркуляция ▼</div>
+<div class="collapsible-content">
+<ol>
+<li>Закрыть-открыть веки: 6–8 раз</li>
+<li>Быстрое моргание: 10–15 сек, 3–4 раза</li>
+<li>Массаж век круговыми движениями: 1 мин</li>
+<li>Лёгкое надавливание на глазные яблоки: 1–3 сек, 3–4 раза</li>
+<li>Сопротивление надбровных дуг: 6–8 раз</li>
+</ol>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-hb-vision">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hb-vision',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hb-vision')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hb-vision',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hb-vision" value="10" min="1" max="120">
+<button onclick="setCustom('t-hb-vision','ct-hb-vision')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hb-vision">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hb-vision')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hb-vision">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hb-vision')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hb-vision"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>4. Журнал BJ (Bullet Journal)</h3>
+<p>Веди журнал прямо в боте. Всё сохраняется в браузере.</p>
+<div class="habit-progress">
+<span>Дней выполнено: <span id="hb-bj-count">0</span> / 60</span>
+<div class="progress-bar"><div class="progress-fill" id="hb-bj-bar" style="width:0%"></div></div>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">📅 Ежедневная запись ▼</div>
+<div class="collapsible-content">
+<label>Дата:</label>
+<input type="text" placeholder="__.__.____">
+<label>План на день (приоритеты):</label>
+<textarea></textarea>
+<label>Дневник (что было, что чувствовал):</label>
+<textarea></textarea>
+<label>Самочувствие (1–10):</label>
+<input type="text" placeholder="_">
+<label>Благодарен за:</label>
+<textarea></textarea>
+<button class="save-btn" onclick="showSaved(this)">Сохранить</button>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">📆 Планирование недели ▼</div>
+<div class="collapsible-content">
+<label>Неделя начиная с:</label>
+<input type="text" placeholder="__.__.____">
+<label>Все мысли и задачи (10 мин выписать всё):</label>
+<textarea></textarea>
+<label>Основные шаги на 3 дня:</label>
+<textarea></textarea>
+<label>Что переносится с прошлой недели:</label>
+<textarea></textarea>
+<button class="save-btn" onclick="showSaved(this)">Сохранить</button>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">🗓️ Планирование месяца ▼</div>
+<div class="collapsible-content">
+<label>Месяц:</label>
+<input type="text">
+<label>4 цели на месяц:</label>
+<textarea></textarea>
+<label>4 ценности (что важно):</label>
+<textarea></textarea>
+<label>Тренды дней (крупные мазки):</label>
+<textarea></textarea>
+<button class="save-btn" onclick="showSaved(this)">Сохранить</button>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">📊 Обзор квартала ▼</div>
+<div class="collapsible-content">
+<label>Квартал:</label>
+<input type="text">
+<label>4 цели на квартал:</label>
+<textarea></textarea>
+<label>4 ценности на квартал:</label>
+<textarea></textarea>
+<label>Рефлексия: что сработало, что нет:</label>
+<textarea></textarea>
+<button class="save-btn" onclick="showSaved(this)">Сохранить</button>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">🗂️ Коллекции ▼</div>
+<div class="collapsible-content">
+<label>Название коллекции:</label>
+<input type="text">
+<label>Содержание:</label>
+<textarea></textarea>
+<button class="save-btn" onclick="showSaved(this)">Сохранить</button>
+</div>
+</div>
+
+<div class="card">
+<h3>5. Сон на спине</h3>
+<p>60 дней для закрепления. Сон на спине = чистый энергетический канал ночью, ровный позвоночник, свободное дыхание.</p>
+<div class="habit-progress">
+<span>Дней выполнено: <span id="hb-sleep-count">0</span> / 60</span>
+<div class="progress-bar"><div class="progress-fill" id="hb-sleep-bar" style="width:0%"></div></div>
+</div>
+
+<h3>📅 Программа по неделям</h3>
+<table>
+<tr><th>Неделя</th><th>Цель</th><th>Тайминг</th></tr>
+<tr><td>1–2</td><td>Привыкание</td><td>5–10 мин лёжа на спине перед сном, затем засыпай как обычно</td></tr>
+<tr><td>3–4</td><td>Засыпание на спине</td><td>Засыпай на спине. Перевернулся во сне — нормально</td></tr>
+<tr><td>5–6</td><td>Вся ночь</td><td>Цель — проспать всю ночь на спине. Не ругай себя за перевороты</td></tr>
+<tr><td>7–8</td><td>Закрепление</td><td>Сон на спине становится естественным</td></tr>
+</table>
+
+<h3>🧘 Вечерняя растяжка (10 мин перед сном)</h3>
+<div class="collapsible" onclick="toggleCol(this)">1. Черепашка (2 мин) ▼</div>
+<div class="collapsible-content">
+<p>Сидя на полу, ноги вытянуты. Медленный наклон вперёд к ногам. Дышать глубоко. Растягивает поясницу и бедра.</p>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">2. Цапля (2 мин) ▼</div>
+<div class="collapsible-content">
+<p>Стоя на одной ноге, вторую вытяните вперёд и медленно опустите. Можно держаться за стену. Менять ноги. Баланс и раскрытие таза.</p>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">3. Скручивание позвоночника (2 мин) ▼</div>
+<div class="collapsible-content">
+<p>Лёжа на спине, правое колено через левую ногу к полу. Голова — в противоположную сторону. Держать 30 сек. Поменять сторону. Снимает напряжение позвоночника.</p>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">4. Счастливый малыш (1 мин) ▼</div>
+<div class="collapsible-content">
+<p>Лёжа на спине, колени к груди, обхватить стопы руками. Покачиваться из стороны в сторону. Расслабляет поясницу.</p>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">5. Растяжка шеи (1 мин) ▼</div>
+<div class="collapsible-content">
+<p>Сидя, медленные наклоны головы: вперёд, назад, влево, вправо. Плечи опущены. Снимает напряжение шеи.</p>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">6. Диафрагмальное дыхание (2 мин) ▼</div>
+<div class="collapsible-content">
+<p>Лёжа на спине, рука на животе. Вдох — живот надувается, выдох — втягивается. Грудь неподвижна. Готовит тело к засыпанию на спине.</p>
+</div>
+
+<h3>💡 Советы</h3>
+<ul>
+<li>Подушка: низкая или без подушки. Шея должна быть прямым продолжением позвоночника</li>
+<li>Валик под колени: если поясница напрягается — подложите свёрнутое полотенце</li>
+<li>Матрас: средней жёсткости. Слишком мягкий — провисает спина</li>
+<li>Температура: 18–20°C. Прохлада помогает засыпанию</li>
+<li>Руки вдоль тела или на животе — выберите, что удобнее</li>
+<li>Если перевернулись — не ругайте себя, вернитесь на спину спокойно</li>
+</ul>
+
+<h3>⚠️ Противопоказания</h3>
+<ul>
+<li><strong>Апноэ во сне</strong> — сон на спине может усилить. Консультируйтесь с врачом</li>
+<li><strong>Тяжёлый срок беременности</strong> — проконсультируйтесь с врачом</li>
+<li><strong>Грыжа позвоночника</strong> — проконсультируйтесь с врачом</li>
+<li><strong>Сильный храп</strong> — если усилился, вернитесь на бок</li>
+</ul>
+<div class="timer-box">
+<div class="timer-display" id="t-hb-sleep">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hb-sleep',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hb-sleep')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hb-sleep',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hb-sleep" value="10" min="1" max="120">
+<button onclick="setCustom('t-hb-sleep','ct-hb-sleep')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hb-sleep">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hb-sleep')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hb-sleep">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hb-sleep')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hb-sleep"></div>
+</div>
+</div>
+
+<div class="card">
+<h3>6. Поза лотоса</h3>
+<p>Бережно для коленей. Лотос начинается с тазобедренных суставов, не с коленей.</p>
+<div class="habit-progress">
+<span>Дней выполнено: <span id="hb-lotus-count">0</span> / 60</span>
+<div class="progress-bar"><div class="progress-fill" id="hb-lotus-bar" style="width:0%"></div></div>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">Подготовительные упражнения ▼</div>
+<div class="collapsible-content">
+<ol>
+<li>Вирасана — сидение на пятках, затем между пяток. Открывает голеностоп и колени.</li>
+<li>Сукхасана — простая скрещённая поза. Меняй ноги.</li>
+<li>Бабочка — сидя, стопы вместе, колени в стороны. Мягко пружинят.</li>
+<li>Джану Ширшасана — одна нога прямая, стопа другой к бедру. Наклон.</li>
+<li>Голубь — одна голень параллельно коврику, другая назад. Открывает таз.</li>
+<li>Ягодичный мост — лёжа на спине, стопы на полу, поднимай таз. Расслабляет таз.</li>
+<li>Полулотос — одна стопа на бедро другой ноги. Меняй ноги.</li>
+<li>Треугольник — стоя, наклон в сторону. Открывает бёдра.</li>
+</ol>
+</div>
+<div class="collapsible" onclick="toggleCol(this)">Пошаговое выполнение ▼</div>
+<div class="collapsible-content">
+<ol>
+<li>Сядьте на пол, вытяните ноги вперёд.</li>
+<li>Согните правую ногу, поместите стопу на левое бедро, подошвой вверх.</li>
+<li>Согните левую ногу, поместите стопу на правое бедро.</li>
+<li>Колени касаются пола. Спина прямая.</li>
+<li>Руки на коленях. Дышите ровно.</li>
+</ol>
+<p>⚠️ Если колени не опускаются — не давите! Вернитесь к подготовительным упражнениям. Боль в коленях — сигнал остановиться.</p>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t-hb-lotus">10:00</div>
+<div class="timer-btns">
+<button class="start" onclick="startTimer('t-hb-lotus',600)">Старт</button>
+<button class="pause" onclick="pauseTimer('t-hb-lotus')">Пауза</button>
+<button class="reset" onclick="resetTimer('t-hb-lotus',600)">Сброс</button>
+</div>
+<div class="custom-time">
+<label>Своё время: мин</label>
+<input type="number" id="ct-hb-lotus" value="10" min="1" max="120">
+<button onclick="setCustom('t-hb-lotus','ct-hb-lotus')">Установить</button>
+</div>
+</div>
+<span class="saved" id="sv-hb-lotus">✓ Сохранено</span>
+<button class="audio-btn" onclick="toggleAudioPanel('hb-lotus')">🎵 Добавить аудио</button>
+<div class="audio-panel" id="ap-hb-lotus">
+<button onclick="playChime();this.classList.add('active')">🪕 Чаша</button>
+<button onclick="playOm();this.classList.add('active')">🕉 Ом</button>
+<button onclick="playRain();this.classList.add('active')">🌧 Дождь</button>
+<button onclick="playOcean();this.classList.add('active')">🌊 Океан</button>
+<button onclick="bell();this.classList.add('active')">🔔 Колокол</button>
+<label style="display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid #3a3a5a;background:#2a2a4a;color:#e0e0e0;cursor:pointer;margin:4px">📂 Свой файл<input type="file" accept="audio/*" style="display:none" onchange="addAudioFile(this,'hb-lotus')"></label>
+<button class="stop" onclick="stopAllAudio()">⏹ Стоп</button>
+<div id="ap-player-hb-lotus"></div>
+</div>
+</div>
+</div>
+
+<!-- ====== СПРАВОЧНИК ====== -->
+<div class="section" id="spravochnik">
+<h2>📚 Быстрый справочник</h2>
+
+<h3>Все техники</h3>
+<table>
+<tr><th>#</th><th>Название</th><th>Категория</th><th>Время</th></tr>
+<tr><td>1</td><td>Дыхание по квадрату</td><td>День</td><td>5 мин</td></tr>
+<tr><td>2</td><td>Шея и плечи</td><td>День</td><td>5 мин</td></tr>
+<tr><td>3</td><td>Дыхание Хара</td><td>День</td><td>10 мин</td></tr>
+<tr><td>4</td><td>Анахара</td><td>День</td><td>15 мин</td></tr>
+<tr><td>5</td><td>Хацу Рей Хо</td><td>Свет</td><td>15 мин</td></tr>
+<tr><td>6</td><td>Рэй Джу (утро)</td><td>Свет</td><td>10 мин</td></tr>
+<tr><td>7</td><td>Рэй Джу (вечер)</td><td>Свет</td><td>10 мин</td></tr>
+<tr><td>8</td><td>Сеанс Рэйки</td><td>Свет</td><td>30 мин</td></tr>
+<tr><td>9</td><td>Медитация ДКМ</td><td>Свет</td><td>15 мин</td></tr>
+<tr><td>10</td><td>Дай Ко Ва</td><td>Свет</td><td>10 мин</td></tr>
+<tr><td>11</td><td>Глубокая сессия</td><td>Свет</td><td>45 мин</td></tr>
+<tr><td>12–17</td><td>Бенедикт (6 методов)</td><td>Свет</td><td>5–10 мин</td></tr>
+<tr><td>18–22</td><td>Бевелл (5 групп)</td><td>Свет</td><td>5–15 мин</td></tr>
+<tr><td>23</td><td>Котодама</td><td>Звук</td><td>6 мин (3+3)</td></tr>
+<tr><td>24–36</td><td>13 бидж</td><td>Звук</td><td>3 мин каждая</td></tr>
+<tr><td>37–40</td><td>4 упражнения</td><td>Слово</td><td>5 мин</td></tr>
+<tr><td>41–48</td><td>8 даров</td><td>Слово</td><td>5 мин</td></tr>
+<tr><td>49–52</td><td>4 практики 3 потоков</td><td>Слово</td><td>10 мин</td></tr>
+<tr><td>53</td><td>Медитация Хара</td><td>Хара</td><td>15 мин</td></tr>
+<tr><td>54</td><td>Анахара</td><td>Хара</td><td>20 мин</td></tr>
+<tr><td>55–60</td><td>6 привычек</td><td>Привычки</td><td>60 дней</td></tr>
+</table>
+
+<h3>4 котодамы</h3>
+<table>
+<tr><th>Символ</th><th>Слоги</th><th>Зона</th><th>Принцип</th></tr>
+<tr><td>Чо Ку Рей</td><td>Эй-Эй-Ки</td><td>Корона</td><td>Активация</td></tr>
+<tr><td>Сей Хе Ки</td><td>Эй-Сей-Хи-Ки</td><td>Сердце</td><td>Эмоции</td></tr>
+<tr><td>Хон Ша Зе</td><td>Эй-Хо-Со-Ки</td><td>Третий глаз</td><td>Ментальное</td></tr>
+<tr><td>ДКМ</td><td>Эй-Дай-Ко-Ми-О</td><td>Всё тело</td><td>Мастерский</td></tr>
+</table>
+
+<h3>13 бидж</h3>
+<table>
+<tr><th>#</th><th>Биджа</th><th>Назначение</th></tr>
+<tr><td>1</td><td>Ом</td><td>Просветление через душу</td></tr>
+<tr><td>2</td><td>Аум</td><td>Просветление через триаду</td></tr>
+<tr><td>3</td><td>Хум</td><td>Очищение от негатива</td></tr>
+<tr><td>4</td><td>Хаум</td><td>Самовыражение</td></tr>
+<tr><td>5</td><td>Хрих</td><td>Очищение</td></tr>
+<tr><td>6</td><td>Ам</td><td>Слияние с Брахмой</td></tr>
+<tr><td>7</td><td>Аим</td><td>Отдых в энергиях Вселенной</td></tr>
+<tr><td>8</td><td>Бам</td><td>Разрушение ограничений</td></tr>
+<tr><td>9</td><td>Шрим</td><td>Душевное равновесие</td></tr>
+<tr><td>10</td><td>Ум</td><td>Очищение лобных долей</td></tr>
+<tr><td>11</td><td>Дум</td><td>Защита от негативов</td></tr>
+<tr><td>12</td><td>Рам</td><td>Божественная любовь</td></tr>
+<tr><td>13</td><td>Аоум</td><td>Объединение Ом и Аум</td></tr>
+</table>
+
+<h3>Пять принципов Гокай</h3>
+<p>Именно сегодня:</p>
+<ul>
+<li>Не тревожься</li>
+<li>Не гневайся</li>
+<li>Будь благодарен</li>
+<li>Честно трудись</li>
+<li>Будь добр ко всем живым существам</li>
+</ul>
+
+<h3>Источники</h3>
+<ul>
+<li>Еллея. «Рэйки Усуи 1 ступень» — Хара, Анахара</li>
+<li>Бенедикт Кэрэуш. «Рэйки. Полное руководство» — 6 методов</li>
+<li>Бретт Бевелл. «Практическое руководство по самонастройке Рэйки» — 17 техник</li>
+<li>Атма Ручира. «Биджа-Рэйки. Священные семя-звуки» — 13 бидж</li>
+<li>Дарья Трухина (ANIMAWAY). «8 даров Мастера»</li>
+<li>Оле Габриэльсен. «Кундалини Рэйки Миллениум»</li>
+<li>Брюс Липтон. «Биология веры»</li>
+<li>Вильям Ли Рэнд (ICRT)</li>
+<li>Ольга Поль («С ПОЛЬзой»)</li>
+<li>Ольга Константинова (школа «Огонь Рэйки») — Духовное Рэйки</li>
+<li>Анастасия (N-Sya-Lun) — Лингво Рэйки, Оргазм Рэйки</li>
+</ul>
+</div>
+
+<!-- ====== JAVASCRIPT ====== -->
+<script>
+// === AUDIO ENGINE ===
+let audioCtx = null;
+let currentAudioSource = null;
+let currentAudioElement = null;
+let audioGain = null;
+
+function ensureAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function beep(freq, duration, vol) {
+  freq = freq || 800; duration = duration || 0.3; vol = vol || 0.15;
+  const ctx = ensureAudio();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, ctx.currentTime);
+  gain.gain.linearRampToValueAtTime(vol, ctx.currentTime + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + duration);
+}
+
+function metroTick() {
+  const ctx = ensureAudio();
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'square';
+  osc.frequency.value = 1000;
+  gain.gain.setValueAtTime(0.12, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.025);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + 0.025);
+}
+
+function bell() {
+  const ctx = ensureAudio();
+  [523, 659, 784].forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    gain.gain.setValueAtTime(0, ctx.currentTime + i * 0.05);
+    gain.gain.linearRampToValueAtTime(0.1, ctx.currentTime + i * 0.05 + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.05 + 1.5);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(ctx.currentTime + i * 0.05); osc.stop(ctx.currentTime + i * 0.05 + 1.5);
+  });
+}
+
+function playChime() {
+  stopAllAudio();
+  const ctx = ensureAudio();
+  const notes = [523, 659, 784, 1047];
+  notes.forEach((f, i) => {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    const t = ctx.currentTime + i * 0.15;
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 2);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t); osc.stop(t + 2);
+  });
+}
+
+function playOm() {
+  stopAllAudio();
+  const ctx = ensureAudio();
+  audioGain = ctx.createGain();
+  audioGain.gain.value = 0.08;
+  audioGain.connect(ctx.destination);
+  [110, 165, 220].forEach(f => {
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = f;
+    osc.connect(audioGain);
+    osc.start();
+    if (!currentAudioSource) currentAudioSource = [];
+    currentAudioSource.push(osc);
+  });
+}
+
+function playRain() {
+  stopAllAudio();
+  const ctx = ensureAudio();
+  const bufferSize = 2 * ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+  const source = ctx.createBufferSource();
+  source.buffer = buffer; source.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 800;
+  audioGain = ctx.createGain(); audioGain.gain.value = 0.06;
+  source.connect(filter); filter.connect(audioGain); audioGain.connect(ctx.destination);
+  source.start();
+  currentAudioSource = source;
+}
+
+function playOcean() {
+  stopAllAudio();
+  const ctx = ensureAudio();
+  const bufferSize = 2 * ctx.sampleRate;
+  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+  const source = ctx.createBufferSource();
+  source.buffer = buffer; source.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'lowpass'; filter.frequency.value = 400;
+  audioGain = ctx.createGain();
+  source.connect(filter); filter.connect(audioGain); audioGain.connect(ctx.destination);
+  // LFO for wave effect
+  const lfo = ctx.createOscillator();
+  const lfoGain = ctx.createGain();
+  lfo.frequency.value = 0.1; lfoGain.gain.value = 0.04;
+  lfo.connect(lfoGain); lfoGain.connect(audioGain.gain);
+  audioGain.gain.value = 0.05;
+  source.start(); lfo.start();
+  currentAudioSource = source;
+}
+
+function stopAllAudio() {
+  if (currentAudioSource) {
+    if (Array.isArray(currentAudioSource)) {
+      currentAudioSource.forEach(o => { try { o.stop(); } catch(e){} });
+    } else {
+      try { currentAudioSource.stop(); } catch(e){}
+    }
+    currentAudioSource = null;
+  }
+  if (currentAudioElement) {
+    currentAudioElement.pause();
+    currentAudioElement = null;
+  }
+  if (audioGain) { try { audioGain.disconnect(); } catch(e){} audioGain = null; }
+  document.querySelectorAll('.audio-panel button').forEach(b => b.classList.remove('active'));
+}
+
+// === AUDIO PANEL ===
+function toggleAudioPanel(id) {
+  const panel = document.getElementById('ap-' + id);
+  if (!panel) return;
+  panel.classList.toggle('show');
+}
+
+function addAudioFile(input, id) {
+  const file = input.files[0];
+  if (!file) return;
+  stopAllAudio();
+  const url = URL.createObjectURL(file);
+  currentAudioElement = new Audio(url);
+  currentAudioElement.loop = true;
+  currentAudioElement.play();
+  const playerDiv = document.getElementById('ap-player-' + id);
+  if (playerDiv) {
+    playerDiv.innerHTML = '<div class="audio-player">▶ ' + file.name + ' <button class="stop" onclick="stopAllAudio();this.parentElement.innerHTML=\'\'">⏹ Стоп</button></div>';
+  }
+}
+
+// === TIMER SYSTEM ===
+const timers = {};
+const timerIntervals = {};
+const timerCallbacks = {};
+
+function startTimer(id, seconds, onEnd) {
+  if (timerIntervals[id]) clearInterval(timerIntervals[id]);
+  if (!timers[id] || timers[id] <= 0) timers[id] = seconds;
+  timerCallbacks[id] = onEnd || null;
+  timerIntervals[id] = setInterval(() => {
+    timers[id]--;
+    if (timers[id] <= 0) {
+      timers[id] = 0;
+      clearInterval(timerIntervals[id]);
+      timerIntervals[id] = null;
+      // Sound instead of alert
+      beep(800, 0.3, 0.15);
+      setTimeout(() => beep(800, 0.3, 0.15), 400);
+      setTimeout(() => beep(1000, 0.5, 0.15), 800);
+      if (timerCallbacks[id]) timerCallbacks[id]();
+    }
+    updateDisplay(id);
+  }, 1000);
+}
+
+function pauseTimer(id) {
+  if (timerIntervals[id]) { clearInterval(timerIntervals[id]); timerIntervals[id] = null; }
+}
+
+function resetTimer(id, seconds) {
+  if (timerIntervals[id]) { clearInterval(timerIntervals[id]); timerIntervals[id] = null; }
+  timers[id] = seconds;
+  updateDisplay(id);
+}
+
+function updateDisplay(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const t = timers[id] || 0;
+  el.textContent = String(Math.floor(t/60)).padStart(2,'0') + ':' + String(t%60).padStart(2,'0');
+}
+
+function setCustom(timerId, inputId) {
+  const val = parseInt(document.getElementById(inputId).value);
+  if (val && val > 0) {
+    const secs = val * 60;
+    timers[timerId] = secs;
+    resetTimer(timerId, secs);
+    showSavedById(timerId.replace('t-','sv-'));
+  }
+}
+
+function showSavedById(id) {
+  const el = document.getElementById(id);
+  if (el) { el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2000); }
+}
+
+function showSaved(btn) {
+  const saved = btn.parentElement.querySelector('.saved') || btn.previousElementSibling;
+  if (saved && saved.classList.contains('saved')) {
+    saved.classList.add('show'); setTimeout(() => saved.classList.remove('show'), 2000);
+  }
+}
+
+// === NAVIGATION ===
+function showSection(secId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(secId).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.sec === secId);
+  });
+  window.scrollTo(0, 0);
+  try { localStorage.setItem('reiki-last-sec', secId); } catch(e) {}
+}
+
+// === COLLAPSIBLE ===
+function toggleCol(el) {
+  const content = el.nextElementSibling;
+  if (content && content.classList.contains('collapsible-content')) {
+    content.classList.toggle('show');
+  }
+}
+
+// === STEPS SYSTEM ===
+function initSteps() {
+  document.querySelectorAll('.card').forEach(card => {
+    const steps = card.querySelectorAll('.step-text');
+    if (steps.length > 0) {
+      steps.forEach((s, i) => s.classList.toggle('active', i === 0));
+      updateStepIndicator(card);
+    }
+  });
+}
+
+function nextStep(btn) {
+  const card = btn.closest('.card');
+  if (!card) return;
+  const steps = card.querySelectorAll('.step-text');
+  if (steps.length <= 1) return;
+  let activeIdx = 0;
+  steps.forEach((s, i) => { if (s.classList.contains('active')) activeIdx = i; });
+  if (activeIdx < steps.length - 1) {
+    steps[activeIdx].classList.remove('active');
+    steps[activeIdx + 1].classList.add('active');
+    updateStepIndicator(card);
+  }
+}
+
+function prevStep(btn) {
+  const card = btn.closest('.card');
+  if (!card) return;
+  const steps = card.querySelectorAll('.step-text');
+  if (steps.length <= 1) return;
+  let activeIdx = 0;
+  steps.forEach((s, i) => { if (s.classList.contains('active')) activeIdx = i; });
+  if (activeIdx > 0) {
+    steps[activeIdx].classList.remove('active');
+    steps[activeIdx - 1].classList.add('active');
+    updateStepIndicator(card);
+  }
+}
+
+function updateStepIndicator(card) {
+  const steps = card.querySelectorAll('.step-text');
+  if (steps.length === 0) return;
+  let activeIdx = 0;
+  steps.forEach((s, i) => { if (s.classList.contains('active')) activeIdx = i; });
+  const ind = card.querySelector('.step-indicator');
+  if (ind) ind.textContent = 'Шаг ' + (activeIdx + 1) + ' из ' + steps.length;
+}
+
+// === SESSION POSITION TIMER ===
+const sessionPositions = [
+  'Позиция 1: Руки на глазах и лбу',
+  'Позиция 2: Руки на висках',
+  'Позиция 3: Одна рука на затылке, другая на лбу',
+  'Позиция 4: Руки на горле (бережно)',
+  'Позиция 5: Руки на сердце (груди)',
+  'Позиция 6: Руки на солнечном сплетении',
+  'Позиция 7: Руки на животе (хара)',
+  'Позиция 8: Руки на бёдрах или стопах'
+];
+let sessionPosIdx = 0;
+let sessionPosSeconds = 180;
+let sessionPosInterval = null;
+let sessionPosRemaining = 180;
+
+function startSession() {
+  if (sessionPosInterval) clearInterval(sessionPosInterval);
+  sessionPosRemaining = sessionPosSeconds;
+  updateSessionDisplay();
+  sessionPosInterval = setInterval(() => {
+    sessionPosRemaining--;
+    if (sessionPosRemaining <= 0) {
+      sessionPosIdx++;
+      if (sessionPosIdx >= sessionPositions.length) {
+        clearInterval(sessionPosInterval);
+        sessionPosInterval = null;
+        beep(800, 0.3, 0.15);
+        setTimeout(() => beep(1000, 0.3, 0.15), 400);
+        setTimeout(() => beep(1200, 0.6, 0.15), 800);
+        document.getElementById('session-pos-current').textContent = '✓ Сеанс завершён';
+        document.getElementById('session-pos-display').textContent = '00:00';
+        updateSessionDots();
+        return;
+      }
+      sessionPosRemaining = sessionPosSeconds;
+      beep(800, 0.3, 0.15);
+      setTimeout(() => beep(800, 0.3, 0.15), 400);
+      updateSessionDisplay();
+    } else {
+      updateSessionDisplay();
+    }
+  }, 1000);
+  updateSessionDisplay();
+}
+
+function pauseSession() {
+  if (sessionPosInterval) { clearInterval(sessionPosInterval); sessionPosInterval = null; }
+}
+
+function resetSession() {
+  if (sessionPosInterval) { clearInterval(sessionPosInterval); sessionPosInterval = null; }
+  sessionPosIdx = 0;
+  sessionPosRemaining = sessionPosSeconds;
+  updateSessionDisplay();
+}
+
+function setSessionTime(input) {
+  const val = parseInt(input.value);
+  if (val && val > 0) {
+    sessionPosSeconds = val * 60;
+    sessionPosRemaining = sessionPosSeconds;
+    updateSessionDisplay();
+  }
+}
+
+function updateSessionDisplay() {
+  const cur = document.getElementById('session-pos-current');
+  const disp = document.getElementById('session-pos-display');
+  if (cur) cur.textContent = sessionPositions[sessionPosIdx] || 'Готово';
+  if (disp) disp.textContent = String(Math.floor(sessionPosRemaining/60)).padStart(2,'0') + ':' + String(sessionPosRemaining%60).padStart(2,'0');
+  updateSessionDots();
+}
+
+function updateSessionDots() {
+  const container = document.getElementById('session-dots');
+  if (!container) return;
+  let html = '';
+  for (let i = 0; i < sessionPositions.length; i++) {
+    let cls = 'pos-dot';
+    if (i < sessionPosIdx) cls += ' done';
+    else if (i === sessionPosIdx) cls += ' active';
+    html += '<div class="' + cls + '"></div>';
+  }
+  container.innerHTML = html;
+}
+
+// === METRONOME ===
+let bpmInterval = null;
+let bpmRunning = false;
+function setBPM(bpm) {
+  document.querySelectorAll('.bpm-btns button').forEach(b => {
+    b.classList.toggle('active', parseInt(b.textContent) === bpm);
+  });
+  if (bpmInterval) clearInterval(bpmInterval);
+  if (!bpmRunning) return;
+  metroTick();
+  bpmInterval = setInterval(() => { metroTick(); }, 60000 / bpm);
+}
+function toggleMetronome(btn) {
+  bpmRunning = !bpmRunning;
+  btn.textContent = bpmRunning ? '⏹ Стоп' : '▶ Старт';
+  if (bpmRunning) {
+    const active = document.querySelector('.bpm-btns button.active');
+    const bpm = active ? parseInt(active.textContent) : 60;
+    metroTick();
+    bpmInterval = setInterval(() => { metroTick(); }, 60000 / bpm);
+  } else {
+    if (bpmInterval) { clearInterval(bpmInterval); bpmInterval = null; }
+  }
+}
+
+// === SCHULTE TABLES ===
+function generateSchulte(size) {
+  const numbers = [];
+  for (let i = 1; i <= size * size; i++) numbers.push(i);
+  for (let i = numbers.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [numbers[i], numbers[j]] = [numbers[j], numbers[i]];
+  }
+  let html = '<table style="width:300px;margin:10px auto;text-align:center">';
+  for (let r = 0; r < size; r++) {
+    html += '<tr>';
+    for (let c = 0; c < size; c++) {
+      html += '<td style="border:1px solid #3a3a5a;padding:8px 12px;font-size:18px">' + numbers[r * size + c] + '</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</table>';
+  const existing = document.querySelector('.schulte-table');
+  if (existing) existing.remove();
+  const div = document.createElement('div');
+  div.className = 'schulte-table';
+  div.innerHTML = html;
+  document.body.appendChild(div);
+}
+
+// === GENERATORS ===
+function generateDigits() {
+  let s = '';
+  for (let i = 0; i < 24; i++) s += Math.floor(Math.random() * 10);
+  document.getElementById('gen-digits').textContent = s;
+}
+function generateNumbers() {
+  let arr = [];
+  for (let i = 0; i < 5; i++) {
+    let n = '';
+    for (let j = 0; j < 6; j++) n += Math.floor(Math.random() * 10);
+    arr.push(n);
+  }
+  document.getElementById('gen-numbers').textContent = arr.join(' | ');
+}
+function generatePhrase() {
+  const words = ['свет','сердце','душа','тишина','поток','любовь','дыхание','энергия','гармония','покой','звук','вибрация','мудрость','путь','исцеление'];
+  let phrase = [];
+  for (let i = 0; i < 5; i++) phrase.push(words[Math.floor(Math.random() * words.length)]);
+  document.getElementById('gen-phrase').textContent = phrase.join(' ');
+}
+function generateDate() {
+  const d = Math.floor(Math.random() * 28) + 1;
+  const m = Math.floor(Math.random() * 12) + 1;
+  const y = 1950 + Math.floor(Math.random() * 75);
+  document.getElementById('gen-date').textContent = String(d).padStart(2,'0') + '.' + String(m).padStart(2,'0') + '.' + y;
+}
+
+// === HABIT TRACKING ===
+function updateHabit(name) {
+  const key = 'hb-' + name + '-count';
+  let count = parseInt(localStorage.getItem(key) || '0');
+  count++;
+  localStorage.setItem(key, count);
+  document.getElementById(key).textContent = count;
+  const bar = document.getElementById('hb-' + name + '-bar');
+  if (bar) bar.style.width = Math.min(100, (count / 60 * 100)) + '%';
+}
+
+// === COPY / SAVE ===
+function clearText(id, key) {
+  const el = document.getElementById(id);
+  if (el && confirm('Очистить текст и сохранённую версию?')) {
+    el.value = '';
+    try { if (key) localStorage.removeItem(key); } catch(e) {}
+  }
+}
+
+async function pasteText(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  try {
+    const text = await navigator.clipboard.readText();
+    el.value = (el.value ? el.value + '\n' : '') + text;
+  } catch(e) {
+    alert('Не удалось прочитать буфер. Вставьте вручную (Ctrl+V).');
+  }
+}
+
+function copyText(id) {
+  const el = document.getElementById(id);
+  el.select(); document.execCommand('copy');
+  showSavedById(id + '-saved');
+}
+function saveText(id, key) {
+  const el = document.getElementById(id);
+  try { localStorage.setItem(key, el.value); showSavedById(id + '-saved'); } catch(e) {}
+}
+
+// === INIT ===
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const lastSec = localStorage.getItem('reiki-last-sec');
+    if (lastSec) showSection(lastSec); else showSection('den');
+  } catch(e) { showSection('den'); }
+
+  initSteps();
+  updateSessionDots();
+
+  ['bidji','speed','vision','bj','sleep','lotus'].forEach(h => {
+    const count = localStorage.getItem('hb-' + h + '-count') || '0';
+    const el = document.getElementById('hb-' + h + '-count');
+    const bar = document.getElementById('hb-' + h + '-bar');
+    if (el) el.textContent = count;
+    if (bar) bar.style.width = Math.min(100, (parseInt(count) / 60 * 100)) + '%';
+  });
+
+  ['journal-session','journal-weekly','journal-final'].forEach(k => {
+    const id = k.replace('journal-','tmpl-');
+    const val = localStorage.getItem(k);
+    if (val) { const el = document.getElementById(id); if (el) el.value = val; }
+  });
+});
+</script>
+</body>
+</html>

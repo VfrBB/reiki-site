@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Хара и Анахара — 14 дней</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.day-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.day-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>💛 Хара и Анахара — 14 дней</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" onclick="showTab(event,'days')">📅 14 дней</button>
+<button class="tab-btn" onclick="showTab(event,'rules')">📖 Правила</button>
+<button class="tab-btn" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" onclick="showTab(event,'schedule')">🗓 Общий план</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+<button class="tab-btn" onclick="showTab(event,'algo')">🗓 Алгоритм пути</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: 14 дней</h2>
+<p><b>Цель:</b> научиться <b>чувствовать</b> хару (низ живота) и анахару (грудь). Это <b>«стержень»</b> твоего существа.</p>
+<p><b>Ежедневно 10–15 минут:</b> центрирование в харе → каналы → призыв Рэйки → дыхание в хару → дыхание в анахару → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> Хара и анахара — <b>не «магия»</b>. Это <b>центры</b>, которые <b>есть у каждого</b>. Их надо <b>натренировать</b>.
+</div>
+
+<h3>Что такое Хара</h3>
+<p><b>Хара</b> (яп. 腹) — <b>«живот»</b>. В японской традиции — <b>центр</b> тела и сознания, <b>3–5 см ниже пупка</b> (вглубь). Это не чакра. Это <b>«портал»</b> в измерение души.</p>
+
+<h3>Что такое Анахара</h3>
+<p><b>Анахара</b> — <b>«не-хара»</b> (санскр. «ana» — «не», «hara» — «хара»). Это <b>центр</b> в груди (на уровне сердца), но не чакра анахата. Это <b>«культивированный»</b> центр — <b>«второй»</b> хара, <b>«верхний»</b> центр.</p>
+
+<h3>Хара + Анахара = «стержень»</h3>
+<table>
+<tr><th>Хара (низ)</th><th>Анахара (верх)</th></tr>
+<tr><td>Центр силы</td><td>Центр любви</td></tr>
+<tr><td>Заземление</td><td>Открытость</td></tr>
+<tr><td>Покой</td><td>Связь</td></tr>
+<tr><td>«Я есть»</td><td>«Я связан»</td></tr>
+</table>
+
+<h3>День 0 — Настройка</h3>
+<p>Перед началом — вводная медитация (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 День 0 — Настройка на хару и анахару</h2>
+<p>Вводная медитация. Выполняется <b>один раз</b> перед началом работы с харой и анахарой.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Призови хару и анахару. Скажи мысленно: «Я открыт(а) харе и анахаре».</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">15:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',900)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к дню 1 — знакомство с харой.</div>
+</div>
+
+<!-- 14 ДНЕЙ -->
+<div id="days" class="tab-content">
+<h2>📅 14 дней — Хара и Анахара</h2>
+
+<div class="day-card">
+<div class="day-title">День 1 — Хара: знакомство</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота (3–5 см ниже пупка). Дыши туда. Чувствуй: тепло? покалывание?</p>
+<p><b>Задание:</b> 5 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d1">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d1',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d1')">⏸</button><button class="timer-btn" onclick="resetTimer('d1',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 2 — Хара: дыхание</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота. Вдох — в хару. Выдох — из хары. 10 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d2">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d2',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d2')">⏸</button><button class="timer-btn" onclick="resetTimer('d2',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 3 — Хара: поток</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота. Дыши в хару. Замечай: тепло? покалывание? пульсация?</p>
+<p><b>Задание:</b> 10 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d3">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d3',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d3')">⏸</button><button class="timer-btn" onclick="resetTimer('d3',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 4 — Хара: покой</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота. Дыши в хару. Позволь уму затихнуть.</p>
+<p><b>Задание:</b> 10 минут. Записывай: что приходит?</p>
+<div class="timer-box"><div class="timer-display" id="t_d4">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d4',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d4')">⏸</button><button class="timer-btn" onclick="resetTimer('d4',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 5 — Хара: сила</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота. Дыши в хару. Замечай: сила? уверенность? устойчивость?</p>
+<p><b>Задание:</b> 10 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d5">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d5',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d5')">⏸</button><button class="timer-btn" onclick="resetTimer('d5',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 6 — Хара: заземление</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота. Дыши в хару. На выдохе — веди внимание вниз, в Землю.</p>
+<p><b>Задание:</b> 10 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d6">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d6',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d6')">⏸</button><button class="timer-btn" onclick="resetTimer('d6',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 7 — Хара: интеграция</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на низ живота. Дыши в хару. Замечай: что изменилось за 7 дней?</p>
+<p><b>Задание:</b> 10 минут. Записывай: что понял?</p>
+<div class="timer-box"><div class="timer-display" id="t_d7">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d7',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d7')">⏸</button><button class="timer-btn" onclick="resetTimer('d7',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 8 — Анахара: знакомство</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на центр груди. Дыши туда. Чувствуй: тепло? покалывание?</p>
+<p><b>Задание:</b> 5 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d8">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d8',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d8')">⏸</button><button class="timer-btn" onclick="resetTimer('d8',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 9 — Анахара: дыхание</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на центр груди. Вдох — в анахару. Выдох — из анахары. 10 минут.</p>
+<p><b>Задание:</b> 10 минут. Записывай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d9">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d9',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d9')">⏸</button><button class="timer-btn" onclick="resetTimer('d9',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 10 — Анахара: поток</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на центр груди. Дыши в анахару. Замечай: тепло? покалывание? пульсация?</p>
+<p><b>Задание:</b> 10 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d10">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d10',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d10')">⏸</button><button class="timer-btn" onclick="resetTimer('d10',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 11 — Анахара: любовь</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на центр груди. Дыши в анахару. Замечай: любовь? принятие?</p>
+<p><b>Задание:</b> 10 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d11">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d11',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d11')">⏸</button><button class="timer-btn" onclick="resetTimer('d11',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 12 — Анахара: связь</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Ладонь на центр груди. Дыши в анахару. Замечай: связь? открытость?</p>
+<p><b>Задание:</b> 10 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d12">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d12',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d12')">⏸</button><button class="timer-btn" onclick="resetTimer('d12',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 13 — Хара + Анахара: стержень</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Дыши в хару (низ). На выдохе — веди внимание вверх к анахаре (грудь). На вдохе — обратно в хару. 10 циклов.</p>
+<p><b>Задание:</b> 15 минут. Записывай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d13">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d13',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d13')">⏸</button><button class="timer-btn" onclick="resetTimer('d13',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 14 — Итоги</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Вспомни все 14 дней. Запиши: что изменилось?</p>
+<p><b>Задание:</b> 15 минут. Записывай: что понял?</p>
+<div class="timer-box"><div class="timer-display" id="t_d14">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d14',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d14')">⏸</button><button class="timer-btn" onclick="resetTimer('d14',900)">↺</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 Правила работы с харой и анахарой</h2>
+
+<h3>1. Центрирование в харе</h3>
+<div class="note">Перед каждым дыханием — 1–2 мин в харе. Пупок. Дыхание.</div>
+
+<h3>2. Каналы Земля/Космос</h3>
+<div class="note">От ног — вниз. От макушки — вверх. Связь.</div>
+
+<h3>3. Призыв Рэйки</h3>
+<div class="note">Свет сверху. В макушку. По телу. К центру Земли.</div>
+
+<h3>4. Дыхание в хару</h3>
+<div class="note">
+<p>• <b>Вдох:</b> в хару (3–5 см ниже пупка).</p>
+<p>• <b>Выдох:</b> из хары.</p>
+<p>• <b>Медленно:</b> 10 циклов.</p>
+</div>
+
+<h3>5. Дыхание в анахару</h3>
+<div class="note">
+<p>• <b>Вдох:</b> в анахару (центр груди).</p>
+<p>• <b>Выдох:</b> из анахары.</p>
+<p>• <b>Медленно:</b> 10 циклов.</p>
+</div>
+
+<h3>6. Завершение</h3>
+<div class="note">Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй. Хара и анахара — не «магия».</p>
+<p>• Если голова кружится — дыши обычно.</p>
+<p>• Если чувствуешь боль — уменьши амплитуду.</p>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по неделям</h2>
+
+<h3>Неделя 1 (дни 1–7) — Хара</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в низу живота. Устойчивость.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Уверенность.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность. Меньше «шума».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с Землёй. «Я есть».</td></tr>
+</table>
+
+<h3>Неделя 2 (дни 8–14) — Анахара + стержень</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в груди. Лёгкость.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Любовь. Открытость.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Гармония. Покой.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с собой, людьми, миром.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если хара и анахара «не чувствуются» — это нормально. Навык развивается постепенно.</div>
+</div>
+
+<!-- ОБЩИЙ ПЛАН -->
+<div id="schedule" class="tab-content">
+<h2>🗓 Общий план прохождения</h2>
+<p>У тебя <b>много</b> курсов. Вот <b>реалистичный</b> план — <b>4 этапа</b>.</p>
+
+<h3>Этап 1: База (2–3 месяца)</h3>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Дыхание через чакры</b></td><td>15</td><td>База (чувствование центра)</td></tr>
+<tr><td><b>Бёсен</b></td><td>21</td><td>База (чувствование ладонями)</td></tr>
+<tr><td><b>Медитации на символы</b></td><td>49 (7 нед)</td><td>База (оживление символов)</td></tr>
+</table>
+<p><b>Итого:</b> ~85 дней (3 месяца).</p>
+
+<h3>Этап 2: Углубление (2–3 месяца)</h3>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Котодама</b></td><td>35 (5 нед)</td><td>Звук (вибрация)</td></tr>
+<tr><td><b>Биджи</b></td><td>105 (15 нед)</td><td>Звук (семя-звуки)</td></tr>
+<tr><td><b>Кундалини</b></td><td>14</td><td>Энергия (позвоночник)</td></tr>
+</table>
+<p><b>Итого:</b> ~154 дня (5 месяцев).</p>
+
+<h3>Этап 3: Синтез (1–2 месяца)</h3>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Хара и Анахара</b></td><td>14</td><td>Центры (хара, анахара)</td></tr>
+<tr><td><b>Ангелы</b></td><td>21</td><td>Связь (световые существа)</td></tr>
+<tr><td><b>Куб Метатрона</b></td><td>1–2 (обзор)</td><td>Сакральная геометрия</td></tr>
+</table>
+<p><b>Итого:</b> ~36 дней (1–2 месяца).</p>
+
+<h3>Этап 4: Мастерство (постоянно)</h3>
+<table>
+<tr><th>Курс</th><th>Дней</th><th>Зачем</th></tr>
+<tr><td><b>Путь Мастера</b></td><td>30 (по книге)</td><td>Полная практика</td></tr>
+<tr><td><b>Глубокие сессии</b></td><td>раз в 2 нед</td><td>Интеграция</td></tr>
+</table>
+
+<h3>Ежедневная практика (Этап 1 — сейчас)</h3>
+<table>
+<tr><th>Время</th><th>Что</th><th>Сколько</th></tr>
+<tr><td><b>Утро</b></td><td>Дыхание в чакру дня</td><td>5 мин</td></tr>
+<tr><td><b>День</b></td><td>Бёсен (сканирование зоны дня)</td><td>5 мин</td></tr>
+<tr><td><b>Вечер</b></td><td>Символ недели</td><td>10 мин</td></tr>
+</table>
+<p><b>Итого:</b> 20 минут в день.</p>
+
+<h3>Ежедневная практика (Этап 2 — потом)</h3>
+<table>
+<tr><th>Время</th><th>Что</th><th>Сколько</th></tr>
+<tr><td><b>Утро</b></td><td>Котодама дня + дыхание чакры</td><td>10 мин</td></tr>
+<tr><td><b>День</b></td><td>Биджа чакры недели</td><td>5 мин</td></tr>
+<tr><td><b>Вечер</b></td><td>Символ недели + Кундалини</td><td>15 мин</td></tr>
+</table>
+<p><b>Итого:</b> 30 минут в день.</p>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Дыхание в хару / анахару</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Тишина 30 сек</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>День (0–14):</b></p>
+<input type="text" id="diary_day" placeholder="1–14" oninput="saveDiary()">
+<p><b>Центр:</b></p>
+<input type="text" id="diary_center" placeholder="Хара / Анахара / Стержень" oninput="saveDiary()">
+<p><b>Ощущение (1–10):</b></p>
+<input type="text" id="diary_feel" placeholder="Насколько ярко чувствовал" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+</div>
+<!-- АЛГОРИТМ ПУТИ -->
+<div id="algo" class="tab-content">
+<h2>🗓 Алгоритм пути: 4 этапа</h2>
+<p>Это <b>пошаговый</b> план с <b>якорями</b> (триггерами), <b>наградами</b> (дофамин) и <b>привычками</b> (автоматизм). Не «воля», а <b>привычка</b>.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> не «20 минут сразу». <b>«2 минуты»</b>. Всегда. Если пойдёт — продолжишь. Если нет — 2 минуты тоже результат.
+</div>
+
+<h3>🧩 5 приемов (с точки зрения мозга)</h3>
+<table>
+<tr><th>Прием</th><th>Что делает</th></tr>
+<tr><td><b>Правило 2 минут</b></td><td>Снимает сопротивление</td></tr>
+<tr><td><b>Якорь</b> (триггер)</td><td>Напоминает (привязка к событию)</td></tr>
+<tr><td><b>Минимум</b></td><td>Не ломает цепочку (в плохой день)</td></tr>
+<tr><td><b>Дневник</b></td><td>Показывает прогресс</td></tr>
+<tr><td><b>Награда</b></td><td>Даёт дофамин (мотивация)</td></tr>
+</table>
+
+<h3>📅 Этап 1: База (3 месяца)</h3>
+<p><b>Курсы:</b> Дыхание через чакры (15 дней) + Бёсен (21 день) + Медитации на символы (49 дней).</p>
+
+<h4>🌅 Утро (после душа)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Душ</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Дыхание в чакру дня</b></td><td>2 мин (минимум)</td></tr>
+<tr><td>3</td><td><b>Дневник</b> (1 слово + 1 мысль)</td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Кофе</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>☀️ День (после прихода с работы)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Приход с работы</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Бёсен</b> (сканирование зоны дня)</td><td>2 мин (минимум)</td></tr>
+<tr><td>3</td><td><b>Дневник</b> (1 слово + 1 мысль)</td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Банан</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>🌙 Вечер (после ужина)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Ужин</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Символ недели</b></td><td>2 мин (минимум)</td></tr>
+<tr><td>3</td><td><b>Дневник</b> (1 слово + 1 мысль)</td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Финики</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>Расписание по неделям (Этап 1)</h4>
+<table>
+<tr><th>Недели</th><th>Утро (чакра)</th><th>День (Бёсен)</th><th>Вечер (символ)</th></tr>
+<tr><td>1–2 (дни 1–15)</td><td>7 чакр по 2 дня</td><td>Зоны тела (голова → ноги)</td><td>CR (1-я нед)</td></tr>
+<tr><td>3–5 (дни 16–36)</td><td>Повтор 7 чакр</td><td>Зоны тела (повтор)</td><td>SHK (2-я), HS (3-я)</td></tr>
+<tr><td>6–12 (дни 37–85)</td><td>Повтор 7 чакр</td><td>Зоны тела (повтор)</td><td>DKM, DCW, DFS (по неделе)</td></tr>
+</table>
+
+<h3>📅 Этап 2: Углубление (5 месяцев)</h3>
+<p><b>Курсы:</b> Котодама (35 дней) + Биджи (105 дней) + Кундалини (14 дней).</p>
+
+<h4>🌅 Утро (после душа)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Душ</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Котодама дня</b> + <b>дыхание чакры</b></td><td>5 мин (минимум)</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Кофе</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>☀️ День (после прихода с работы)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Приход с работы</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Бёсен</b> (сканирование)</td><td>2 мин</td></tr>
+<tr><td>3</td><td><b>Биджа чакры недели</b></td><td>3 мин</td></tr>
+<tr><td>4</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>5</td><td><b>Банан</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>🌙 Вечер (после ужина)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Ужин</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Символ недели</b></td><td>5 мин</td></tr>
+<tr><td>3</td><td><b>Кундалини</b> (дыхание в позвоночник)</td><td>5 мин</td></tr>
+<tr><td>4</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>5</td><td><b>Финики</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>Расписание по неделям (Этап 2)</h4>
+<table>
+<tr><th>Недели</th><th>Утро (котодама)</th><th>День (биджа)</th><th>Вечер (символ)</th></tr>
+<tr><td>1–4 (дни 1–28)</td><td>Хо Ку Эй (1-я), Эй Эй Ки (2-я), Ки Хо (3-я), Ай Ко Ё (4-я)</td><td>По чакре недели (ЛАМ → АУМ)</td><td>CR (1-я), SHK (2-я), HS (3-я), DKM (4-я)</td></tr>
+<tr><td>5–15 (дни 29–105)</td><td>Повтор 4 котодам</td><td>По чакре недели</td><td>DCW, DFS (5-я, 6-я), повтор</td></tr>
+<tr><td>16 (дни 106–119)</td><td>Котодама дня</td><td>Биджа чакры</td><td>+ Кундалини (14 дней)</td></tr>
+</table>
+
+<h3>📅 Этап 3: Синтез (1–2 месяца)</h3>
+<p><b>Курсы:</b> Хара и Анахара (14 дней) + Ангелы (21 день) + Куб Метатрона (обзор).</p>
+
+<h4>🌅 Утро (после душа)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Душ</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Котодама</b> + <b>чакра</b> + <b>ангел</b> (5 мин)</td><td>10 мин</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Кофе</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>☀️ День (после прихода с работы)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Приход с работы</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Бёсен</b> + <b>биджа</b></td><td>5 мин</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Банан</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>🌙 Вечер (после ужина)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Ужин</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Символ</b> + <b>Кундалини</b> + <b>хара/анахара</b></td><td>15 мин</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Финики</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h3>📅 Этап 4: Мастерство (постоянно)</h3>
+<p><b>Курсы:</b> Путь Мастера (30 дней по книге) + Глубокие сессии (раз в 2 недели).</p>
+
+<h4>🌅 Утро (15 мин)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Душ</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Хацу Рей Хо</b> + <b>Рэй Джу</b></td><td>15 мин</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Кофе</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>☀️ День (5 мин)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Приход с работы</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Бёсен</b></td><td>5 мин</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Банан</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h4>🌙 Вечер (15 мин)</h4>
+<table>
+<tr><th>Шаг</th><th>Что</th><th>Сколько</th></tr>
+<tr><td>1</td><td><b>Ужин</b> (якорь)</td><td>—</td></tr>
+<tr><td>2</td><td><b>Сеанс</b> + <b>символы</b> + <b>ангелы</b></td><td>15 мин</td></tr>
+<tr><td>3</td><td><b>Дневник</b></td><td>30 сек</td></tr>
+<tr><td>4</td><td><b>Финики</b> (награда)</td><td>—</td></tr>
+</table>
+
+<h3>🔄 Алгоритм в плохой день</h3>
+<ol>
+<li><b>Признай:</b> «Сегодня плохой день». Это нормально.</li>
+<li><b>Выбери минимум:</b> 2 минуты (не 20).</li>
+<li><b>Сделай минимум:</b> сядь, подыши 2 минуты.</li>
+<li><b>Запиши:</b> «Сделал минимум».</li>
+<li><b>Иди дальше:</b> не «навёрстывай». Завтра — новый день.</li>
+</ol>
+
+<h3>🌱 Привычки после всех этапов (≈1,5–2 года)</h3>
+<p>После всех 4 этапов у тебя <b>останутся</b> привычки, встроенные в повседневную жизнь:</p>
+
+<h4>🌅 Утро (10–15 мин)</h4>
+<table>
+<tr><th>Привычка</th><th>Что</th><th>Польза</th></tr>
+<tr><td><b>Душ</b></td><td>Тело</td><td>Гигиена</td></tr>
+<tr><td><b>Хацу Рей Хо</b> + <b>Рэй Джу</b></td><td>Канал</td><td>База (энергия)</td></tr>
+<tr><td><b>Котодама дня</b></td><td>Звук</td><td>Вибрация</td></tr>
+<tr><td><b>Дыхание в чакру</b></td><td>Центр</td><td>База (центр)</td></tr>
+<tr><td><b>Дневник</b></td><td>Ум</td><td>Рефлексия</td></tr>
+<tr><td><b>Кофе</b></td><td>Награда</td><td>Дофамин</td></tr>
+</table>
+
+<h4>☀️ День (5–10 мин)</h4>
+<table>
+<tr><th>Привычка</th><th>Что</th><th>Польза</th></tr>
+<tr><td><b>Приход с работы</b></td><td>Тело</td><td>Переключение</td></tr>
+<tr><td><b>Бёсен</b></td><td>Ладони</td><td>Сканирование</td></tr>
+<tr><td><b>Биджа чакры</b></td><td>Звук</td><td>Резонанс</td></tr>
+<tr><td><b>Дневник</b></td><td>Ум</td><td>Рефлексия</td></tr>
+<tr><td><b>Банан</b></td><td>Награда</td><td>Дофамин</td></tr>
+</table>
+
+<h4>🌙 Вечер (15–20 мин)</h4>
+<table>
+<tr><th>Привычка</th><th>Что</th><th>Польза</th></tr>
+<tr><td><b>Ужин</b></td><td>Тело</td><td>Питание</td></tr>
+<tr><td><b>Сеанс</b> + <b>символы</b></td><td>Оживление</td><td>База</td></tr>
+<tr><td><b>Кундалини</b></td><td>Позвоночник</td><td>Энергия</td></tr>
+<tr><td><b>Ангел дня</b></td><td>Связь</td><td>Поддержка</td></tr>
+<tr><td><b>Хара/Анахара</b></td><td>Центры</td><td>Стержень</td></tr>
+<tr><td><b>Дневник</b></td><td>Ум</td><td>Рефлексия</td></tr>
+<tr><td><b>Финики</b></td><td>Награда</td><td>Дофамин</td></tr>
+</table>
+
+<h3>💡 Насколько важны и полезны привычки</h3>
+<table>
+<tr><th>Привычка</th><th>Важность</th><th>Польза</th></tr>
+<tr><td><b>Дыхание в чакру</b></td><td>Высокая</td><td>База (центр)</td></tr>
+<tr><td><b>Бёсен</b></td><td>Высокая</td><td>База (ладони)</td></tr>
+<tr><td><b>Символы</b></td><td>Высокая</td><td>База (оживление)</td></tr>
+<tr><td><b>Котодамы</b></td><td>Средняя</td><td>Звук (вибрация)</td></tr>
+<tr><td><b>Биджи</b></td><td>Средняя</td><td>Звук (резонанс)</td></tr>
+<tr><td><b>Кундалини</b></td><td>Средняя</td><td>Энергия (позвоночник)</td></tr>
+<tr><td><b>Ангелы</b></td><td>Средняя</td><td>Связь (поддержка)</td></tr>
+<tr><td><b>Хара и Анахара</b></td><td>Высокая</td><td>Центры (стержень)</td></tr>
+<tr><td><b>Дневник</b></td><td>Высокая</td><td>Обратная связь</td></tr>
+<tr><td><b>Награды</b></td><td>Высокая</td><td>Дофамин (мотивация)</td></tr>
+</table>
+<div class="note">
+<b>Проще:</b> все привычки важны. Но <b>база</b> (чакры, Бёсен, символы, хара/анахара) — <b>критична</b>. Остальное — <b>усиливает</b>.
+</div>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_hara_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_hara_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["day", "center", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_hara_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["day", "center", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_hara_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

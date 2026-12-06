@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <linearGradient id="goldPipe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#fff3c4"/>
+      <stop offset="40%"  stop-color="#e8c87c"/>
+      <stop offset="70%"  stop-color="#c49a4a"/>
+      <stop offset="100%" stop-color="#8a6a2a"/>
+    </linearGradient>
+
+    <!-- Убрал размытие, чтобы углы были максимально четкими -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#e8c87c" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <g fill="none" stroke="url(#goldPipe)" stroke-width="6" stroke-linecap="round" stroke-linejoin="miter" filter="url(#glow)">
+    
+    <!-- 1. Правая длинная дуга -->
+    <path d="M 170 30 C 230 30, 230 130, 215 280" />
+
+    <!-- 2. Верхняя петля справа -->
+    <path d="M 213 115 C 250 110, 250 145, 213 150" />
+    
+    <!-- 3. Нижняя петля справа -->
+    <path d="M 214 185 C 250 180, 250 215, 214 220" />
+
+    <!-- 4. Левая часть: Зигзаг (заканчивается выше) -->
+    <path d="M 130 50 L 80 100 L 150 100 L 75 145" />
+
+    <!-- 5. Линия ВНИЗ (четко отделена) -->
+    <path d="M 75 145 L 75 185" />
+
+    <!-- 6. Линия ВПРАВО (длинная полка) -->
+    <path d="M 75 185 L 125 185" />
+
+    <!-- 7. Нижняя дуга (начинается от конца полки) -->
+    <path d="M 125 185 C 130 240, 90 270, 40 290" />
+
+  </g>
+</svg>

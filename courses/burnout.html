@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рейки Бот — 30 дней выгорания</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    padding: 8px 14px;
+    background: rgba(20, 40, 64, 0.9);
+    color: #7eb8da;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: sans-serif;
+    z-index: 1000;
+    border: 1px solid #2a4060;
+    transition: 0.2s;
+}
+.back-to-chat:hover {
+    background: #2a6fa0;
+    color: white;
+}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0;cursor:pointer}
+.day-card:hover{background:#22344e}
+.day-title{font-size:15px;color:#7eb8da;font-weight:bold}
+.day-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2a4060}
+.day-detail.show{display:block}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px}
+.timer-btn:hover{background:#3a7fb0}
+.technique-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.technique-title{font-size:15px;color:#7eb8da;font-weight:bold;cursor:pointer}
+.technique-body{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2a4060}
+.technique-body.show{display:block}
+.belief-table{width:100%;margin:10px 0}
+.belief-table td{font-size:13px;padding:6px}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.mini-timer{display:inline-block;background:#0e2038;border:1px solid #2a4060;border-radius:5px;padding:4px 10px;margin:4px;color:#7eb8da;font-family:monospace;font-size:14px}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>Рейки Бот — 30 дней восстановления от выгорания</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'morning')">🧘 Утро</button>
+<button class="tab-btn" onclick="showTab(event,'evening')">🌙 Вечер</button>
+<button class="tab-btn" onclick="showTab(event,'tech')">🛠 Техники</button>
+<button class="tab-btn" onclick="showTab(event,'henta')">💛 Хентацу</button>
+<button class="tab-btn" onclick="showTab(event,'antah')">🌟 Антахарана</button>
+<button class="tab-btn" onclick="showTab(event,'transl')">📡 Транслятор</button>
+<button class="tab-btn" onclick="showTab(event,'box')">📦 Рейки бокс</button>
+<button class="tab-btn" onclick="showTab(event,'candle')">🕯 Свеча</button>
+<button class="tab-btn" onclick="showTab(event,'resource')">🧠 Ресурс</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+<button class="tab-btn" onclick="showTab(event,'algo')">🔍 Алгоритм</button>
+</div>
+
+<div id="plan" class="tab-content active">
+<h2>📋 План на 30 дней</h2>
+<p><b>Старт:</b> понедельник, 29 сентября 2025<br><b>Финиш:</b> 28 октября 2025</p>
+<p><b>Утро 06:00–06:30:</b> Заземление → Хара → Хентацу → Намерение → Тихий сеанс</p>
+<p><b>Вечер (по необходимости):</b> Рейки по графику + Дар недели + Растяжка + Гокай</p>
+
+<h3>Неделя 1 (29 сент – 5 окт) — Восстановление базы</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 1 — Пн 29.09 — Запуск</div>
+<div class="day-detail">
+<p><b>🌅 Утро (30 мин):</b></p>
+<ol><li>Заземление — 3–5 мин</li><li>Дыхание Хара — 5 мин</li><li>Хентацу: «Работать = страдать» → «Работа приносит радость» — 3 мин</li><li>Намерение — 1 мин</li><li>Тихий сеанс (1 позиция: сердце) — 15 мин</li></ol>
+<p><b>🌙 Вечер (45 мин):</b></p>
+<ol><li>Рэй Джу (утренний) — 10 мин</li><li>Котодама «Эй-Эй-Ки» — 6 мин (3 прогревание + 3 тишина)</li><li>Сеанс: позиции 1–5 (глаза, виски, затылок, горло, сердце) — 25 мин</li><li>Гокай — 4 мин</li></ol>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 2 — Вт 30.09 — Активация</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> то же, Хентацу: «Я должен(на) всё тащить на себе» → «Я позволяю себе получать поддержку»</p>
+<p><b>🌙 Вечер (40 мин):</b> Рэй Джу (утренний) 10 мин → Котодама 6 мин → Сеанс: позиции 5–7 (сердце, солнечное сплетение, низ живота) 20 мин → Гокай 4 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 3 — Ср 01.10 — Очищение</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Отдыхать = лениться» → «Отдых — необходимость»</p>
+<p><b>🌙 Вечер (45 мин):</b> Хацу Рей Хо 15 мин → Сеанс с Хон Ша Зе Шонэн (полный) 25 мин → Гокай 5 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 4 — Чт 02.10 — Углубление</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я не справляюсь» → «Я справляюсь без надрыва»</p>
+<p><b>🌙 Вечер (30 мин):</b> Медитация ДКМ 15 мин → Дар 1: «Видеть сердцем» 5 мин → Растяжка 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 5 — Пт 03.10 — Гармонизация</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Отдых — это вина» → «Я заслуживаю отдыха»</p>
+<p><b>🌙 Вечер (40 мин):</b> Сеанс со всеми символами (Чо Ку Рей + Сей Хе Ки + Хон Ша + ДКМ) 30 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 6 — Сб 04.10 — Расширение</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Меня ценят только когда я работаю» → «Я ценен(на) просто так»</p>
+<p><b>🌙 Вечер (50 мин):</b> Дай Ко Ва 15 мин → Бенедикт: «Душ Рэйки» 5 мин → Растяжка 30 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 7 — Вс 05.10 — Интеграция</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хацу Рей Хо 15 мин + ДКМ-медитация 10 мин</p>
+<p><b>🌙 Вечер (45 мин):</b> Глубокая сессия (все символы) 35 мин → Обзор недели 10 мин</p>
+</div>
+</div>
+
+<h3>Неделя 2 (6–12 окт) — Смысл и призвание</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 8 — Пн 06.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я не знаю, чего хочу» → «Я слышу свой истинный голос»</p>
+<p><b>🌙 Вечер (50 мин):</b> Рэй Джу 10 мин → Сеанс на призвание (позиции: сердце, горло, третий глаз) 25 мин → Дар 2: «Слышать сердцем» 5 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 9 — Вт 07.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Стабильность важнее радости» → «Радость — мой компас»</p>
+<p><b>🌙 Вечер (45 мин):</b> Котодама «Эй-Сей-Хи-Ки» 6 мин → Сеанс (сердце + солнечное сплетение) 25 мин → Гокай 14 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 10 — Ср 08.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Деньги важнее смысла» → «Смысл притягивает изобилие»</p>
+<p><b>🌙 Вечер (50 мин):</b> Хацу Рей Хо 15 мин → Исцеление прошлого (найти момент, когда радость ушла) 25 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 11 — Чт 09.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я потерял(а) путь» → «Я нахожу свой путь шаг за шагом»</p>
+<p><b>🌙 Вечер (30 мин):</b> Медитация ДКМ 15 мин → Дар 2: «Слышать сердцем» 5 мин → Растяжка 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 12 — Пт 10.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Призвание — это роскошь» → «Призвание — моя природа»</p>
+<p><b>🌙 Вечер (45 мин):</b> Сеанс со всеми символами 30 мин → Бенедикт: «Связь с Высшим Я» 10 мин → Гокай 5 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 13 — Сб 11.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я поздно начал(а)» → «Всё происходит вовремя»</p>
+<p><b>🌙 Вечер (50 мин):</b> Дай Ко Ва 15 мин → Сеанс на призвание 25 мин → Растяжка 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 14 — Вс 12.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хацу Рей Хо 15 мин + ДКМ-медитация 10 мин</p>
+<p><b>🌙 Вечер (45 мин):</b> Глубокая сессия 30 мин → Обзор недели 10 мин → Гокай 5 мин</p>
+</div>
+</div>
+
+<h3>Неделя 3 (13–19 окт) — Радость и наполнение</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 15 — Пн 13.10 — Антахарана старт</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я забыл(а), что такое радость» → «Я возвращаю себе радость»</p>
+<p><b>🌙 Вечер (55 мин):</b> Рэй Джу 10 мин → Наполнение энергией (Бенедикт: «Излучать Рэйки») 15 мин → Антахарана (символ под себя, сеанс с ДКМ) 20 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 16 — Вт 14.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Радость — для других» → «Радость — моё право по рождению»</p>
+<p><b>🌙 Вечер (50 мин):</b> Котодама «Эй-Дай-Ко-Ми-О» 6 мин → Сеанс с Антахараной (сердце + солнечное сплетение) 25 мин → Дар 3: «Чувствовать сердцем» 5 мин → Гокай 14 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 17 — Ср 15.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я не достоин(на) радости» → «Я достоин(на) лучшего»</p>
+<p><b>🌙 Вечер (55 мин):</b> Хацу Рей Хо 15 мин → Глубокая сессия с Антахараной 30 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 18 — Чт 16.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Жизнь — это борьба» → «Жизнь — это поток»</p>
+<p><b>🌙 Вечер (35 мин):</b> Медитация ДКМ с Антахараной 15 мин → Дар 3: «Чувствовать сердцем» 5 мин → Растяжка 15 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 19 — Пт 17.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Наполнение — эгоизм» → «Наполнение — необходимость»</p>
+<p><b>🌙 Вечер (50 мин):</b> Сеанс со всеми символами + Антахарана 30 мин → Бенедикт: «Самопосвящение» 10 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 20 — Сб 18.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я пуст(а)» → «Я наполнен(а) и делюсь»</p>
+<p><b>🌙 Вечер (55 мин):</b> Дай Ко Ва 15 мин → Бенедикт: «Излучать Рэйки» 10 мин → Растяжка 30 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 21 — Вс 19.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хацу Рей Хо 15 мин + ДКМ-медитация с Антахараной 15 мин</p>
+<p><b>🌙 Вечер (50 мин):</b> Глубокая сессия с Антахараной 35 мин → Обзор недели 15 мин</p>
+</div>
+</div>
+
+<h3>Неделя 4 (20–26 окт) — Углубление</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 22 — Пн 20.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я не принимаю себя» → «Я принимаю себя полностью»</p>
+<p><b>🌙 Вечер (50 мин):</b> Рэй Джу 10 мин → Сеанс на принятие себя (сердце + солнечное сплетение + корень) 25 мин → Дар 4: «Говорить сердцем» 5 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 23 — Вт 21.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Внутренний ребёнок — слабость» → «Внутренний ребёнок — источник силы»</p>
+<p><b>🌙 Вечер (50 мин):</b> Котодама «Эй-Сей-Хи-Ки» 6 мин → Внутренний ребёнок (Бевелл: «Голограмма» — представить себя в детстве, заполнить светом) 25 мин → Гокай 19 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 24 — Ср 22.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Страх — враг» → «Страх — сигнал, я его слышу»</p>
+<p><b>🌙 Вечер (50 мин):</b> Хацу Рей Хо 15 мин → Работа со страхами (ДКМ + Антахарана, сеанс: третий глаз, горло, корень) 25 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 25 — Чт 23.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Прощать — слабость» → «Прощать — свобода»</p>
+<p><b>🌙 Вечер (35 мин):</b> Медитация ДКМ с Антахараной 15 мин → Дар 4: «Говорить сердцем» 5 мин → Растяжка 15 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 26 — Пт 24.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я не могу простить» → «Я отпускаю и свободен(на)»</p>
+<p><b>🌙 Вечер (50 мин):</b> Сеанс со всеми символами 30 мин → Бевелл: «Прощение» 15 мин → Гокай 5 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 27 — Сб 25.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я одинок(а)» → «Я связан(а) со всем сущим»</p>
+<p><b>🌙 Вечер (50 мин):</b> Дай Ко Ва 15 мин → Бевелл: «Ангельская сфера» 15 мин → Растяжка 20 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 28 — Вс 26.10</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хацу Рей Хо 15 мин + ДКМ-медитация с Антахараной 15 мин</p>
+<p><b>🌙 Вечер (50 мин):</b> Глубокая сессия с Антахараной 35 мин → Обзор недели 15 мин</p>
+</div>
+</div>
+
+<h3>Финал (27–28 октября)</h3>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 29 — Пн 27.10 — Глубокая сессия</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хентацу: «Я выгорел(а)» → «Я восстановлен(а) и наполнен(а)»</p>
+<p><b>🌙 Вечер (60 мин):</b> Полная глубокая сессия: Хацу Рей Хо 15 мин → Все символы по очереди (Чо Ку Рей → Сей Хе Ки → Хон Ша → ДКМ) 35 мин → Гокай 10 мин</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 30 — Вт 28.10 — Итоги</div>
+<div class="day-detail">
+<p><b>🌅 Утро:</b> Хацу Рей Хо 15 мин + Благодарность Рейки 5 мин + Тихий сеанс 10 мин</p>
+<p><b>🌙 Вечер:</b> Подведение итогов 30 дней → Запись результатов → Возврат к основному боту v3</p>
+</div>
+</div>
+</div>
+
+<div id="morning" class="tab-content">
+<h2>🧘 Утренний ритуал 06:00–06:30</h2>
+<p>30 минут. Каждый день, без исключений. 5 шагов.</p>
+
+<h3>Шаг 1. Заземление — 3–5 мин</h3>
+<div class="step"><span class="step-num">1.</span> Встаньте или сядьте, стопы на полу. Почувствуйте опору.</div>
+<div class="step"><span class="step-num">2.</span> Вообразите корни из стоп в землю — глубоко, до центра Земли.</div>
+<div class="step"><span class="step-num">3.</span> Вдох — энергия поднимается по корням в тело. Выдох — напряжение уходит в землю.</div>
+<div class="timer-box">
+<div class="timer-display" id="t_morning_1">05:00</div>
+<button class="timer-btn" onclick="startTimer('t_morning_1',300,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_morning_1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_morning_1',300)">↺ Сброс</button>
+</div>
+
+<h3>Шаг 2. Дыхание Хара — 5 мин</h3>
+<div class="step"><span class="step-num">1.</span> Сядьте прямо, расслабьте плечи. Руки на животе.</div>
+<div class="step"><span class="step-num">2.</span> Вдох — живот расширяется. Выдох — живот втягивается. Выдох длиннее (4:6).</div>
+<div class="step"><span class="step-num">3.</span> Внимание на точке tanden — 3–5 см ниже пупка.</div>
+<div class="timer-box">
+<div class="timer-display" id="t_morning_2">05:00</div>
+<button class="timer-btn" onclick="startTimer('t_morning_2',300,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_morning_2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_morning_2',300)">↺ Сброс</button>
+</div>
+
+<h3>Шаг 3. Хентацу — 3 мин</h3>
+<p>Одно убеждение в день. См. вкладку 💛 Хентацу.</p>
+<div class="timer-box">
+<div class="timer-display" id="t_morning_3">03:00</div>
+<button class="timer-btn" onclick="startTimer('t_morning_3',180,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_morning_3')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_morning_3',180)">↺ Сброс</button>
+</div>
+
+<h3>Шаг 4. Намерение — 1 мин</h3>
+<div class="step">Произнесите мысленно: «Я прошу Рейки исцелить причину выгорания — потерю смысла и радости. Я возвращаю себе энергию, призвание и право на отдых. Гассё.»</div>
+<div class="timer-box">
+<div class="timer-display" id="t_morning_4">01:00</div>
+<button class="timer-btn" onclick="startTimer('t_morning_4',60,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_morning_4')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_morning_4',60)">↺ Сброс</button>
+</div>
+
+<h3>Шаг 5. Тихий сеанс — 15 мин</h3>
+<div class="step"><span class="step-num">1.</span> Руки на сердце (одна на другой).</div>
+<div class="step"><span class="step-num">2.</span> Дышите естественно. Просто позвольте потоку течь.</div>
+<div class="step"><span class="step-num">3.</span> Завершение: потрите ладони, умойте лицо. Гассё.</div>
+<div class="timer-box">
+<div class="timer-display" id="t_morning_5">15:00</div>
+<button class="timer-btn" onclick="startTimer('t_morning_5',900,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_morning_5')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_morning_5',900)">↺ Сброс</button>
+</div>
+</div>
+
+<div id="evening" class="tab-content">
+<h2>🌙 Вечерние практики</h2>
+<p>Выберите неделю и следуйте плану. Время — по необходимости.</p>
+
+<h3>Неделя 1 — Восстановление базы</h3>
+<table>
+<tr><th>День</th><th>Техника</th><th>Время</th></tr>
+<tr><td>Пн</td><td>Рэй Джу + Котодама + Сеанс (поз. 1–5)</td><td>45 мин</td></tr>
+<tr><td>Вт</td><td>Рэй Джу + Котодама + Сеанс (поз. 5–7)</td><td>40 мин</td></tr>
+<tr><td>Ср</td><td>Хацу Рей Хо + Сеанс с Хон Ша</td><td>45 мин</td></tr>
+<tr><td>Чт</td><td>ДКМ-медитация + Дар 1 + Растяжка</td><td>30 мин</td></tr>
+<tr><td>Пт</td><td>Сеанс со всеми символами + Гокай</td><td>40 мин</td></tr>
+<tr><td>Сб</td><td>Дай Ко Ва + Душ Рэйки + Растяжка</td><td>50 мин</td></tr>
+<tr><td>Вс</td><td>Глубокая сессия + Обзор недели</td><td>45 мин</td></tr>
+</table>
+
+<h3>Неделя 2 — Смысл и призвание</h3>
+<table>
+<tr><th>День</th><th>Техника</th><th>Время</th></tr>
+<tr><td>Пн</td><td>Рэй Джу + Сеанс на призвание + Дар 2</td><td>50 мин</td></tr>
+<tr><td>Вт</td><td>Котодама + Сеанс (сердце + сплетение)</td><td>45 мин</td></tr>
+<tr><td>Ср</td><td>Хацу Рей Хо + Исцеление прошлого</td><td>50 мин</td></tr>
+<tr><td>Чт</td><td>ДКМ-медитация + Дар 2 + Растяжка</td><td>30 мин</td></tr>
+<tr><td>Пт</td><td>Сеанс + Бенедикт «Связь с Высшим Я»</td><td>45 мин</td></tr>
+<tr><td>Сб</td><td>Дай Ко Ва + Сеанс на призвание</td><td>50 мин</td></tr>
+<tr><td>Вс</td><td>Глубокая сессия + Обзор</td><td>45 мин</td></tr>
+</table>
+
+<h3>Неделя 3 — Радость и наполнение (Антахарана)</h3>
+<table>
+<tr><th>День</th><th>Техника</th><th>Время</th></tr>
+<tr><td>Пн</td><td>Рэй Джу + Наполнение + Антахарана + ДКМ</td><td>55 мин</td></tr>
+<tr><td>Вт</td><td>Котодама ДКМ + Сеанс с Антахараной + Дар 3</td><td>50 мин</td></tr>
+<tr><td>Ср</td><td>Хацу Рей Хо + Глубокая сессия с Антахараной</td><td>55 мин</td></tr>
+<tr><td>Чт</td><td>ДКМ с Антахараной + Дар 3 + Растяжка</td><td>35 мин</td></tr>
+<tr><td>Пт</td><td>Сеанс + Антахарана + Бенедикт «Самопосвящение»</td><td>50 мин</td></tr>
+<tr><td>Сб</td><td>Дай Ко Ва + Бенедикт «Излучать» + Растяжка</td><td>55 мин</td></tr>
+<tr><td>Вс</td><td>Глубокая сессия с Антахараной + Обзор</td><td>50 мин</td></tr>
+</table>
+
+<h3>Неделя 4 — Углубление</h3>
+<table>
+<tr><th>День</th><th>Техника</th><th>Время</th></tr>
+<tr><td>Пн</td><td>Рэй Джу + Сеанс на принятие себя + Дар 4</td><td>50 мин</td></tr>
+<tr><td>Вт</td><td>Котодама + Внутренний ребёнок (Голограмма)</td><td>50 мин</td></tr>
+<tr><td>Ср</td><td>Хацу Рей Хо + Работа со страхами + Антахарана</td><td>50 мин</td></tr>
+<tr><td>Чт</td><td>ДКМ с Антахараной + Дар 4 + Растяжка</td><td>35 мин</td></tr>
+<tr><td>Пт</td><td>Сеанс + Бевелл «Прощение»</td><td>50 мин</td></tr>
+<tr><td>Сб</td><td>Дай Ко Ва + Бевелл «Ангельская сфера» + Растяжка</td><td>50 мин</td></tr>
+<tr><td>Вс</td><td>Глубокая сессия с Антахараной + Обзор</td><td>50 мин</td></tr>
+</table>
+
+<h3>Финал (27–28 октября)</h3>
+<table>
+<tr><th>День</th><th>Техника</th><th>Время</th></tr>
+<tr><td>Пн 27</td><td>Полная глубокая сессия (все символы)</td><td>60 мин</td></tr>
+<tr><td>Вт 28</td><td>Хацу Рей Хо + Благодарность + Итоги</td><td>30 мин</td></tr>
+</table>
+</div>
+
+<div id="tech" class="tab-content">
+<h2>🛠 Техники — 20 пошаговых</h2>
+<p>Кликните на название для раскрытия.</p>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">1. Заземление <span style="color:#6a9ab0;font-size:12px">(3–5 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Встаньте или сядьте, стопы на полу. Почувствуйте опору.</div>
+<div class="step"><span class="step-num">2.</span> Вообразите корни из стоп в землю — глубоко, до центра Земли.</div>
+<div class="step"><span class="step-num">3.</span> Вдох — энергия поднимается по корням в тело. Выдох — напряжение уходит в землю.</div>
+<div class="step"><span class="step-num">4.</span> Повторяйте 3–5 минут. Завершите: «Я заземлён(а) и в безопасности».</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_0">3–5</div>
+<button class="timer-btn" onclick="startTimer('tech_0',180,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_0')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_0',180)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">2. Дыхание Хара <span style="color:#6a9ab0;font-size:12px">(5–15 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте прямо, расслабьте плечи. Руки на животе.</div>
+<div class="step"><span class="step-num">2.</span> Вдох — живот расширяется. Выдох — живот втягивается. Выдох длиннее (4:6).</div>
+<div class="step"><span class="step-num">3.</span> Внимание на точке tanden — 3–5 см ниже пупка.</div>
+<div class="step"><span class="step-num">4.</span> Дышите 5–15 минут. Не контролируйте — позвольте.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_1">5–15</div>
+<button class="timer-btn" onclick="startTimer('tech_1',300,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_1',300)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">3. Хентацу <span style="color:#6a9ab0;font-size:12px">(2–10 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Шаг 1: Вдох — примите убеждение, которое хотите выгрузить.</div>
+<div class="step"><span class="step-num">2.</span> Шаг 2: На выдохе направьте его вниз — в Землю. Земля трансформирует.</div>
+<div class="step"><span class="step-num">3.</span> Шаг 3: Вдох — примите новое убеждение из Источника (сверху).</div>
+<div class="step"><span class="step-num">4.</span> Шаг 4: На выдохе распределите по телу.</div>
+<div class="step"><span class="step-num">5.</span> Шаг 5: Повторите 3–5 циклов на одно убеждение.</div>
+<div class="step"><span class="step-num">6.</span> Шаг 6: Завершите — Гассё, благодарность.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_2">2–10</div>
+<button class="timer-btn" onclick="startTimer('tech_2',120,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_2',120)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">4. Сеанс — 5 позиций Усуи <span style="color:#6a9ab0;font-size:12px">(25–45 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Поз. 1: Руки на глазах и лбу — 3–5 мин</div>
+<div class="step"><span class="step-num">2.</span> Поз. 2: Руки на висках — 3–5 мин</div>
+<div class="step"><span class="step-num">3.</span> Поз. 3: Руки под затылком — 3–5 мин</div>
+<div class="step"><span class="step-num">4.</span> Поз. 4: Одна рука на горле, другая на затылке — 3–5 мин</div>
+<div class="step"><span class="step-num">5.</span> Поз. 5: Обе руки на сердце — 5 мин</div>
+<div class="step"><span class="step-num">6.</span> Поз. 6: Руки на солнечном сплетении — 5 мин</div>
+<div class="step"><span class="step-num">7.</span> Поз. 7: Руки на низу живота — 3–5 мин</div>
+<div class="step"><span class="step-num">8.</span> Завершение: провести руками вдоль тела 3 раза, стряхнуть, потереть ладони, умыть лицо, Гассё.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_3">25–45</div>
+<button class="timer-btn" onclick="startTimer('tech_3',1500,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_3')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_3',1500)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">5. Рэй Джу (утренний) <span style="color:#6a9ab0;font-size:12px">(10–15 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте прямо, ладони в Гассё. Три глубоких вдоха-выдоха.</div>
+<div class="step"><span class="step-num">2.</span> Намерение: «Запускаю поток Рэйки через всё тело».</div>
+<div class="step"><span class="step-num">3.</span> Правую руку над макушкой, левую у копчика. Медленно ведите навстречу.</div>
+<div class="step"><span class="step-num">4.</span> Пройдите правой рукой вдоль тела от макушки до стоп — 3 раза.</div>
+<div class="step"><span class="step-num">5.</span> Гассё. Поблагодарите. Потрите ладони, умойте лицо.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_4">10–15</div>
+<button class="timer-btn" onclick="startTimer('tech_4',600,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_4')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_4',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">6. Рэй Джу (вечерний) <span style="color:#6a9ab0;font-size:12px">(10–15 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте или лягте. Ладони на бёдрах вверх. Глаза закрыты.</div>
+<div class="step"><span class="step-num">2.</span> Брюшное дыхание. Выдох длиннее (4:6 или 4:8).</div>
+<div class="step"><span class="step-num">3.</span> Поднимите плечи к ушам на вдохе, резко опустите — 3 раза.</div>
+<div class="step"><span class="step-num">4.</span> Медленные повороты головы. Лёгкие касания лица кончиками пальцев.</div>
+<div class="step"><span class="step-num">5.</span> Поблагодарите. Посидите в тишине 1–2 минуты.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_5">10–15</div>
+<button class="timer-btn" onclick="startTimer('tech_5',600,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_5')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_5',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">7. Котодама «Эй-Эй-Ки» (Чо Ку Рей) <span style="color:#6a9ab0;font-size:12px">(6 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Прогревание — 3 мин: пропевайте «Эй-Эй-Ки» — 3 круга по 3 раза = 9.</div>
+<div class="step"><span class="step-num">2.</span> Тишина — 3 мин: почувствуйте вибрацию в короне.</div>
+<div class="step"><span class="step-num">3.</span> Низкий тембр — корень, средний — сердце, высокий — голова.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_6">6</div>
+<button class="timer-btn" onclick="startTimer('tech_6',360,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_6')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_6',360)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">8. Котодама «Эй-Сей-Хи-Ки» (Сей Хе Ки) <span style="color:#6a9ab0;font-size:12px">(6 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Прогревание — 3 мин: пропевайте «Эй-Сей-Хи-Ки» 9 раз.</div>
+<div class="step"><span class="step-num">2.</span> Тишина — 3 мин: фокус на сердце, очищение эмоций.</div>
+<div class="step"><span class="step-num">3.</span> Вибрация растворяет эмоциональные блоки.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_7">6</div>
+<button class="timer-btn" onclick="startTimer('tech_7',360,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_7')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_7',360)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">9. Котодама «Эй-Хо-Со-Ки» (Хон Ша) <span style="color:#6a9ab0;font-size:12px">(6 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Прогревание — 3 мин: пропевайте «Эй-Хо-Со-Ки» 9 раз.</div>
+<div class="step"><span class="step-num">2.</span> Тишина — 3 мин: выход за пределы, ментальное очищение.</div>
+<div class="step"><span class="step-num">3.</span> Фокус на третьем глазе.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_8">6</div>
+<button class="timer-btn" onclick="startTimer('tech_8',360,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_8')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_8',360)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">10. Котодама «Эй-Дай-Ко-Ми-О» (ДКМ) <span style="color:#6a9ab0;font-size:12px">(6 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Прогревание — 3 мин: пропевайте «Эй-Дай-Ко-Ми-О» 9 раз.</div>
+<div class="step"><span class="step-num">2.</span> Тишина — 3 мин: мастерский уровень, всё тело.</div>
+<div class="step"><span class="step-num">3.</span> Золотой свет заполняет тело целиком.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_9">6</div>
+<button class="timer-btn" onclick="startTimer('tech_9',360,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_9')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_9',360)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">11. Медитация ДКМ <span style="color:#6a9ab0;font-size:12px">(10–20 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, ладони в Гассё. Пять глубоких вдохов-выдохов.</div>
+<div class="step"><span class="step-num">2.</span> Намерение: «Соединяюсь с сутью Дай Кумио».</div>
+<div class="step"><span class="step-num">3.</span> Визуализируйте символ ДКМ над макушкой — золотой свет опускается в тело.</div>
+<div class="step"><span class="step-num">4.</span> Символ растворяется. Тишина 5–10 минут.</div>
+<div class="step"><span class="step-num">5.</span> Гассё. Поблагодарите. Посидите 1–2 минуты.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_10">10–20</div>
+<button class="timer-btn" onclick="startTimer('tech_10',600,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_10')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_10',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">12. Дай Ко Ва <span style="color:#6a9ab0;font-size:12px">(10–15 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, ладони в Гассё. Глубокое дыхание, выдох длиннее.</div>
+<div class="step"><span class="step-num">2.</span> Намерение: «Открываюсь расширенному потоку Дай Ко Ва».</div>
+<div class="step"><span class="step-num">3.</span> Разведите руки в стороны, ладонями вверх. Поток входит через всю поверхность тела.</div>
+<div class="step"><span class="step-num">4.</span> Тело становится «пористым» для энергии. 5–7 минут.</div>
+<div class="step"><span class="step-num">5.</span> Гассё. Поблагодарите. Выпейте воды.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_11">10–15</div>
+<button class="timer-btn" onclick="startTimer('tech_11',600,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_11')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_11',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">13. Глубокая сессия <span style="color:#6a9ab0;font-size:12px">(45–60 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Начните с Хацу Рей Хо (15 мин).</div>
+<div class="step"><span class="step-num">2.</span> Чо Ку Рей — активация (5–7 мин).</div>
+<div class="step"><span class="step-num">3.</span> Сей Хе Ки — очищение эмоций (5–7 мин).</div>
+<div class="step"><span class="step-num">4.</span> Хон Ша Зе Шонэн — ментальное (5–7 мин).</div>
+<div class="step"><span class="step-num">5.</span> ДКМ — мастерский уровень, тишина (10–15 мин).</div>
+<div class="step"><span class="step-num">6.</span> Завершение: Гассё, благодарность, провести руками 3 раза, стряхнуть.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_12">45–60</div>
+<button class="timer-btn" onclick="startTimer('tech_12',2700,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_12')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_12',2700)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">14. Исцеление прошлого <span style="color:#6a9ab0;font-size:12px">(15–30 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, ладони в Гассё. Намерение: «Исцеляю момент, когда радость ушла».</div>
+<div class="step"><span class="step-num">2.</span> Вспомните ситуацию — не погружайтесь в эмоции, наблюдайте.</div>
+<div class="step"><span class="step-num">3.</span> Направьте свет Рейки в этот образ. Заполните светом.</div>
+<div class="step"><span class="step-num">4.</span> Бевелл «Голограмма»: представьте себя в тот момент как голограмму, заполните светом.</div>
+<div class="step"><span class="step-num">5.</span> Поблагодарите. Гассё. Запишите инсайт после.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_13">15–30</div>
+<button class="timer-btn" onclick="startTimer('tech_13',900,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_13')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_13',900)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">15. Сеанс на призвание <span style="color:#6a9ab0;font-size:12px">(20–30 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Начните с Хацу Рей Хо (10 мин).</div>
+<div class="step"><span class="step-num">2.</span> Позиции: сердце (5 мин) → горло (5 мин) → третий глаз (5 мин).</div>
+<div class="step"><span class="step-num">3.</span> Намерение: «Я слышу своё истинное призвание».</div>
+<div class="step"><span class="step-num">4.</span> Тишина — слушайте. Ответ может прийти как ощущение, образ, инсайт.</div>
+<div class="step"><span class="step-num">5.</span> Поблагодарите. Запишите после.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_14">20–30</div>
+<button class="timer-btn" onclick="startTimer('tech_14',1200,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_14')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_14',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">16. Наполнение энергией (Бенедикт: «Излучать Рэйки») <span style="color:#6a9ab0;font-size:12px">(10 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте или лягте. Руки вдоль тела, ладонями вверх.</div>
+<div class="step"><span class="step-num">2.</span> Намерение: «Рэйки излучается каждой клеткой моего тела».</div>
+<div class="step"><span class="step-num">3.</span> Тело — светящаяся сфера, каждая пора излучает золотой свет.</div>
+<div class="step"><span class="step-num">4.</span> Позвольте излучению расширяться на комнату, на пространство.</div>
+<div class="step"><span class="step-num">5.</span> Не напрягайтесь — это «позволение», а не «выдавливание».</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_15">10</div>
+<button class="timer-btn" onclick="startTimer('tech_15',600,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_15')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_15',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">17. Принятие себя <span style="color:#6a9ab0;font-size:12px">(20–30 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, ладони на сердце. Намерение: «Я принимаю себя полностью».</div>
+<div class="step"><span class="step-num">2.</span> Сеанс: сердце (5 мин) → солнечное сплетение (5 мин) → корень (5 мин).</div>
+<div class="step"><span class="step-num">3.</span> На каждой позиции: «Я принимаю эту часть себя».</div>
+<div class="step"><span class="step-num">4.</span> Бенедикт «Самопосвящение»: сформируйте шар любви между ладонями, вложите в сердце.</div>
+<div class="step"><span class="step-num">5.</span> Тишина 5 минут. Поблагодарите.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_16">20–30</div>
+<button class="timer-btn" onclick="startTimer('tech_16',1200,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_16')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_16',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">18. Внутренний ребёнок <span style="color:#6a9ab0;font-size:12px">(20–30 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, ладони в Гассё. Намерение: «Я соединяюсь с внутренним ребёнком».</div>
+<div class="step"><span class="step-num">2.</span> Бевелл «Голограмма»: представьте себя в детстве (6–8 лет).</div>
+<div class="step"><span class="step-num">3.</span> Направьте свет Рейки в образ ребёнка. Заполните светом.</div>
+<div class="step"><span class="step-num">4.</span> Скажите ребёнку: «Я тебя вижу. Я тебя люблю. Ты в безопасности».</div>
+<div class="step"><span class="step-num">5.</span> Тишина 5 минут. Запишите чувства после.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_17">20–30</div>
+<button class="timer-btn" onclick="startTimer('tech_17',1200,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_17')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_17',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">19. Работа со страхами <span style="color:#6a9ab0;font-size:12px">(20–30 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, ладони в Гассё. ДКМ + Антахарана (символ под себя).</div>
+<div class="step"><span class="step-num">2.</span> Сеанс: третий глаз (5 мин) → горло (5 мин) → корень (5 мин).</div>
+<div class="step"><span class="step-num">3.</span> Намерение: «Я слышу свой страх. Я благодарю его за сигнал».</div>
+<div class="step"><span class="step-num">4.</span> Не боритесь — позвольте страху быть, заполните светом.</div>
+<div class="step"><span class="step-num">5.</span> Тишина 5 минут. Поблагодарите.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_18">20–30</div>
+<button class="timer-btn" onclick="startTimer('tech_18',1200,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_18')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_18',1200)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div class="technique-card">
+<div class="technique-title" onclick="toggleTech(this)">20. Прощение (Бевелл) <span style="color:#6a9ab0;font-size:12px">(15 мин)</span></div>
+<div class="technique-body">
+<div class="step"><span class="step-num">1.</span> Сядьте, Гассё. Обратитесь к человеку или ситуации мысленно.</div>
+<div class="step"><span class="step-num">2.</span> «Я прощаю тебя. Я отпускаю. Я свободен(на)».</div>
+<div class="step"><span class="step-num">3.</span> Вообразите нить между вами — разрежьте светом.</div>
+<div class="step"><span class="step-num">4.</span> Глубокий выдох — отпускание. Повторите 3 раза.</div>
+<div class="step"><span class="step-num">5.</span> Бевелл «Ангельская сфера»: сфера света вокруг вас, наполненная присутствием ангелов.</div>
+<div class="step"><span class="step-num">6.</span> Поблагодарите. Гассё.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="tech_19">15</div>
+<button class="timer-btn" onclick="startTimer('tech_19',900,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('tech_19')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('tech_19',900)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<div id="henta" class="tab-content">
+<h2>💛 Хентацу — 6 шагов + убеждения</h2>
+
+<h3>Техника Хентацу — 6 шагов</h3>
+<div class="step"><span class="step-num">1.</span> Вдох — примите убеждение, которое хотите выгрузить.</div>
+<div class="step"><span class="step-num">2.</span> На выдохе направьте его вниз — в Землю. Земля трансформирует.</div>
+<div class="step"><span class="step-num">3.</span> Вдох — примите новое убеждение из Источника (сверху).</div>
+<div class="step"><span class="step-num">4.</span> На выдохе распределите по телу.</div>
+<div class="step"><span class="step-num">5.</span> Повторите 3–5 циклов на одно убеждение.</div>
+<div class="step"><span class="step-num">6.</span> Завершите — Гассё, благодарность.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_henta_full">10:00</div>
+<button class="timer-btn" onclick="startTimer('t_henta_full',600,'bell')">▶ Старт (полный)</button>
+<button class="timer-btn" onclick="pauseTimer('t_henta_full')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_henta_full',600)">↺ Сброс</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t_henta_one">03:00</div>
+<button class="timer-btn" onclick="startTimer('t_henta_one',180,'bell')">▶ Старт (одно убеждение)</button>
+<button class="timer-btn" onclick="pauseTimer('t_henta_one')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_henta_one',180)">↺ Сброс</button>
+</div>
+
+<h3>8 убеждений по неделям</h3>
+<table class="belief-table">
+<tr><th>Неделя</th><th>Выгружаем (в Землю)</th><th>Загружаем (из Источника)</th></tr>
+<tr><td><b>1</b></td><td>Работать = страдать</td><td>Работа приносит радость</td></tr>
+<tr><td>1</td><td>Я должен(на) всё тащить на себе</td><td>Я позволяю себе получать поддержку</td></tr>
+<tr><td>1</td><td>Отдыхать = лениться</td><td>Отдых — необходимость</td></tr>
+<tr><td>1</td><td>Я не справляюсь</td><td>Я справляюсь без надрыва</td></tr>
+<tr><td>1</td><td>Отдых — это вина</td><td>Я заслуживаю отдыха</td></tr>
+<tr><td>1</td><td>Меня ценят только когда я работаю</td><td>Я ценен(на) просто так</td></tr>
+<tr><td><b>2</b></td><td>Я не знаю, чего хочу</td><td>Я слышу свой истинный голос</td></tr>
+<tr><td>2</td><td>Стабильность важнее радости</td><td>Радость — мой компас</td></tr>
+<tr><td>2</td><td>Деньги важнее смысла</td><td>Смысл притягивает изобилие</td></tr>
+<tr><td>2</td><td>Я потерял(а) путь</td><td>Я нахожу свой путь шаг за шагом</td></tr>
+<tr><td>2</td><td>Призвание — роскошь</td><td>Призвание — моя природа</td></tr>
+<tr><td>2</td><td>Я поздно начал(а)</td><td>Всё происходит вовремя</td></tr>
+<tr><td><b>3</b></td><td>Я забыл(а), что такое радость</td><td>Я возвращаю себе радость</td></tr>
+<tr><td>3</td><td>Радость — для других</td><td>Радость — моё право по рождению</td></tr>
+<tr><td>3</td><td>Я не достоин(на) радости</td><td>Я достоин(на) лучшего</td></tr>
+<tr><td>3</td><td>Жизнь — это борьба</td><td>Жизнь — это поток</td></tr>
+<tr><td>3</td><td>Наполнение — эгоизм</td><td>Наполнение — необходимость</td></tr>
+<tr><td>3</td><td>Я пуст(а)</td><td>Я наполнен(а) и делюсь</td></tr>
+<tr><td><b>4</b></td><td>Я не принимаю себя</td><td>Я принимаю себя полностью</td></tr>
+<tr><td>4</td><td>Внутренний ребёнок — слабость</td><td>Внутренний ребёнок — источник силы</td></tr>
+<tr><td>4</td><td>Страх — враг</td><td>Страх — сигнал, я его слышу</td></tr>
+<tr><td>4</td><td>Прощать — слабость</td><td>Прощать — свобода</td></tr>
+<tr><td>4</td><td>Я не могу простить</td><td>Я отпускаю и свободен(на)</td></tr>
+<tr><td>4</td><td>Я одинок(а)</td><td>Я связан(а) со всем сущим</td></tr>
+</table>
+</div>
+
+<div id="antah" class="tab-content">
+<h2>🌟 Антахарана</h2>
+<p><b>Что это:</b> символ-мост, усиливающий связь с Высшим Я. Ваш вышитый символ Антахарана — рабочий инструмент.</p>
+
+<h3>Три варианта использования</h3>
+
+<div class="note">
+<h3>1. Под себя во время сеанса</h3>
+<p>Положите вышитый символ на стул или кровать под себя. Сядьте или лягте на него.</p>
+<p>Начните обычный сеанс. Символ усиливает поток и создаёт мост к Высшему Я.</p>
+<p><b>Когда:</b> недели 3–4, вечерние сессии с Антахараной.</p>
+</div>
+
+<div class="note">
+<h3>2. Перед собой для зарядки</h3>
+<p>Положите символ перед собой на стол или алтарь.</p>
+<p>Поставьте на него Рейки бокс, кристаллы или свечу для зарядки.</p>
+<p><b>Ежедневно:</b> бокс на символ на 3–5 минут.</p>
+<div class="timer-box">
+<div class="timer-display" id="t_antah">10:00</div>
+<button class="timer-btn" onclick="startTimer('t_antah',600,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_antah')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_antah',600)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note">
+<h3>3. Для зарядки кристаллов и свечи</h3>
+<p>Положите кристаллы или свечу на вышитый символ.</p>
+<p>Руки над ними, поток Рейки 5–10 минут. Символ усиливает зарядку.</p>
+<p>См. вкладки 📡 Транслятор и 🕯 Свеча.</p>
+</div>
+
+<h3>Когда использовать под этой задачей</h3>
+<table>
+<tr><th>Неделя</th><th>Как</th></tr>
+<tr><td>1</td><td>Только для зарядки кристаллов и бокса</td></tr>
+<tr><td>2</td><td>Для зарядки + 1–2 раза под себя на сеансе</td></tr>
+<tr><td>3</td><td>Ежедневно под себя на вечерних сеансах</td></tr>
+<tr><td>4</td><td>Ежедневно под себя + на глубоких сессиях</td></tr>
+</table>
+</div>
+
+<div id="transl" class="tab-content">
+<h2>📡 Транслятор Рейки — зарядка кристаллов</h2>
+<p>Ваш вышитый символ Антахарана — основа для зарядки кристаллов Транслятора Рейки.</p>
+
+<h3>Порядок зарядки — 7 шагов</h3>
+<div class="step"><span class="step-num">1.</span> Очистите кристалл: под проточной водой 1–2 мин или в соли 2–3 часа.</div>
+<div class="step"><span class="step-num">2.</span> Положите кристалл на вышитый символ Антахарана.</div>
+<div class="step"><span class="step-num">3.</span> Сядьте перед символом, ладони в Гассё. Три глубоких вдоха.</div>
+<div class="step"><span class="step-num">4.</span> Намерение: «Я заряжаю этот кристалл энергией Рейки для исцеления выгорания».</div>
+<div class="step"><span class="step-num">5.</span> Руки над кристаллом (5–10 см), поток Рейки 5–10 минут.</div>
+<div class="step"><span class="step-num">6.</span> Визуализируйте Чо Ку Рей над кристаллом — усилитель.</div>
+<div class="step"><span class="step-num">7.</span> Гассё. Благодарность. Кристалл готов.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_transl">07:00</div>
+<button class="timer-btn" onclick="startTimer('t_transl',420,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_transl')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_transl',420)">↺ Сброс</button>
+</div>
+
+<h3>Как использовать заряженные кристаллы</h3>
+<ul>
+<li><b>При Хентацу:</b> держите в руках — усиливают выгрузку/загрузку</li>
+<li><b>Во время сеанса:</b> положите рядом или под подушку</li>
+<li><b>На ночь:</b> под подушку — мягкое действие во сне</li>
+<li><b>В кармане:</b> в течение дня — поддержка</li>
+</ul>
+
+<h3>План на месяц</h3>
+<table>
+<tr><th>Когда</th><th>Что</th></tr>
+<tr><td>День 1</td><td>Зарядить 2–3 кристалла на символе Антахарана</td></tr>
+<tr><td>Каждый понедельник</td><td>Подзарядить кристаллы на символе (3–5 мин каждый)</td></tr>
+<tr><td>Ежедневно</td><td>Рейки бокс на символ Антахарана на 3–5 мин</td></tr>
+</table>
+
+<h3>Хватит ли зарядки на месяц?</h3>
+<div class="note">
+<p><b>1–2 ступень:</b> заряда хватает 24–48 часов — подзаряжать ежедневно.</p>
+<p><b>При инициации свечи в Мастера:</b> кристаллы работают 2 недели – 2 месяца. Одной инициации хватит на весь месяц.</p>
+<p><b>Рекомендация:</b> иницируйте свечу в День 1 (см. вкладку 🕯 Свеча) — заряда кристаллов хватит на все 30 дней.</p>
+</div>
+</div>
+
+<div id="box" class="tab-content">
+<h2>📦 Рейки бокс</h2>
+<p>Шкатулка с записками и кристаллами для дистанционной работы Рейки.</p>
+
+<h3>Создание Рейки бокса — по шагам</h3>
+<div class="step"><span class="step-num">1.</span> Очистите шкатулку: протрите внутри, можно окурить шалфеем или поставить на символ Антахарана.</div>
+<div class="step"><span class="step-num">2.</span> Первая зарядка: руки над боксом, поток Рейки 20–30 минут. Намерение: «Я заряжаю этот бокс энергией Рейки».</div>
+<div class="step"><span class="step-num">3.</span> Записки: напишите на листочках — что исцеляете (выгорание, призвание, радость). На обратной стороне — Чо Ку Рей.</div>
+<div class="step"><span class="step-num">4.</span> Зарядка кристаллов: положите в бокс, руки над боксом 5–10 мин. Каждый кристалл — по 3–5 мин.</div>
+<div class="step"><span class="step-num">5.</span> Ежедневная подзарядка: бокс на символ Антахарана + руки над ним 3–5 мин.</div>
+
+<h3>Первая зарядка бокса</h3>
+<div class="timer-box">
+<div class="timer-display" id="t_box1">25:00</div>
+<button class="timer-btn" onclick="startTimer('t_box1',1500,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_box1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_box1',1500)">↺ Сброс</button>
+</div>
+
+<h3>Ежедневная подзарядка</h3>
+<div class="timer-box">
+<div class="timer-display" id="t_box2">05:00</div>
+<button class="timer-btn" onclick="startTimer('t_box2',300,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_box2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_box2',300)">↺ Сброс</button>
+</div>
+
+<h3>Порядок зарядки записок</h3>
+<ul>
+<li>Напишите на листочке: «Исцеление выгорания»</li>
+<li>На обратной стороне нарисуйте Чо Ку Рей</li>
+<li>Сложите и положите в бокс</li>
+<li>Можно добавить: «Возвращение радости», «Призвание», «Принятие себя»</li>
+<li>Руки над боксом, поток Рейки 5–10 минут</li>
+</ul>
+
+<h3>Порядок зарядки кристаллов</h3>
+<ul>
+<li>Очистите кристалл (вода или соль)</li>
+<li>Положите в бокс на символ Антахарана</li>
+<li>Руки над кристаллом 5–10 мин</li>
+<li>Визуализируйте Чо Ку Рей</li>
+<li>Намерение: «Заряжаю для исцеления выгорания»</li>
+</ul>
+</div>
+
+<div id="candle" class="tab-content">
+<h2>🕯 Свеча — инициация на уровне Мастера</h2>
+<p>Инициация свечи усиливает поток Рейки и продлевает зарядку кристаллов до 2 недель – 2 месяцев.</p>
+
+<h3>Порядок инициации — 7 шагов</h3>
+<div class="step"><span class="step-num">1.</span> Подготовка: новая свеча, символ Антахарана рядом, тихое место.</div>
+<div class="step"><span class="step-num">2.</span> Откройте канал: Хацу Рей Хо или Гассё + три глубоких вдоха. Намерение: «Я открываю канал Рейки».</div>
+<div class="step"><span class="step-num">3.</span> Обращение: «Я прошу Рейки иницировать эту свечу на уровне Мастера для исцеления выгорания в течение 30 дней».</div>
+<div class="step"><span class="step-num">4.</span> Четыре символа над свечой: Чо Ку Рей → Сей Хе Ки → Хон Ша Зе Шонэн → ДКМ. Рисуйте в воздухе над пламенем.</div>
+<div class="step"><span class="step-num">5.</span> Зарядка: руки над свечой (не касаясь пламени), поток Рейки 5–10 минут.</div>
+<div class="step"><span class="step-num">6.</span> Программирование: «Эта свеча работает 30 дней, усиливая поток Рейки при каждом зажжении».</div>
+<div class="step"><span class="step-num">7.</span> Закрытие: Гассё, благодарность. Потушите свечу.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_candle1">15:00</div>
+<button class="timer-btn" onclick="startTimer('t_candle1',900,'bell')">▶ Старт (инициация)</button>
+<button class="timer-btn" onclick="pauseTimer('t_candle1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_candle1',900)">↺ Сброс</button>
+</div>
+
+<h3>Подзарядка (раз в 2 недели)</h3>
+<div class="timer-box">
+<div class="timer-display" id="t_candle2">05:00</div>
+<button class="timer-btn" onclick="startTimer('t_candle2',300,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_candle2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_candle2',300)">↺ Сброс</button>
+</div>
+
+<h3>Как использовать</h3>
+<ul>
+<li>Зажигать вечером на сеансе</li>
+<li>Зажигать перед сном (на 5–10 мин)</li>
+<li>Во время инициации бокса и кристаллов</li>
+<li>Символ Антахарана рядом во время инициации — усиливает</li>
+</ul>
+
+<div class="note">
+<p><b>Если нет инициации в Мастера:</b> зарядите свечу на 2-й ступени — заряда хватает 24–48 часов, подзаряжать ежедневно. Порядок тот же, без ДКМ (3 символа вместо 4).</p>
+</div>
+</div>
+
+<div id="resource" class="tab-content">
+<h2>🧠 Ресурсы — не бросаем</h2>
+
+<h3>Цигун / Йога — 15–30 мин</h3>
+<table>
+<tr><th>Когда</th><th>Что</th><th>Время</th></tr>
+<tr><td>Ежедневно (день)</td><td>Цигун — простая форма (15–20 мин)</td><td>15–20 мин</td></tr>
+<tr><td>Пн/Ср/Пт</td><td>Йога (вместо цигун)</td><td>20–30 мин</td></tr>
+<tr><td>Суббота</td><td>Йога + растяжка</td><td>30+ мин</td></tr>
+</table>
+<div class="timer-box">
+<div class="timer-display" id="t_qigong">20:00</div>
+<button class="timer-btn" onclick="startTimer('t_qigong',1200,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_qigong')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_qigong',1200)">↺ Сброс</button>
+</div>
+
+<h3>Скорочтение / Память — 20 мин × 3/нед</h3>
+<p>Вт, Чт, Сб. Таблицы Шульте + упражнения на память.</p>
+<div class="timer-box">
+<div class="timer-display" id="t_speed">20:00</div>
+<button class="timer-btn" onclick="startTimer('t_speed',1200,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_speed')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_speed',1200)">↺ Сброс</button>
+</div>
+
+<h3>AI-проект со мной — 30–45 мин × 2/нед</h3>
+<p>Ср, Вс. Работа над AI-ассистентом YandexGPT.</p>
+<p><b>С 29 октября:</b> AI-проект — основной фокус.</p>
+<div class="timer-box">
+<div class="timer-display" id="t_ai">40:00</div>
+<button class="timer-btn" onclick="startTimer('t_ai',2400,'bell')">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('t_ai')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('t_ai',2400)">↺ Сброс</button>
+</div>
+
+<h3>Психосоматика выгорания (по Бурбо)</h3>
+<div class="note">
+<p><b>Нервная система:</b> переутомление, чувствительность, страх.</p>
+<p><b>Сердце:</b> отсутствие радости, эмоциональное истощение.</p>
+<p><b>Эндокринная система:</b> дисгармония, потеря доверия к жизни, адаптационный срыв.</p>
+<p><b>Суть:</b> человек долго отдавал больше, чем получал. Тело включает «режим энергосбережения» — отключает эмоции, мотивацию, радость.</p>
+</div>
+
+<h3>Ближайший протокол (Справочник)</h3>
+<div class="note">
+<p><b>ДЕПРЕССИЯ:</b> гнев на себя, чувство безнадёжности. Выгорание часто предшествует депрессии — это стадия «я больше не могу, но продолжаю».</p>
+</div>
+</div>
+
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Утренний ритуал 06:00–06:30</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Хентацу (убеждение дня)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Вечерняя практика Рейки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Цигун / Йога</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Скорочтение / Память (Вт/Чт/Сб)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">AI-проект (Ср/Вс)</label></div>
+</div>
+
+<h3>Дневник</h3>
+<p><b>Самочувствие (1–10):</b></p>
+<input type="text" id="diary_mood" placeholder="Например: 7" oninput="saveDiary()">
+<p><b>Фраза дня:</b></p>
+<input type="text" id="diary_phrase" placeholder="Главная мысль или инсайт" oninput="saveDiary()">
+<p><b>Гокай — благодарен за:</b></p>
+<input type="text" id="diary_gokai" placeholder="За что благодарен сегодня" oninput="saveDiary()">
+<p><b>Заметки:</b></p>
+<textarea id="diary_notes" rows="4" placeholder="Что заметили в практике, тело, эмоции" oninput="saveDiary()"></textarea>
+
+<p style="margin-top:10px;color:#6a9ab0;font-size:12px">Данные сохраняются автоматически в этом браузере.</p>
+</div>
+
+<div id="algo" class="tab-content">
+<h2>🔍 Алгоритм Рейки по выгоранию</h2>
+<p>Полный алгоритм — для справки. Все техники — во вкладке 🛠 Техники.</p>
+
+<h3>1. Психосоматика</h3>
+<p>Выгорание — потеря смысла и радости. Тело включает «режим энергосбережения».</p>
+<ul>
+<li><b>Нервная система:</b> переутомление, страх</li>
+<li><b>Сердце:</b> отсутствие радости</li>
+<li><b>Эндокринная:</b> адаптационный срыв</li>
+</ul>
+
+<h3>2. Протокол</h3>
+<p><b>ДЕПРЕССИЯ</b> — гнев на себя, безнадёжность. Выгорание предшествует депрессии.</p>
+
+<h3>3. Техники (порядок сеанса)</h3>
+<table>
+<tr><th>#</th><th>Техника</th><th>Время</th><th>Таймер</th></tr>
+<tr><td>1</td><td>Заземление</td><td>3–5 мин</td><td><span class="mini-timer" id="a1">05:00</span> <button class="timer-btn" onclick="startTimer('a1',300,'bell')">▶</button></td></tr>
+<tr><td>2</td><td>Дыхание Хара</td><td>5 мин</td><td><span class="mini-timer" id="a2">05:00</span> <button class="timer-btn" onclick="startTimer('a2',300,'bell')">▶</button></td></tr>
+<tr><td>3</td><td>5 позиций Усуи</td><td>25–40 мин</td><td><span class="mini-timer" id="a3">30:00</span> <button class="timer-btn" onclick="startTimer('a3',1800,'bell')">▶</button></td></tr>
+<tr><td>4</td><td>Открытая Чаша (Бенедикт)</td><td>5–15 мин</td><td><span class="mini-timer" id="a4">10:00</span> <button class="timer-btn" onclick="startTimer('a4',600,'bell')">▶</button></td></tr>
+<tr><td>5</td><td>Наполнение энергией</td><td>10 мин</td><td><span class="mini-timer" id="a5">10:00</span> <button class="timer-btn" onclick="startTimer('a5',600,'bell')">▶</button></td></tr>
+<tr><td>6</td><td>Сеанс на призвание</td><td>20–30 мин</td><td><span class="mini-timer" id="a6">25:00</span> <button class="timer-btn" onclick="startTimer('a6',1500,'bell')">▶</button></td></tr>
+<tr><td>7</td><td>Очищение чувств</td><td>15 мин</td><td><span class="mini-timer" id="a7">15:00</span> <button class="timer-btn" onclick="startTimer('a7',900,'bell')">▶</button></td></tr>
+<tr><td>8</td><td>Исцеление прошлого</td><td>15–30 мин</td><td><span class="mini-timer" id="a8">25:00</span> <button class="timer-btn" onclick="startTimer('a8',1500,'bell')">▶</button></td></tr>
+<tr><td>9</td><td>Хентацу</td><td>10 мин</td><td><span class="mini-timer" id="a9">10:00</span> <button class="timer-btn" onclick="startTimer('a9',600,'bell')">▶</button></td></tr>
+</table>
+
+<h3>4. Антахарана</h3>
+<p>Символ под себя во время сеанса — усиливает связь с Высшим Я, помогает услышать, куда ушла радость.</p>
+
+<h3>5. Намерение</h3>
+<div class="note">
+<p>«Я прошу Рейки исцелить причину выгорания — потерю смысла и радости. Я возвращаю себе энергию, призвание и право на отдых. Я благодарю Рейки за исцеление. Гассё.»</p>
+</div>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) {
+        tabs[i].className = "tab-content";
+    }
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) {
+        btns[i].className = "tab-btn";
+    }
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+function toggleDay(elem) {
+    var detail = elem.querySelector(".day-detail");
+    if (detail) {
+        if (detail.className.indexOf("show") >= 0) {
+            detail.className = "day-detail";
+        } else {
+            detail.className = "day-detail show";
+        }
+    }
+}
+
+function toggleTech(elem) {
+    var body = elem.nextElementSibling;
+    if (body) {
+        if (body.className.indexOf("show") >= 0) {
+            body.className = "technique-body";
+        } else {
+            body.className = "technique-body show";
+        }
+    }
+}
+
+var timers = {};
+var audioCtx = null;
+
+function getAudioCtx() {
+    if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    return audioCtx;
+}
+
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + duration);
+    } catch(e) {
+        console.warn('Звук недоступен:', e);
+    }
+}
+
+// Стартовый сигнал: короткий, высокий
+function startBeep() {
+    playTone(880, 0.15, 0.3);
+}
+
+// Финальный сигнал: тройной, нарастающий
+function endBeep() {
+    playTone(660, 0.25, 0.35);
+    setTimeout(function() { playTone(880, 0.25, 0.35); }, 300);
+    setTimeout(function() { playTone(1100, 0.4, 0.4); }, 600);
+}
+
+function startTimer(id, secs, soundType) {
+    if (timers[id]) {
+        clearInterval(timers[id]);
+    }
+    var remaining = secs;
+    var display = document.getElementById(id);
+    if (!display) return;
+
+    function updateDisplay() {
+        var m = Math.floor(remaining / 60);
+        var s = remaining % 60;
+        if (display) {
+            display.innerHTML = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+        }
+    }
+
+    // Звук в начале
+    startBeep();
+
+    updateDisplay();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) {
+            clearInterval(timers[id]);
+            timers[id] = null;
+            updateDisplay();
+            // Звук в конце
+            endBeep();
+            return;
+        }
+        updateDisplay();
+    }, 1000);
+}
+
+function pauseTimer(id) {
+    if (timers[id]) {
+        clearInterval(timers[id]);
+        timers[id] = null;
+    }
+}
+
+function resetTimer(id, secs) {
+    if (timers[id]) {
+        clearInterval(timers[id]);
+        timers[id] = null;
+    }
+    var display = document.getElementById(id);
+    if (display) {
+        var m = Math.floor(secs / 60);
+        var s = secs % 60;
+        display.innerHTML = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    }
+}
+
+// Совместимость: старый вызов beep() оставляем
+function beep() {
+    endBeep();
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) {
+            localStorage.setItem("reiki_habit_" + i, cb.checked ? "1" : "0");
+        }
+    }
+}
+
+function loadHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) {
+            var val = localStorage.getItem("reiki_habit_" + i);
+            cb.checked = (val === "1");
+        }
+    }
+}
+
+function saveDiary() {
+    var fields = ["mood", "phrase", "gokai", "notes"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) {
+            localStorage.setItem("reiki_diary_" + fields[i], el.value);
+        }
+    }
+}
+
+function loadDiary() {
+    var fields = ["mood", "phrase", "gokai", "notes"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) {
+            el.value = localStorage.getItem("reiki_diary_" + fields[i]) || "";
+        }
+    }
+}
+
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

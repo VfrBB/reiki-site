@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ангелы — 21 день связи</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.day-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.day-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.day-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.angel-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.angel-name{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.angel-desc{font-size:14px;color:#a0c4e0;margin:4px 0}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>👼 Ангелы — 21 день связи</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" onclick="showTab(event,'angels')">👼 Ангелы</button>
+<button class="tab-btn" onclick="showTab(event,'days')">📅 21 день</button>
+<button class="tab-btn" onclick="showTab(event,'rules')">📖 Правила</button>
+<button class="tab-btn" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" onclick="showTab(event,'track')">📊 Трекинг</button>
+<button class="tab-btn" onclick="showTab(event,'deep')">📖 Глубоко</button>
+<button class="tab-btn" onclick="showTab(event,'why')">💭 Почему не чувствую</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: 21 день</h2>
+<p><b>Цель:</b> научиться <b>связываться с ангелами</b> через Рэйки. Не «молиться», а <b>чувствовать</b> присутствие и <b>просить</b> о помощи.</p>
+<p><b>Ежедневно 10–15 минут:</b> центрирование в харе → каналы → призыв Рэйки → призыв ангела → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> не торопиться. Ангелы — это <b>не «магия»</b> и <b>не «религия»</b>. Это <b>световые существа</b>, которые <b>помогают</b>, если <b>просишь</b> и <b>открыт</b>.
+</div>
+
+<h3>Что такое ангелы (в контексте Рэйки)</h3>
+<p><b>Ангелы</b> — это <b>световые существа</b>, <b>архетипы</b>, <b>эманации</b> Единого. Они <b>не «старики на облаке»</b>. Они <b>помогают</b>, если <b>просишь</b> и <b>открыт</b>. Связь с ними — <b>не «вера»</b>, а <b>чувство</b>, которое тренируется.</p>
+
+<h3>Структура курса</h3>
+<table>
+<tr><th>Неделя</th><th>Дни</th><th>Что делаем</th></tr>
+<tr><td>1</td><td>1–7</td><td>Знакомство: кто такие ангелы, как с ними работать</td></tr>
+<tr><td>2</td><td>8–14</td><td>Ангелы по одному: Метатрон, Михаил, Уриил, Габриэль, Рафаил, Чамуил, Задкиил</td></tr>
+<tr><td>3</td><td>15–21</td><td>Углубление: связь, просьбы, благодарность, интеграция</td></tr>
+</table>
+
+<h3>День 0 — Настройка</h3>
+<p>Перед началом — вводная медитация (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 День 0 — Настройка на ангелов</h2>
+<p>Вводная медитация. Выполняется <b>один раз</b> перед началом работы с ангелами.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Призови ангелов. Скажи мысленно: «Я открыт(а) связи с ангелами. Я прошу о помощи и поддержке».</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">15:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',900)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',900)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к дню 1 — знакомство с ангелами.</div>
+</div>
+
+<!-- АНГЕЛЫ -->
+<div id="angels" class="tab-content">
+<h2>👼 7 ангелов — краткое описание</h2>
+
+<div class="angel-card">
+<div class="angel-name">1. Метатрон</div>
+<div class="angel-desc"><b>Смысл:</b> Хранитель света и знаний, геометрия Творения.</div>
+<div class="angel-desc"><b>Помогает:</b> В обучении, ясности, защите.</div>
+<div class="angel-desc"><b>Символ:</b> Куб Метатрона.</div>
+</div>
+
+<div class="angel-card">
+<div class="angel-name">2. Михаил</div>
+<div class="angel-desc"><b>Смысл:</b> Защитник, воин света.</div>
+<div class="angel-desc"><b>Помогает:</b> В защите, смелости, решимости.</div>
+<div class="angel-desc"><b>Символ:</b> Меч и весы.</div>
+</div>
+
+<div class="angel-card">
+<div class="angel-name">3. Уриил</div>
+<div class="angel-desc"><b>Смысл:</b> Свет Бога, огонь.</div>
+<div class="angel-desc"><b>Помогает:</b> В ясности, интуиции, исцелении.</div>
+<div class="angel-desc"><b>Символ:</b> Пламя.</div>
+</div>
+
+<div class="angel-card">
+<div class="angel-name">4. Габриэль</div>
+<div class="angel-desc"><b>Смысл:</b> Посланник Бога, сила.</div>
+<div class="angel-desc"><b>Помогает:</b> В общении, самовыражении, творчестве.</div>
+<div class="angel-desc"><b>Символ:</b> Труба.</div>
+</div>
+
+<div class="angel-card">
+<div class="angel-name">5. Рафаил</div>
+<div class="angel-desc"><b>Смысл:</b> Исцеление Бога.</div>
+<div class="angel-desc"><b>Помогает:</b> В исцелении тела, ума, души.</div>
+<div class="angel-desc"><b>Символ:</b> Кадуцей (жезл с змеями).</div>
+</div>
+
+<div class="angel-card">
+<div class="angel-name">6. Чамуил</div>
+<div class="angel-desc"><b>Смысл:</b> Видящий Бога.</div>
+<div class="angel-desc"><b>Помогает:</b> В любви, гармонии, отношениях.</div>
+<div class="angel-desc"><b>Символ:</b> Сердце.</div>
+</div>
+
+<div class="angel-card">
+<div class="angel-name">7. Задкиил</div>
+<div class="angel-desc"><b>Смысл:</b> Справедливость Бога.</div>
+<div class="angel-desc"><b>Помогает:</b> В прощении, милосердии, свободе.</div>
+<div class="angel-desc"><b>Символ:</b> Ключ.</div>
+</div>
+
+<div class="note">
+<b>Важно:</b> это <b>не «магия»</b> и <b>не «религия»</b>. Это <b>архетипы</b> и <b>световые существа</b>, которые <b>помогают</b>, если <b>просишь</b> и <b>открыт</b>.
+</div>
+</div>
+
+<!-- 21 ДЕНЬ -->
+<div id="days" class="tab-content">
+<h2>📅 21 день — связь с ангелами</h2>
+
+<div class="day-card">
+<div class="day-title">День 1 — Знакомство: кто такие ангелы</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Скажи мысленно: «Я открыт(а) связи с ангелами».</p>
+<p><b>Задание:</b> 5 минут. Замечай: тепло? покалывание? покой?</p>
+<div class="timer-box"><div class="timer-display" id="t_d1">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d1',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d1')">⏸</button><button class="timer-btn" onclick="resetTimer('d1',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 2 — Подготовка: открытость</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я открыт(а) помощи и поддержке».</p>
+<p><b>Задание:</b> 5 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d2">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d2',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d2')">⏸</button><button class="timer-btn" onclick="resetTimer('d2',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 3 — Подготовка: просьба</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я прошу о помощи в [тема]».</p>
+<p><b>Задание:</b> 5 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d3">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d3',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d3')">⏸</button><button class="timer-btn" onclick="resetTimer('d3',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 4 — Подготовка: благодарность</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я благодарю за помощь и поддержку».</p>
+<p><b>Задание:</b> 5 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d4">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d4',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d4')">⏸</button><button class="timer-btn" onclick="resetTimer('d4',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 5 — Подготовка: тишина</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Просто сиди в тишине.</p>
+<p><b>Задание:</b> 5 минут. Замечай: что приходит?</p>
+<div class="timer-box"><div class="timer-display" id="t_d5">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d5',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d5')">⏸</button><button class="timer-btn" onclick="resetTimer('d5',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 6 — Подготовка: чувство</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Замечай: тепло? покалывание? покой?</p>
+<p><b>Задание:</b> 5 минут. Замечай: что чувствуешь?</p>
+<div class="timer-box"><div class="timer-display" id="t_d6">05:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d6',300)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d6')">⏸</button><button class="timer-btn" onclick="resetTimer('d6',300)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 7 — Подготовка: интеграция</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Скажи мысленно: «Я готов(а) к связи с ангелами».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d7">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d7',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d7')">⏸</button><button class="timer-btn" onclick="resetTimer('d7',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 8 — Метатрон</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Хранитель света и знаний, геометрия Творения.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Метатрон, я прошу о ясности и защите».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d8">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d8',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d8')">⏸</button><button class="timer-btn" onclick="resetTimer('d8',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 9 — Михаил</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Защитник, воин света.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Михаил, я прошу о защите и смелости».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d9">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d9',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d9')">⏸</button><button class="timer-btn" onclick="resetTimer('d9',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 10 — Уриил</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Свет Бога, огонь.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Уриил, я прошу о ясности и интуиции».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d10">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d10',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d10')">⏸</button><button class="timer-btn" onclick="resetTimer('d10',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 11 — Габриэль</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Посланник Бога, сила.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Габриэль, я прошу о самовыражении и творчестве».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d11">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d11',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d11')">⏸</button><button class="timer-btn" onclick="resetTimer('d11',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 12 — Рафаил</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Исцеление Бога.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Рафаил, я прошу об исцелении тела, ума, души».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d12">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d12',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d12')">⏸</button><button class="timer-btn" onclick="resetTimer('d12',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 13 — Чамуил</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Видящий Бога.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Чамуил, я прошу о любви и гармонии».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d13">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d13',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d13')">⏸</button><button class="timer-btn" onclick="resetTimer('d13',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 14 — Задкиил</div>
+<div class="day-detail">
+<p><b>Смысл:</b> Справедливость Бога.</p>
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Задкиил, я прошу о прощении и свободе».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d14">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d14',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d14')">⏸</button><button class="timer-btn" onclick="resetTimer('d14',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 15 — Связь: все ангелы</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я открыт(а) связи со всеми ангелами».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d15">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d15',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d15')">⏸</button><button class="timer-btn" onclick="resetTimer('d15',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 16 — Просьбы: конкретные</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я прошу о [конкретная просьба]».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d16">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d16',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d16')">⏸</button><button class="timer-btn" onclick="resetTimer('d16',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 17 — Просьбы: общие</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я прошу о помощи на моём пути».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d17">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d17',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d17')">⏸</button><button class="timer-btn" onclick="resetTimer('d17',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 18 — Благодарность</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я благодарю за помощь и поддержку».</p>
+<p><b>Задание:</b> 10 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d18">10:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d18',600)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d18')">⏸</button><button class="timer-btn" onclick="resetTimer('d18',600)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 19 — Тишина</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Просто сиди в тишине.</p>
+<p><b>Задание:</b> 15 минут. Замечай: что приходит?</p>
+<div class="timer-box"><div class="timer-display" id="t_d19">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d19',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d19')">⏸</button><button class="timer-btn" onclick="resetTimer('d19',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 20 — Интеграция: все ангелы</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Скажи мысленно: «Я благодарю всех ангелов за помощь».</p>
+<p><b>Задание:</b> 15 минут. Замечай: что меняется?</p>
+<div class="timer-box"><div class="timer-display" id="t_d20">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d20',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d20')">⏸</button><button class="timer-btn" onclick="resetTimer('d20',900)">↺</button></div></div>
+</div>
+</div>
+
+<div class="day-card">
+<div class="day-title">День 21 — Итоги</div>
+<div class="day-detail">
+<p><b>Что делаем:</b> Сядь. Закрой глаза. Вспомни все 21 день. Запиши: что изменилось?</p>
+<p><b>Задание:</b> 15 минут. Записывай: что понял?</p>
+<div class="timer-box"><div class="timer-display" id="t_d21">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('d21',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('d21')">⏸</button><button class="timer-btn" onclick="resetTimer('d21',900)">↺</button></div></div>
+</div>
+</div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 Правила работы с ангелами</h2>
+
+<h3>1. Центрирование в харе</h3>
+<div class="note">Перед каждым призывом — 1–2 мин в харе. Пупок. Дыхание.</div>
+
+<h3>2. Каналы Земля/Космос</h3>
+<div class="note">От ног — вниз. От макушки — вверх. Связь.</div>
+
+<h3>3. Призыв Рэйки</h3>
+<div class="note">Свет сверху. В макушку. По телу. К центру Земли.</div>
+
+<h3>4. Призыв ангела</h3>
+<div class="note">
+<p>• <b>Скажи мысленно:</b> «[Имя ангела], я прошу о [помощь]».</p>
+<p>• <b>Подожди</b> 30–60 секунд.</p>
+<p>• <b>Замечай:</b> тепло? покалывание? покой? ясность?</p>
+<p>• <b>Не форсируй</b> — просто <b>позволь</b>.</p>
+</div>
+
+<h3>5. Что чувствуешь</h3>
+<table>
+<tr><th>Ощущение</th><th>Что значит</th></tr>
+<tr><td><b>Тепло</b></td><td>Присутствие</td></tr>
+<tr><td><b>Покалывание</b></td><td>Энергия движется</td></tr>
+<tr><td><b>Покой</b></td><td>Связь</td></tr>
+<tr><td><b>Ясность</b></td><td>Ответ</td></tr>
+<tr><td><b>Ничего</b></td><td>Норма. Навык развивается.</td></tr>
+</table>
+
+<h3>6. Завершение</h3>
+<div class="note">Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй. Ангелы — не «магия».</p>
+<p>• Если ничего не чувствуешь — <b>это нормально</b>.</p>
+<p>• Сравнение с другими = потеря своего пути.</p>
+<p>• Ангелы — <b>помощники</b>, не «хозяева».</p>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по неделям</h2>
+
+<h3>Неделя 1 (дни 1–7) — Знакомство</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в теле. Покалывание. Первые ощущения.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Любопытство. Удивление.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Внимание к ощущениям.</td></tr>
+<tr><td><b>Духовный</b></td><td>Первое ощущение «кто-то рядом».</td></tr>
+</table>
+
+<h3>Неделя 2 (дни 8–14) — Ангелы по одному</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Разные ощущения с разными ангелами.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Интерес.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Понимание «кто за что».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с конкретным ангелом.</td></tr>
+</table>
+
+<h3>Неделя 3 (дни 15–21) — Углубление</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тело «слышит» ангелов.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Принятие. Отпускание.</td></tr>
+<tr><td><b>Ментальный</b></td><td>Ясность. Понимание «что».</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с ангелами становится живой.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если ничего не чувствуешь — это нормально. Навык развивается постепенно.</div>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Призыв ангела</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Тишина 30 сек</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>День (0–21):</b></p>
+<input type="text" id="diary_day" placeholder="1–21" oninput="saveDiary()">
+<p><b>Ангел:</b></p>
+<input type="text" id="diary_angel" placeholder="Метатрон / Михаил / ..." oninput="saveDiary()">
+<p><b>Ощущение (1–10):</b></p>
+<input type="text" id="diary_feel" placeholder="Насколько ярко чувствовал" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+
+</div><!-- ГЛУБОКО -->
+<div id="deep" class="tab-content">
+<h2>📖 Ангелы: глубокое понимание</h2>
+<p>Этот блок — для тех, кто хочет <b>понять</b>, а не просто «делать». Здесь — значения имён, иерархия, критерии различения и ответы на сложные вопросы.</p>
+
+<h3>🔥 Уриил — «Свет Бога» или «Огонь Бога»</h3>
+<div class="note">
+<p><b>Значение имени:</b> от древнееврейского <b>אוּר (ur)</b> — «свет», «огонь» + <b>אֵל (el)</b> — «Бог». Итого: <b>«Свет Бога»</b> или <b>«Огонь Бога»</b>.</p>
+<p><b>Почему «огонь»?</b> Уриил — <b>не «мягкий»</b> ангел. Он <b>сжигает</b> иллюзии, <b>очищает</b> тьму, <b>ведёт</b> через <b>испытания</b>.</p>
+</div>
+<table>
+<tr><th>Сфера</th><th>Что делает</th></tr>
+<tr><td><b>Ясность</b></td><td><b>Показывает</b> истину (даже если больно)</td></tr>
+<tr><td><b>Интуиция</b></td><td><b>Подсказывает</b> путь</td></tr>
+<tr><td><b>Очищение</b></td><td><b>Сжигает</b> страхи, иллюзии</td></tr>
+<tr><td><b>Исцеление</b></td><td><b>Помогает</b> в исцелении (через <b>огонь</b>)</td></tr>
+</table>
+<div class="note">
+<b>Свет vs Огонь:</b> <b>Свет</b> — освещает (видишь путь). <b>Огонь</b> — сжигает (убирает лишнее). Уриил — <b>оба</b>.
+</div>
+<div class="note">
+<b>Как работать:</b> «Уриил, покажи мне истину. Сожги мои иллюзии». Замечай: тепло в голове, ясность в мыслях. <b>Осторожно:</b> Уриил может показать то, что ты не хотел видеть. Это <b>не наказание</b> — это <b>исцеление</b>.
+</div>
+
+<h3>🌟 Метатрон — «Князь Света» или «Хранитель Творения»</h3>
+<div class="note">
+<p><b>Значение имени:</b> <b>не</b> древнееврейское. Это <b>греческое</b> слово, неясного происхождения. Возможные значения: <b>«meta-thronos»</b> — «за престолом» (тот, кто стоит за престолом Бога), <b>«meta-tetra»</b> — «четыре» (связь с Кубом Метатрона), <b>«matara»</b> — «хранитель».</p>
+<p><b>В иудаизме</b> Метатрон — <b>«Князь Света»</b>, <b>«Малый Яхве»</b>, <b>«Хранитель Творения»</b>.</p>
+</div>
+<table>
+<tr><th>Сфера</th><th>Что делает</th></tr>
+<tr><td><b>Свет</b></td><td><b>Хранит</b> свет и знания</td></tr>
+<tr><td><b>Знания</b></td><td><b>Помогает</b> в обучении, ясности</td></tr>
+<tr><td><b>Защита</b></td><td><b>Защищает</b> (через <b>сакральную геометрию</b>)</td></tr>
+<tr><td><b>Творение</b></td><td><b>Связан</b> с <b>Кубом Метатрона</b> (геометрия Творения)</td></tr>
+</table>
+<div class="note">
+<b>Почему «Куб Метатрона»:</b> это <b>не «магический символ»</b>. Это <b>геометрия</b>, которая <b>содержит</b> все священные формы (Платоновы тела, звезда, спираль). Метатрон — <b>«хранитель»</b> этой геометрии.
+</div>
+<div class="note">
+<b>Как работать:</b> «Метатрон, дай мне ясность и защиту». Замечай: тепло в голове, покой в теле. Можно <b>визуализировать</b> Куб Метатрона (как в курсе <code>metatron.html</code>).
+</div>
+
+<h3>🩺 Рафаил — «Исцеление Бога»</h3>
+<div class="note">
+<p><b>Значение имени:</b> от древнееврейского <b>רָפָא (rapha)</b> — «исцелять», «лечить» + <b>אֵל (el)</b> — «Бог». Итого: <b>«Исцеление Бога»</b> или <b>«Бог исцеляет»</b>.</p>
+</div>
+<table>
+<tr><th>Сфера</th><th>Что делает</th></tr>
+<tr><td><b>Исцеление</b></td><td><b>Помогает</b> в исцелении тела, ума, души</td></tr>
+<tr><td><b>Защита</b></td><td><b>Защищает</b> путников (в пути)</td></tr>
+<tr><td><b>Помощь</b></td><td><b>Помогает</b> в исцелении (через <b>Рэйки</b>)</td></tr>
+</table>
+<div class="note">
+<b>Почему «исцелитель»:</b> Рафаил — <b>«врач»</b> среди ангелов. Он <b>не «делает чудо»</b> — он <b>помогает</b> телу исцелиться <b>самому</b>.
+</div>
+<div class="note">
+<b>Как работать:</b> «Рафаил, помоги мне исцелиться на всех уровнях». Замечай: тепло в зоне боли, покой в теле. Можно <b>направлять Рэйки</b> в больную зону (как в курсе <code>byosen.html</code>).
+</div>
+
+<h3>📊 7 ангелов — значения имён и сферы</h3>
+<table>
+<tr><th>Ангел</th><th>Значение имени</th><th>Почему «за что-то»</th></tr>
+<tr><td><b>Михаил</b></td><td>«Кто как Бог?» (מי כאל)</td><td><b>Защитник</b> — «воин света»</td></tr>
+<tr><td><b>Рафаил</b></td><td>«Исцеление Бога» (רפאל)</td><td><b>Исцелитель</b> — «врач» среди ангелов</td></tr>
+<tr><td><b>Уриил</b></td><td>«Свет/Огонь Бога» (אוריאל)</td><td><b>Ясность</b> — «свет» и «огонь»</td></tr>
+<tr><td><b>Чамуил</b></td><td>«Видящий Бога» (חמואל)</td><td><b>Любовь</b> — «видит» Бога в других</td></tr>
+<tr><td><b>Задкиил</b></td><td>«Справедливость Бога» (צדקיאל)</td><td><b>Прощение</b> — «справедливость» через милосердие</td></tr>
+<tr><td><b>Метатрон</b></td><td>«За престолом» / «Хранитель»</td><td><b>Свет/знания</b> — геометрия Творения</td></tr>
+<tr><td><b>Габриэль</b></td><td>«Сила Бога» (גבריאל)</td><td><b>Сила</b> — «посланник»</td></tr>
+</table>
+
+<h3>🔍 Как отличить «своё» от «их»</h3>
+<table>
+<tr><th>Критерий</th><th>«Своё»</th><th>«Их»</th></tr>
+<tr><td><b>Источник</b></td><td>Из головы (мысли)</td><td>Из тела (тепло, покой)</td></tr>
+<tr><td><b>Громкость</b></td><td>Громко (навязчиво)</td><td>Тихо (тонко)</td></tr>
+<tr><td><b>Требование</b></td><td>Требует (надо, должен)</td><td>Предлагает (можешь, позволь)</td></tr>
+<tr><td><b>Эмоция</b></td><td>Страх (а если не...)</td><td>Покой (всё хорошо)</td></tr>
+<tr><td><b>Эго</b></td><td>Эго (я хочу)</td><td>Сердце (я открыт)</td></tr>
+</table>
+<div class="note">
+<b>Проверка:</b> если после «ответа» <b>тело напряглось</b> — это «своё». Если <b>расслабилось</b> — «их».
+</div>
+<div class="note">
+<b>Упражнение «Проверка источника»:</b> Сядь. Закрой глаза. Задай вопрос: «Это моё или их?» Подожди 30–60 секунд. Замечай: тело? эмоции? мысли? Запиши.
+</div>
+
+<h3>🌌 Светлые и тёмные — как различить</h3>
+<div class="warning">
+<b>Важно:</b> в традиции Рэйки <b>«тёмных ангелов» не существует</b> в смысле «злых существ». Есть <b>эгрегоры</b>, <b>астральные паразиты</b> — или <b>твоё эго</b> в «ангельской» маске.
+</div>
+<table>
+<tr><th>Признак</th><th>Светлый</th><th>«Тёмный» (эгрегор/эго)</th></tr>
+<tr><td><b>Ощущение</b></td><td>Покой, тепло, ясность</td><td>Тревога, холод, туман</td></tr>
+<tr><td><b>Требование</b></td><td>Ничего не требует</td><td><b>Требует</b> (ритуалы, подчинение)</td></tr>
+<tr><td><b>Страх</b></td><td>Нет страха</td><td><b>Страх</b> («если не сделаешь — будет плохо»)</td></tr>
+<tr><td><b>Эго</b></td><td>Не раздувает эго</td><td><b>Раздувает</b> («ты избранный»)</td></tr>
+<tr><td><b>Проверка</b></td><td><b>Свет</b> (любовь, покой)</td><td><b>Тьма</b> (страх, контроль)</td></tr>
+</table>
+
+<h3>🎯 Как найти своего ангела-хранителя</h3>
+<div class="note">
+<p><b>Важно:</b> ангел-хранитель <b>есть у каждого</b> с рождения. Его <b>не надо «искать»</b> — его надо <b>услышать</b>.</p>
+</div>
+<ol>
+<li>Сядь. Закрой глаза. Дыши.</li>
+<li>Скажи мысленно: «Я открыт(а) связи со своим ангелом-хранителем».</li>
+<li>Подожди 60 секунд.</li>
+<li>Замечай: тепло? покой? ясность?</li>
+<li>Спроси: «Как тебя зовут?» — не жди слов. Жди <b>ощущения</b>.</li>
+</ol>
+<div class="note">
+<b>Как общаться на постоянной основе:</b> утро — 5 минут, день — 1 минута, вечер — 5 минут. Дневник — записывай. Через 21 день — начнёшь чувствовать.
+</div>
+
+<h3>🏛️ Иерархия ангелов</h3>
+<table>
+<tr><th>Ступень</th><th>Ангелы</th><th>Что делают</th></tr>
+<tr><td>1</td><td><b>Серафимы</b></td><td>Любовь, свет</td></tr>
+<tr><td>2</td><td><b>Херувимы</b></td><td>Мудрость, знание</td></tr>
+<tr><td>3</td><td><b>Престолы</b></td><td>Воля, правосудие</td></tr>
+<tr><td>4</td><td><b>Господства</b></td><td>Управление</td></tr>
+<tr><td>5</td><td><b>Силы</b></td><td>Защита, мужество</td></tr>
+<tr><td>6</td><td><b>Власти</b></td><td>Порядок, гармония</td></tr>
+<tr><td>7</td><td><b>Начала</b></td><td>Защита народов</td></tr>
+<tr><td>8</td><td><b>Архангелы</b></td><td>Посланники (Михаил, Габриэль, Рафаил)</td></tr>
+<tr><td>9</td><td><b>Ангелы</b></td><td>Хранители (личные)</td></tr>
+</table>
+<div class="note">
+<b>Важно:</b> это <b>не «лестница»</b> (кто выше, кто ниже). Это <b>разные «специальности»</b>. Как в больнице: хирург, терапевт, медсестра — все нужны.
+</div>
+
+<h3>🌍 Другие светлые существа (кроме ангелов)</h3>
+<table>
+<tr><th>Существо</th><th>Традиция</th><th>Что делает</th></tr>
+<tr><td><b>Ангелы</b></td><td>Запад</td><td>Помощники</td></tr>
+<tr><td><b>Дэвы</b></td><td>Индия</td><td>Боги (природные силы)</td></tr>
+<tr><td><b>Бодхисаттвы</b></td><td>Буддизм</td><td>Просветлённые помощники</td></tr>
+<tr><td><b>Каннон</b></td><td>Япония</td><td>Богиня сострадания</td></tr>
+<tr><td><b>Дайнити Нёрай</b></td><td>Япония</td><td>Великий Солнечный Будда</td></tr>
+<tr><td><b>Тотемы</b></td><td>Шаманизм</td><td>Животные-покровители</td></tr>
+<tr><td><b>Предки</b></td><td>Весь мир</td><td>Родовые хранители</td></tr>
+<tr><td><b>Световые существа</b></td><td>Эзотерика</td><td>Общее название</td></tr>
+</table>
+
+<h3>✅ Что можно и ❌ что нельзя просить</h3>
+<table>
+<tr><th>Можно</th><th>Почему</th></tr>
+<tr><td><b>Помощь</b></td><td>Ангелы <b>помогают</b></td></tr>
+<tr><td><b>Защиту</b></td><td>Михаил — защитник</td></tr>
+<tr><td><b>Исцеление</b></td><td>Рафаил — исцелитель</td></tr>
+<tr><td><b>Ясность</b></td><td>Уриил — свет</td></tr>
+<tr><td><b>Любовь</b></td><td>Чамуил — любовь</td></tr>
+<tr><td><b>Прощение</b></td><td>Задкиил — прощение</td></tr>
+</table>
+<table>
+<tr><th>Нельзя</th><th>Почему</th></tr>
+<tr><td><b>Причинить зло</b></td><td>Ангелы <b>не служат</b> злу</td></tr>
+<tr><td><b>Заставить</b> кого-то</td><td>Ангелы <b>не нарушают</b> волю</td></tr>
+<tr><td><b>Материальные блага</b> (напрямую)</td><td>Ангелы <b>не «магазин»</b></td></tr>
+<tr><td><b>Точные ответы</b></td><td>Ангелы <b>подсказывают</b>, не диктуют</td></tr>
+<tr><td><b>Подтверждение эго</b></td><td>Ангелы <b>не раздувают</b> эго</td></tr>
+</table>
+<div class="note">
+<b>Правило:</b> «Проси <b>помощи</b>, не <b>приказа</b>. Проси <b>света</b>, не <b>выгоды</b>. Проси <b>для всех</b>, не <b>только для себя</b>».
+</div>
+
+<h3>🙏 «На всё воля Бога» — нужно ли просить</h3>
+<div class="note">
+<p><b>С одной стороны:</b> <b>Воля Бога</b> — это <b>поток жизни</b>. <b>Ангелы</b> — <b>проводники</b> этой воли. <b>Просить</b> — значит <b>открыться</b> этому потоку.</p>
+<p><b>С другой стороны:</b> <b>Бог</b> дал <b>свободную волю</b> (и тебе, и ангелам). <b>Просить</b> — значит <b>выбрать</b> (я хочу помощи). <b>Без просьбы</b> — ангелы <b>не вмешиваются</b> (они уважают твою волю).</p>
+</div>
+<div class="note">
+<b>Метафора:</b> представь, что ты <b>в лодке</b> на реке. <b>Течение</b> (воля Бога) несёт тебя. Но ты <b>можешь грести</b> (просить) — и <b>течение</b> поможет тебе <b>быстрее</b> добраться. <b>Не грести</b> — значит плыть по течению (тоже доберёшься, но медленнее).
+</div>
+
+<h3>💡 Что важно понять</h3>
+<table>
+<tr><th>Миф</th><th>Реальность</th></tr>
+<tr><td>«Ангелы — магия»</td><td>Ангелы — <b>помощники</b></td></tr>
+<tr><td>«Их можно заставить»</td><td>Они <b>помогают</b> только <b>добровольно</b></td></tr>
+<tr><td>«Они исполняют желания»</td><td>Они <b>помогают</b>, если <b>просишь</b> и <b>открыт</b></td></tr>
+<tr><td>«Только ангелы»</td><td>Есть <b>дэвы</b>, <b>бодхисаттвы</b>, <b>тотемы</b></td></tr>
+<tr><td>«Просить — это эгоизм»</td><td>Просить — это <b>выбор</b></td></tr>
+</table>
+</div>
+<!-- ПОЧЕМУ НЕ ЧУВСТВУЮ -->
+<div id="why" class="tab-content">
+<h2>💭 Почему не чувствую ангелов</h2>
+<p>Если ты <b>прошёл</b> Ангельское Рэйки, но <b>не чувствуешь</b> ангелов — это <b>не</b> «ты неспособен». Это <b>нормально</b>. Вот <b>4 причины</b> и <b>4 шага</b>, что с этим делать.</p>
+
+<div class="warning">
+<b>⚠️ Важно:</b> «Не чувствую» — это <b>не провал</b>. Это <b>сигнал</b>, что <b>нужна база</b> и <b>глубина</b>. Ангелы <b>не «громкие»</b>. Они <b>тихие</b>. Их <b>надо</b> <b>учиться</b> <b>слышать</b>.
+</div>
+
+<h3>🔍 4 причины</h3>
+
+<div class="note">
+<b>Причина 1: Слишком много практик</b><br>
+Ты <b>прошёл</b> много практик («щит», «вихрь», «сфера ангела»). Но <b>не закрепил</b> ни одну. Это как <b>выучить 20 языков</b> по одному слову — и <b>не заговорить</b> ни на одном.
+</div>
+
+<div class="note">
+<b>Причина 2: Короткие практики</b><br>
+Короткие практики (5–10 минут) <b>не дают</b> глубины. Они <b>знакомят</b>, но <b>не тренируют</b>. Для <b>навыка</b> нужны <b>длительные</b> практики (20–30 минут) <b>одной</b> темы.
+</div>
+
+<div class="note">
+<b>Причина 3: Нет «базы»</b><br>
+Ты <b>не прошёл</b> базу: <b>Бёсен</b> (чувствование), <b>Чакры</b> (дыхание), <b>Символы</b> (оживление). <b>Без базы</b> — ангелы <b>«не чувствуются»</b>. Это <b>не</b> «ты неспособен». Это <b>«нет фундамента»</b>.
+</div>
+
+<div class="note">
+<b>Причина 4: Ожидание «чуда»</b><br>
+Ты <b>ждал</b> «гром» и «видения». А ангелы <b>говорят тихо</b>. <b>Не «громко»</b>, а <b>«тонко»</b>.
+</div>
+
+<h3>🎯 4 шага, что делать</h3>
+
+<div class="step"><span class="step-num">1.</span> <b>Вернуться к базе.</b> Пройди (или повтори): <b>Бёсен</b> (21 день) — чувствование, <b>Чакры</b> (15 дней) — дыхание, <b>Символы</b> (7 недель) — оживление. <b>Только после базы</b> — ангелы.</div>
+
+<div class="step"><span class="step-num">2.</span> <b>Выбрать одного ангела.</b> Не «всех». <b>Одного</b>. Например, <b>Рафаила</b> (исцеление) или <b>Михаила</b> (защита). Работай с ним <b>21 день</b>. Не «перескакивай». <b>Только один</b>.</div>
+
+<div class="step"><span class="step-num">3.</span> <b>Увеличить время.</b> Не 5 минут. <b>20–30 минут</b>. Каждый день. <b>21 день</b>.</div>
+
+<div class="step"><span class="step-num">4.</span> <b>Вести дневник.</b> Записывай: что чувствовал? где тепло? где покой? что менялось? Через 21 день — <b>сравни</b> день 1 и день 21.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_why">20:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('why',1200)">▶ Старт (20 мин)</button>
+<button class="timer-btn" onclick="pauseTimer('why')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('why',1200)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>🔍 Почему это работает</h3>
+<table>
+<tr><th>Было</th><th>Стало</th></tr>
+<tr><td>Много практик</td><td><b>Одна</b> практика</td></tr>
+<tr><td>5 минут</td><td><b>20–30</b> минут</td></tr>
+<tr><td>«Все» ангелы</td><td><b>Один</b> ангел</td></tr>
+<tr><td>Без базы</td><td><b>С базой</b></td></tr>
+<tr><td>Без дневника</td><td><b>С дневником</b></td></tr>
+</table>
+
+<div class="note">
+<b>Что я думаю:</b> ты <b>не «одинок»</b> в этом. <b>Многие</b> проходят Ангельское Рэйки и <b>не чувствуют</b>. Это <b>нормально</b>. Причина — <b>не</b> «ты неспособен». Причина — <b>нет базы</b> и <b>нет глубины</b>. Решение — <b>вернуться</b> к базе, <b>выбрать</b> одного ангела, <b>увеличить</b> время, <b>вести</b> дневник.
+</div>
+
+<h3>💡 Что важно понять</h3>
+<table>
+<tr><th>Миф</th><th>Реальность</th></tr>
+<tr><td>«Я неспособен»</td><td>Ты <b>способен</b>. Нужна <b>база</b>.</td></tr>
+<tr><td>«Ангелы не отвечают»</td><td>Отвечают <b>тихо</b>. Нужна <b>тишина</b>.</td></tr>
+<tr><td>«Чем больше практик, тем лучше»</td><td><b>Чем глубже</b> одна практика, тем лучше.</td></tr>
+<tr><td>«Чувствовать — дар»</td><td><b>Чувствовать</b> — навык. Развивается <b>постепенно</b>.</td></tr>
+</table>
+
+<div class="warning">
+<b>⚠️ Важно:</b>
+<p>• Не форсируй. Если ничего не чувствуешь — <b>это нормально</b>.</p>
+<p>• Сравнение с другими = потеря своего пути.</p>
+<p>• Ангелы — <b>помощники</b>, не «хозяева».</p>
+<p>• <b>База</b> — <b>первый шаг</b>. Ангелы — <b>второй</b>.</p>
+</div>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_angels_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 6; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_angels_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["day", "angel", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_angels_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["day", "angel", "feel", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_angels_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+</script>
+</body>
+</html>

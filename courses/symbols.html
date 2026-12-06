@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Медитации на символы — настройка + 6 недель</title>
+<style>
+/* 3D-символы */
+.symbol-display {
+    text-align: center;
+    padding: 25px 15px;
+    background: radial-gradient(circle, #1a3050, #0a1628);
+    border-radius: 12px;
+    margin: 15px 0;
+    perspective: 1000px;
+    border: 1px solid #2a4060;
+}
+.symbol-3d {
+    display: inline-block;
+    animation: spin 12s linear infinite;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 0 15px rgba(232,200,124,0.5));
+}
+.symbol-3d img {
+    width: 150px;
+    height: 150px;
+}
+@keyframes spin {
+    from { transform: rotateY(0deg) rotateX(15deg); }
+    to { transform: rotateY(360deg) rotateX(15deg); }
+}
+.symbol-hint {
+    color: #e8c87c;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 12px;
+}
+.symbol-upload {
+    margin-top: 12px;
+}
+.symbol-upload button {
+    padding: 6px 14px;
+    background: #2a6fa0;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+.symbol-upload button:hover { background: #3a7fb0; }
+.symbol-upload .preview {
+    margin-top: 10px;
+}
+.symbol-upload .preview img {
+    max-width: 200px;
+    border-radius: 8px;
+    border: 2px solid #e8c87c;
+    animation: pulse 2.5s ease-in-out infinite;
+}
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a1628;color:#e0e8f0;font-family:Georgia,serif;padding:20px}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1a3050;color:#a0c4e0;border:1px solid #2a4060;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#2a4060}
+.tab-btn.active{background:#2a6fa0;color:#fff;border-color:#4a8fc0}
+.tab-content{display:none;background:#142840;border:1px solid #2a4060;border-radius:10px;padding:20px;line-height:1.6}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px}
+h3{color:#6aa8cc;margin:12px 0 8px;font-size:15px}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2a4060;padding:8px;text-align:left;font-size:13px}
+th{background:#1a3050;color:#7eb8da}
+.week-card{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:12px;margin:8px 0}
+.week-title{font-size:16px;color:#e8c87c;font-weight:bold;margin-bottom:6px}
+.week-detail{font-size:14px;color:#a0c4e0;margin:4px 0}
+.timer-box{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0}
+.timer-btn{padding:8px 16px;background:#2a6fa0;color:#fff;border:none;border-radius:5px;cursor:pointer;font-size:14px;margin:3px;font-family:sans-serif}
+.timer-btn:hover{background:#3a7fb0}
+.step{background:#0e2038;border-left:3px solid #2a6fa0;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.note{background:#1a3050;border:1px solid #2a4060;border-radius:8px;padding:10px;margin:8px 0}
+.warning{background:rgba(232,200,124,0.08);border:1px solid rgba(232,200,124,0.3);border-radius:8px;padding:10px;margin:8px 0;color:#e8c87c}
+.habit-row{display:flex;align-items:center;gap:8px;margin:6px 0;padding:8px;background:#1a3050;border-radius:6px}
+.habit-check{width:20px;height:20px;cursor:pointer}
+input[type="text"],input[type="number"],textarea{background:#0a1628;color:#e0e8f0;border:1px solid #2a4060;border-radius:5px;padding:8px;width:100%;margin:5px 0;font-family:Georgia,serif}
+.symbol-visual{display:inline-block;width:80px;height:80px;border:2px solid #7eb8da;border-radius:8px;margin:5px;text-align:center;line-height:80px;font-size:24px;color:#e8c87c;background:#0a1628}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>🔮 Медитации на символы — настройка + 6 недель</h1>
+<div class="tabs">
+<button class="tab-btn active" data-tab="plan" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" data-tab="setup" onclick="showTab(event,'setup')">🌀 Настройка</button>
+<button class="tab-btn" data-tab="weeks" onclick="showTab(event,'weeks')">📅 6 символов</button>
+<button class="tab-btn" data-tab="rules" onclick="showTab(event,'rules')">📖 Правила</button>
+<button class="tab-btn" data-tab="forecast" onclick="showTab(event,'forecast')">🔮 Прогнозы</button>
+<button class="tab-btn" data-tab="track" onclick="showTab(event,'track')">📊 Трекинг</button>
+<button class="tab-btn" data-tab="alive" onclick="showTab(event,'alive')">🌟 Оживление</button>
+</div>
+
+<!-- ПЛАН -->
+<div id="plan" class="tab-content active">
+<h2>📋 План: настройка + 6 недель по символам</h2>
+<p><b>Цель:</b> «оживить» 6 символов Рэйки. От плоского рисунка — к объёмной, живой визуализации, которая работает в фоне.</p>
+<p><b>Ежедневно 15–20 минут:</b> центрирование в харе → каналы → призыв Рэйки → символ → визуализация → тишина → запись.</p>
+
+<div class="warning">
+<b>⚠️ Главное правило:</b> не перескакивать. Одна неделя — один символ. Только когда чувствуешь символ «живым» — переходи к следующему.
+</div>
+
+<h3>6 символов</h3>
+<table>
+<tr><th>Неделя</th><th>Символ</th><th>Смысл</th><th>Зона</th></tr>
+<tr><td>1</td><td>Чо Ку Рей (CR)</td><td>Сила, направление</td><td>Солнечное сплетение</td></tr>
+<tr><td>2</td><td>Сей Хе Ки (SHK)</td><td>Гармония, ум</td><td>Голова, третий глаз</td></tr>
+<tr><td>3</td><td>Хон Ша Зэ Шо Нэн (HS)</td><td>Связь, пространство</td><td>Всё тело</td></tr>
+<tr><td>4</td><td>Дай Ко Мио (DKM)</td><td>Свет, мастерский</td><td>Макушка → копчик</td></tr>
+<tr><td>5</td><td>Дай Ко Ва (DCW)</td><td>Расширение, гармония</td><td>Аура, всё тело</td></tr>
+<tr><td>6</td><td>Дай Фа Шу (DFS)</td><td>Очищение, отсечение</td><td>Аура, границы</td></tr>
+</table>
+
+<h3>Структура каждой недели</h3>
+<table>
+<tr><th>День</th><th>Уровень</th><th>Что делаем</th></tr>
+<tr><td>1–2</td><td>Знакомство (2D)</td><td>Рисуем символ рукой. Запоминаем форму, штрихи.</td></tr>
+<tr><td>3–4</td><td>Визуализация (2D)</td><td>Рисуем в воздухе. Видим символ перед собой.</td></tr>
+<tr><td>5–6</td><td>Оживление (3D)</td><td>Символ становится объёмным. Светится, пульсирует, вращается.</td></tr>
+<tr><td>7</td><td>Интеграция</td><td>Символ «в фоне». Работает без усилий.</td></tr>
+</table>
+
+<h3>Неделя 0 — Настройка</h3>
+<p>Перед началом — вводная медитация (см. вкладку 🌀 Настройка). Один раз.</p>
+</div>
+
+<!-- НАСТРОЙКА -->
+<div id="setup" class="tab-content">
+<h2>🌀 Неделя 0 — Настройка на символы</h2>
+<p>Вводная медитация. Выполняется <b>один раз</b> перед началом работы с символами.</p>
+
+<h3>Подготовка</h3>
+<div class="step"><span class="step-num">1.</span> Сядь или ляг. Глаза закрыты. Одну ладонь на пупок, другую поверх или на солнечное сплетение.</div>
+<div class="step"><span class="step-num">2.</span> Дыши животом. Вдох — живот поднимается, выдох — опускается.</div>
+<div class="step"><span class="step-num">3.</span> В центре живота на уровне пупка — хара. Через хару чувствуй свою душу.</div>
+<div class="step"><span class="step-num">4.</span> Дыши харой. Вдох — хара наполняется вибрациями просветлённой души. Выдох — жизненная энергия от хары наполняет тело и ауру.</div>
+<div class="step"><span class="step-num">5.</span> Мысленно от ног к центру Земли — земной канал. От макушки в небо — космический канал.</div>
+<div class="step"><span class="step-num">6.</span> Призови Рэйки. Свет потока над головой. Опускается в макушку, наполняет тело, устремляется к центру Земли.</div>
+<div class="step"><span class="step-num">7.</span> Руки удобно. Начинай петь биджу Рэйки. «Рэй» — визуализируй тор, обнимающий Вселенную. «Ки» — центр тора через всё тело.</div>
+<div class="step"><span class="step-num">8.</span> Полная остановка. Позволь Рэйки течь, как она хочет.</div>
+<div class="step"><span class="step-num">9.</span> Внимание на хару. Смотри на себя глазами души: тело? эмоции? сознание?</div>
+<div class="step"><span class="step-num">10.</span> Глубокий вдох, выдох, потянись. Медитация закончена.</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_setup">20:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('setup',1200)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('setup')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('setup',1200)">↺ Сброс</button>
+</div>
+</div>
+
+<div class="note"><b>После настройки:</b> переходи к неделе 1 — Чо Ку Рей.</div>
+</div>
+
+<!-- 6 СИМВОЛОВ -->
+<div id="weeks" class="tab-content">
+<h2>📅 6 символов — по одному на неделю</h2>
+<p>Каждая неделя: 2 дня знакомство → 2 дня визуализация → 2 дня оживление → 1 день интеграция.</p>
+
+<div class="week-card">
+<div class="week-title">Неделя 1 — Чо Ку Рей (CR)</div>
+<div class="week-detail"><b>Смысл:</b> сила, направление, «включатель» Рэйки. Зона — солнечное сплетение.</div>
+<div class="week-detail"><b>Дни 1–2 (2D):</b> Рисуй CR рукой на бумаге. Медленно, как в каллиграфии. Запоминай форму.</div>
+<div class="week-detail"><b>Дни 3–4 (2D):</b> Рисуй CR в воздухе ладонью. Видишь его перед собой плоским.</div>
+<div class="week-detail"><b>Дни 5–6 (3D):</b> Символ становится объёмным. Светится золотым. Пульсирует. Вращается.</div>
+<div class="week-detail"><b>День 7:</b> CR «в фоне». Работает без усилий.</div>
+<div class="symbol-display">
+    <div class="symbol-3d">
+        <img src="symbols/cr.svg" alt="Чо Ку Рей">
+    </div>
+    <p class="symbol-hint">Вращается автоматически. Смотри и «оживляй».</p>
+    <div class="symbol-upload">
+        <input type="file" id="img_cr" accept="image/*" onchange="loadImage(event, 'cr')" style="display:none">
+        <button onclick="document.getElementById('img_cr').click()">📷 Загрузить свою картинку</button>
+        <div id="img_preview_cr" class="preview"></div>
+    </div>
+</div>
+<div class="timer-box"><div class="timer-display" id="t_w1">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w1',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w1')">⏸</button><button class="timer-btn" onclick="resetTimer('w1',900)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 2 — Сей Хе Ки (SHK)</div>
+<div class="week-detail"><b>Смысл:</b> гармония, ум, исцеление привычек. Зона — голова, третий глаз.</div>
+<div class="week-detail"><b>Дни 1–2 (2D):</b> Рисуй SHK рукой на бумаге. Запоминай форму.</div>
+<div class="week-detail"><b>Дни 3–4 (2D):</b> Рисуй SHK в воздухе. Видишь перед собой.</div>
+<div class="week-detail"><b>Дни 5–6 (3D):</b> Символ объёмный. Светится голубым. Мягко пульсирует.</div>
+<div class="week-detail"><b>День 7:</b> SHK «в фоне».</div>
+<div class="symbol-display">
+    <div class="symbol-3d">
+        <img src="symbols/shk.svg" alt="Сей Хе Ки">
+    </div>
+    <p class="symbol-hint">Вращается автоматически. Смотри и «оживляй».</p>
+    <div class="symbol-upload">
+        <input type="file" id="img_shk" accept="image/*" onchange="loadImage(event, 'shk')" style="display:none">
+        <button onclick="document.getElementById('img_shk').click()">📷 Загрузить свою картинку</button>
+        <div id="img_preview_shk" class="preview"></div>
+    </div>
+</div>
+<div class="timer-box"><div class="timer-display" id="t_w2">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w2',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w2')">⏸</button><button class="timer-btn" onclick="resetTimer('w2',900)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 3 — Хон Ша Зэ Шо Нэн (HS)</div>
+<div class="week-detail"><b>Смысл:</b> связь, пространство, мост. Зона — всё тело.</div>
+<div class="week-detail"><b>Дни 1–2 (2D):</b> Рисуй HS рукой на бумаге. 21 штрих.</div>
+<div class="week-detail"><b>Дни 3–4 (2D):</b> Рисуй HS в воздухе.</div>
+<div class="week-detail"><b>Дни 5–6 (3D):</b> Символ объёмный. Похож на пагоду. Светится фиолетовым.</div>
+<div class="week-detail"><b>День 7:</b> HS «в фоне».</div>
+<div class="symbol-display">
+    <div class="symbol-3d">
+        <img src="symbols/hs.jpg" alt="Хон Ша Зэ Шо Нэн">
+    </div>
+    <p class="symbol-hint">Вращается автоматически. Смотри и «оживляй».</p>
+    <div class="symbol-upload">
+        <input type="file" id="img_hs" accept="image/*" onchange="loadImage(event, 'hs')" style="display:none">
+        <button onclick="document.getElementById('img_hs').click()">📷 Загрузить свою картинку</button>
+        <div id="img_preview_hs" class="preview"></div>
+    </div>
+</div>
+<div class="timer-box"><div class="timer-display" id="t_w3">20:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w3',1200)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w3')">⏸</button><button class="timer-btn" onclick="resetTimer('w3',1200)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 4 — Дай Ко Мио (DKM)</div>
+<div class="week-detail"><b>Смысл:</b> свет, мастерский символ. Зона — макушка → копчик.</div>
+<div class="week-detail"><b>Дни 1–2 (2D):</b> Рисуй DKM рукой на бумаге. Три знака.</div>
+<div class="week-detail"><b>Дни 3–4 (2D):</b> Рисуй DKM в воздухе.</div>
+<div class="week-detail"><b>Дни 5–6 (3D):</b> Символ объёмный. Золотой свет. Поток сверху вниз.</div>
+<div class="week-detail"><b>День 7:</b> DKM «в фоне».</div>
+<div class="symbol-display">
+    <div class="symbol-3d">
+        <img src="symbols/dkm.jpg" alt="Дай Ко Мио">
+    </div>
+    <p class="symbol-hint">Вращается автоматически. Смотри и «оживляй».</p>
+    <div class="symbol-upload">
+        <input type="file" id="img_dkm" accept="image/*" onchange="loadImage(event, 'dkm')" style="display:none">
+        <button onclick="document.getElementById('img_dkm').click()">📷 Загрузить свою картинку</button>
+        <div id="img_preview_dkm" class="preview"></div>
+    </div>
+</div>
+<div class="timer-box"><div class="timer-display" id="t_w4">20:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w4',1200)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w4')">⏸</button><button class="timer-btn" onclick="resetTimer('w4',1200)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 5 — Дай Ко Ва (DCW)</div>
+<div class="week-detail"><b>Смысл:</b> расширение, гармония. Зона — аура, всё тело.</div>
+<div class="week-detail"><b>Дни 1–2 (2D):</b> Рисуй DCW рукой на бумаге.</div>
+<div class="week-detail"><b>Дни 3–4 (2D):</b> Рисуй DCW в воздухе.</div>
+<div class="week-detail"><b>Дни 5–6 (3D):</b> Символ объёмный. Серебристый. Расширяется.</div>
+<div class="week-detail"><b>День 7:</b> DCW «в фоне».</div>
+<div class="symbol-display">
+    <div class="symbol-3d">
+        <img src="symbols/dcw.jpg" alt="Дай Ко Ва">
+    </div>
+    <p class="symbol-hint">Вращается автоматически. Смотри и «оживляй».</p>
+    <div class="symbol-upload">
+        <input type="file" id="img_dcw" accept="image/*" onchange="loadImage(event, 'dcw')" style="display:none">
+        <button onclick="document.getElementById('img_dcw').click()">📷 Загрузить свою картинку</button>
+        <div id="img_preview_dcw" class="preview"></div>
+    </div>
+</div>
+<div class="timer-box"><div class="timer-display" id="t_w5">15:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w5',900)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w5')">⏸</button><button class="timer-btn" onclick="resetTimer('w5',900)">↺</button></div></div>
+</div>
+
+<div class="week-card">
+<div class="week-title">Неделя 6 — Дай Фа Шу (DFS)</div>
+<div class="week-detail"><b>Смысл:</b> очищение, отсечение. Зона — аура, границы.</div>
+<div class="week-detail"><b>Дни 1–2 (2D):</b> Рисуй DFS рукой на бумаге.</div>
+<div class="week-detail"><b>Дни 3–4 (2D):</b> Рисуй DFS в воздухе.</div>
+<div class="week-detail"><b>Дни 5–6 (3D):</b> Символ объёмный. Синий. Меч света.</div>
+<div class="week-detail"><b>День 7:</b> DFS «в фоне». Все 6 символов вместе.</div>
+<div class="symbol-display">
+    <div class="symbol-3d">
+        <img src="symbols/dfs.jpg" alt="Дай Фа Шу">
+    </div>
+    <p class="symbol-hint">Вращается автоматически. Смотри и «оживляй».</p>
+    <div class="symbol-upload">
+        <input type="file" id="img_dfs" accept="image/*" onchange="loadImage(event, 'dfs')" style="display:none">
+        <button onclick="document.getElementById('img_dfs').click()">📷 Загрузить свою картинку</button>
+        <div id="img_preview_dfs" class="preview"></div>
+    </div>
+</div>
+<div class="timer-box"><div class="timer-display" id="t_w6">20:00</div><div class="timer-btns"><button class="timer-btn" onclick="startTimer('w6',1200)">▶ Старт</button><button class="timer-btn" onclick="pauseTimer('w6')">⏸</button><button class="timer-btn" onclick="resetTimer('w6',1200)">↺</button></div></div>
+</div>
+</div>
+
+<!-- ПРАВИЛА -->
+<div id="rules" class="tab-content">
+<h2>📖 Правила работы с символами</h2>
+
+<h3>1. Центрирование в харе</h3>
+<div class="note">Перед каждым символом — 1–2 мин в харе. Пупок. Дыхание.</div>
+
+<h3>2. Каналы Земля/Космос</h3>
+<div class="note">От ног — вниз. От макушки — вверх. Связь.</div>
+
+<h3>3. Призыв Рэйки</h3>
+<div class="note">Свет сверху. В макушку. По телу. К центру Земли.</div>
+
+<h3>4. Рисование символа</h3>
+<div class="note">
+<p>• <b>2D:</b> Рисуй рукой на бумаге. Медленно. Как в каллиграфии.</p>
+<p>• <b>2D в воздухе:</b> Рисуй ладонью. Видишь плоский символ.</p>
+<p>• <b>3D:</b> Символ объёмный. Светится. Пульсирует. Вращается.</p>
+</div>
+
+<h3>5. Три уровня визуализации</h3>
+<table>
+<tr><th>Уровень</th><th>Что видишь</th><th>Что чувствуешь</th></tr>
+<tr><td>2D</td><td>Плоский рисунок</td><td>Ничего особенного</td></tr>
+<tr><td>2D в воздухе</td><td>Символ перед собой</td><td>Лёгкое тепло</td></tr>
+<tr><td>3D</td><td>Объёмный, светится</td><td>Поток, вибрация</td></tr>
+</table>
+
+<h3>6. Завершение</h3>
+<div class="note">Тишина 30–40 сек. 1 слово + 1 мысль. Гассё.</div>
+
+<div class="warning">
+<p><b>Нюансы:</b></p>
+<p>• Не форсируй. Если символ не «оживает» — вернись к 2D.</p>
+<p>• Если визуализация «не идёт» — рисуй рукой дольше.</p>
+<p>• На 3D не пытайся «увидеть» — просто позволь.</p>
+</div>
+</div>
+
+<!-- ПРОГНОЗЫ -->
+<div id="forecast" class="tab-content">
+<h2>🔮 Прогнозы по неделям</h2>
+
+<h3>Недели 1–2 (CR, SHK)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>Тепло в солнечном сплетении, в голове. Вибрация в зонах.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>При SHK — возможен выход подавленного. Не подавлять.</td></tr>
+<tr><td><b>Ментальный</b></td><td>При SHK — ясность. Меньше «шума».</td></tr>
+<tr><td><b>Духовный</b></td><td>Первое ощущение «символ живой».</td></tr>
+</table>
+
+<h3>Недели 3–4 (HS, DKM)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>При HS — поток через всё тело. При DKM — поток по позвоночнику.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>Спокойствие. Меньше реактивности.</td></tr>
+<tr><td><b>Ментальный</b></td><td>При HS — связь с пространством. При DKM — тишина ума.</td></tr>
+<tr><td><b>Духовный</b></td><td>Связь с божествами: Конгосатта, Дайнити Нёрай.</td></tr>
+</table>
+
+<h3>Недели 5–6 (DCW, DFS)</h3>
+<table>
+<tr><th>Уровень</th><th>Что меняется</th></tr>
+<tr><td><b>Физический</b></td><td>При DCW — расширение. При DFS — очищение.</td></tr>
+<tr><td><b>Эмоциональный</b></td><td>При DCW — гармония. При DFS — лёгкость.</td></tr>
+<tr><td><b>Ментальный</b></td><td>При DCW — целостность. При DFS — ясность.</td></tr>
+<tr><td><b>Духовный</b></td><td>Все 6 символов работают как система.</td></tr>
+</table>
+
+<div class="warning"><b>Важно:</b> у каждого свой темп. Если 3D не «оживает» — останься на 2D дольше. Это нормально.</div>
+</div>
+
+<!-- ТРЕКИНГ -->
+<div id="track" class="tab-content">
+<h2>📊 Трекинг</h2>
+<p>Отметьте галочки. Сохраняется в браузере.</p>
+<div id="habits">
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h1" onchange="saveHabits()"><label for="h1">Центрирование в харе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h2" onchange="saveHabits()"><label for="h2">Каналы Земля/Космос</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h3" onchange="saveHabits()"><label for="h3">Призыв Рэйки</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h4" onchange="saveHabits()"><label for="h4">Рисование символа (2D)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h5" onchange="saveHabits()"><label for="h5">Визуализация в воздухе</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h6" onchange="saveHabits()"><label for="h6">Оживление (3D)</label></div>
+<div class="habit-row"><input type="checkbox" class="habit-check" id="h7" onchange="saveHabits()"><label for="h7">Запись: 1 слово + 1 мысль</label></div>
+</div>
+<h3>Дневник</h3>
+<p><b>Неделя (0–6):</b></p>
+<input type="number" id="diary_week" placeholder="0–6" min="0" max="6" oninput="saveDiary()">
+<p><b>Символ:</b></p>
+<input type="text" id="diary_symbol" placeholder="CR / SHK / HS / DKM / DCW / DFS" oninput="saveDiary()">
+<p><b>Уровень (2D / 2D в воздухе / 3D):</b></p>
+<input type="text" id="diary_level" placeholder="3D" oninput="saveDiary()">
+<p><b>Оживление (1–10):</b></p>
+<input type="number" id="diary_alive" placeholder="Насколько символ живой" min="1" max="10" oninput="saveDiary()">
+<p><b>1 слово:</b></p>
+<input type="text" id="diary_word" placeholder="Что пришло" oninput="saveDiary()">
+<p><b>1 мысль:</b></p>
+<textarea id="diary_thought" rows="3" placeholder="Что понял" oninput="saveDiary()"></textarea>
+</div>
+
+<!-- ОЖИВЛЕНИЕ -->
+<div id="alive" class="tab-content">
+<h2>🌟 Что значит «оживить» символ</h2>
+<p>«Оживление» — это <b>не мистика</b>, а <b>конкретный навык</b>, который тренируется. Он проходит через <b>4 уровня</b> — от простого к глубокому. Не торопись. У каждого свой темп.</p>
+
+<div class="warning">
+<b>⚠️ Важно:</b> «Оживить» — значит <b>перестать видеть плоский рисунок</b> и <b>начать чувствовать живой объект</b>. Это не галлюцинация. Это тренировка внимания, визуализации и телесной чувствительности.
+</div>
+
+<h3>1. 🎨 Зрительный уровень — «вижу»</h3>
+<p>Ты перестаёшь видеть <b>плоский рисунок</b> и начинаешь видеть <b>объёмный объект</b>.</p>
+<table>
+<tr><th>Было (2D)</th><th>Стало (3D)</th></tr>
+<tr><td>Плоская линия на бумаге</td><td><b>Трубка</b> или <b>стержень</b> из света</td></tr>
+<tr><td>Символ «висит» перед глазами</td><td>Символ <b>вращается</b>, <b>пульсирует</b>, <b>дышит</b></td></tr>
+<tr><td>Цвет — просто жёлтый</td><td>Цвет <b>переливается</b>, <b>светится изнутри</b></td></tr>
+<tr><td>Нет фона</td><td>Вокруг символа — <b>свечение</b>, <b>аура</b></td></tr>
+<tr><td>Символ статичен</td><td>Символ <b>живёт</b>: линии <b>текут</b>, <b>переплетаются</b></td></tr>
+</table>
+
+<div class="note">
+<b>Пример для CR (спираль):</b> 2D — спираль на бумаге. 3D — спираль <b>закручивается в объёмную воронку</b>, из которой <b>бьёт поток золотого света</b>. Воронка <b>вращается</b>, свет <b>пульсирует</b> в такт дыханию.
+</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_alive1">05:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('alive1',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('alive1')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('alive1',300)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>2. 💫 Телесный уровень — «чувствую»</h3>
+<p>Когда символ «оживает», ты <b>начинаешь чувствовать его физически</b>.</p>
+<table>
+<tr><th>Что чувствуешь</th><th>Где</th></tr>
+<tr><td><b>Тепло</b></td><td>В зоне символа (солнечное сплетение, голова, сердце)</td></tr>
+<tr><td><b>Пульсация</b></td><td>В ритме сердца или дыхания</td></tr>
+<tr><td><b>Вибрация</b></td><td>Лёгкое покалывание, «мурашки»</td></tr>
+<tr><td><b>Поток</b></td><td>Ощущение, что через тело <b>течёт</b> что-то</td></tr>
+<tr><td><b>Расширение</b></td><td>Чувство, что пространство вокруг <b>расширяется</b></td></tr>
+<tr><td><b>Давление</b></td><td>Лёгкое давление в центре зоны</td></tr>
+</table>
+
+<div class="note">
+<b>Пример для SHK (волна):</b> 2D — волна на бумаге. 3D — волна <b>прокатывается через тело</b> — от головы к ногам. Ты чувствуешь <b>вибрацию в голове</b>, <b>тепло в груди</b>, <b>лёгкость в теле</b>.
+</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_alive2">05:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('alive2',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('alive2')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('alive2',300)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>3. 🧠 Психический уровень — «ум затихает»</h3>
+<p>Когда символ «оживает», <b>ум затихает</b>.</p>
+<table>
+<tr><th>Было</th><th>Стало</th></tr>
+<tr><td>Мысли «скачут»</td><td>Ум <b>спокоен</b>, как вода</td></tr>
+<tr><td>Ты <b>думаешь</b> о символе</td><td>Ты <b>видишь</b> символ без усилий</td></tr>
+<tr><td>Символ — «объект»</td><td>Символ — <b>часть тебя</b></td></tr>
+<tr><td>Ты <b>рисуешь</b> символ</td><td>Символ <b>рисует себя сам</b></td></tr>
+</table>
+
+<div class="note">
+<b>Пример для DKM (треугольник):</b> 2D — треугольник на бумаге. 3D — треугольник <b>раскрывается</b> в <b>кристалл света</b>, который <b>парит над тобой</b>. Ум <b>замолкает</b>, ты просто <b>смотришь</b> и <b>дышишь</b>.
+</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_alive3">05:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('alive3',300)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('alive3')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('alive3',300)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>4. 🌌 Духовный уровень — «связь»</h3>
+<p>Когда символ «оживает», <b>меняется состояние</b>.</p>
+<table>
+<tr><th>Что происходит</th><th>Как ощущается</th></tr>
+<tr><td><b>Связь</b> с божеством символа</td><td>Чувство <b>присутствия</b></td></tr>
+<tr><td><b>Поток</b> Рэйки через символ</td><td>Ощущение <b>канала</b></td></tr>
+<tr><td><b>Растворение</b> границ</td><td>Чувство <b>единства</b></td></tr>
+<tr><td><b>Ясность</b></td><td>Понимание <b>без слов</b></td></tr>
+<tr><td><b>Покой</b></td><td>Глубокая <b>тишина</b> внутри</td></tr>
+</table>
+
+<div class="note">
+<b>Пример для HS (пагода):</b> 2D — пагода на бумаге. 3D — пагода <b>открывается</b> как <b>портал</b>, через который <b>приходит свет</b>. Ты чувствуешь <b>связь с пространством</b>, <b>присутствие</b> чего-то большего.
+</div>
+
+<div class="timer-box">
+<div class="timer-display" id="t_alive4">10:00</div>
+<div class="timer-btns">
+<button class="timer-btn" onclick="startTimer('alive4',600)">▶ Старт</button>
+<button class="timer-btn" onclick="pauseTimer('alive4')">⏸ Пауза</button>
+<button class="timer-btn" onclick="resetTimer('alive4',600)">↺ Сброс</button>
+</div>
+</div>
+
+<h3>🎯 Как это тренируется</h3>
+<p><b>«Оживление» — это навык</b>, который развивается <b>постепенно</b>:</p>
+<ol>
+<li><b>Неделя 1–2 (2D):</b> рисуешь символ рукой, запоминаешь форму. <b>Ничего не «оживает»</b> — это нормально.</li>
+<li><b>Неделя 3–4 (2D в воздухе):</b> рисуешь ладонью. Символ <b>появляется</b> перед глазами, но <b>плоский</b>.</li>
+<li><b>Неделя 5–6 (3D):</b> символ <b>начинает</b> быть объёмным. Сначала <b>на секунду</b>, потом <b>дольше</b>.</li>
+<li><b>Неделя 7 (интеграция):</b> символ <b>«в фоне»</b> — работает <b>без усилий</b>.</li>
+</ol>
+
+<div class="warning">
+<b>⚠️ Важно:</b>
+<p>• Не форсируй. Если символ не «оживает» — вернись к 2D.</p>
+<p>• Если визуализация «не идёт» — рисуй рукой дольше.</p>
+<p>• На 3D не пытайся «увидеть» — просто <b>позволь</b>.</p>
+<p>• У каждого свой темп. Сравнение с другими = потеря своего пути.</p>
+</div>
+
+<h3>💡 Что это даёт</h3>
+<p>Когда символ «оживает»:</p>
+<ul>
+<li><b>Рэйки течёт сильнее</b> (символ работает как антенна)</li>
+<li><b>Сеансы становятся глубже</b> (ты не «делаешь» Рэйки, а <b>позволяешь</b> ей течь)</li>
+<li><b>Связь с божествами</b> становится <b>живой</b> (не «верю», а <b>чувствую</b>)</li>
+<li><b>Ум затихает</b> (меньше мыслей, больше присутствия)</li>
+</ul>
+
+<div class="note">
+<b>Про «антенну»:</b> символ — это <b>не физический объект</b> в твоей голове. Это <b>метафора</b> того, как символ <b>направляет</b> Рэйки. Как лупа фокусирует свет, так символ фокусирует Рэйки.
+</div>
+
+<div class="note">
+<b>Про божеств:</b> они <b>не «старики на облаке»</b>. Это <b>световые существа</b>, <b>архетипы</b>, <b>эманации</b> Единого. Они <b>помогают</b>, если <b>просишь</b> и <b>открыт</b>. Связь с ними — <b>не «вера»</b>, а <b>чувство</b>, которое тренируется.
+</div>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    var target = document.getElementById(tabId);
+    if (target) target.className = "tab-content active";
+    if (evt && evt.currentTarget) {
+        evt.currentTarget.className = "tab-btn active";
+    } else {
+        var b = document.querySelector('.tab-btn[data-tab="' + tabId + '"]');
+        if (b) b.className = "tab-btn active";
+    }
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.3); }
+function endBeep() { playTone(660,0.25,0.35); setTimeout(function(){playTone(880,0.25,0.35);},300); setTimeout(function(){playTone(1100,0.4,0.4);},600); }
+
+function startTimer(id, secs) {
+    if (!secs || secs <= 0) return;
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+}
+
+function saveHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) localStorage.setItem("reiki_symbols_habit_" + i, cb.checked ? "1" : "0");
+    }
+}
+function loadHabits() {
+    for (var i = 1; i <= 7; i++) {
+        var cb = document.getElementById("h" + i);
+        if (cb) cb.checked = (localStorage.getItem("reiki_symbols_habit_" + i) === "1");
+    }
+}
+function saveDiary() {
+    var fields = ["week", "symbol", "level", "alive", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) localStorage.setItem("reiki_symbols_diary_" + fields[i], el.value);
+    }
+}
+function loadDiary() {
+    var fields = ["week", "symbol", "level", "alive", "word", "thought"];
+    for (var i = 0; i < fields.length; i++) {
+        var el = document.getElementById("diary_" + fields[i]);
+        if (el) el.value = localStorage.getItem("reiki_symbols_diary_" + fields[i]) || "";
+    }
+}
+loadHabits();
+loadDiary();
+
+function loadImage(event, key) {
+    var file = event.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+        var preview = document.getElementById('img_preview_' + key);
+        if (preview) {
+            preview.innerHTML = '';
+            var img = document.createElement('img');
+            img.src = e.target.result;
+            img.alt = 'Своя картинка';
+            preview.appendChild(img);
+        }
+    };
+    reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>

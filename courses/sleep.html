@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рейки Бот — 7 дней глубокого сна</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#12161f;color:#c8d0dc;font-family:Georgia,serif;padding:20px;font-size:16px;line-height:1.6}
+h1{text-align:center;color:#7eb8da;font-size:22px;margin-bottom:15px;font-weight:400}
+.back-to-chat{position:fixed;top:12px;left:12px;padding:8px 14px;background:rgba(20,40,64,0.9);color:#7eb8da;text-decoration:none;border-radius:8px;font-size:13px;font-family:sans-serif;z-index:1000;border:1px solid #2a4060;transition:.2s}
+.back-to-chat:hover{background:#2a6fa0;color:white}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:20px;justify-content:center}
+.tab-btn{padding:10px 14px;background:#1c2230;color:#8a94a6;border:1px solid #2f3849;border-radius:8px;cursor:pointer;font-size:13px;font-family:sans-serif;transition:background .2s}
+.tab-btn:hover{background:#232a3a;color:#c8d0dc}
+.tab-btn.active{background:#7eb8da;color:#12161f;border-color:#7eb8da}
+.tab-content{display:none;background:#1c2230;border:1px solid #2f3849;border-radius:10px;padding:20px}
+.tab-content.active{display:block}
+h2{color:#7eb8da;margin:15px 0 10px;font-size:18px;font-weight:400}
+h3{color:#e8c87c;margin:12px 0 8px;font-size:15px;font-weight:400}
+p{margin:8px 0}
+ul,ol{margin:8px 0 8px 25px}
+li{margin:4px 0}
+.hint{font-size:13px;color:#8a94a6;font-style:italic}
+table{border-collapse:collapse;width:100%;margin:10px 0}
+td,th{border:1px solid #2f3849;padding:8px;text-align:left;font-size:13px}
+th{background:#232a3a;color:#7eb8da}
+.day-card{background:#232a3a;border:1px solid #2f3849;border-radius:8px;padding:12px;margin:8px 0;cursor:pointer}
+.day-card:hover{background:#2a3248}
+.day-title{font-size:15px;color:#7eb8da;font-weight:bold}
+.day-detail{display:none;margin-top:10px;padding-top:10px;border-top:1px solid #2f3849}
+.day-detail.show{display:block}
+.timer-box{background:#232a3a;border:1px solid #2f3849;border-radius:8px;padding:12px;margin:10px 0;text-align:center}
+.timer-display{font-size:28px;color:#7eb8da;font-family:monospace;margin:5px 0;letter-spacing:2px}
+.timer-bar{width:100%;height:4px;background:#12161f;border-radius:2px;margin:8px 0;overflow:hidden}
+.timer-fill{height:100%;background:#7eb8da;border-radius:2px;transition:width 0.5s;opacity:0.7}
+.timer-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.timer-btn{padding:8px 16px;border:none;border-radius:6px;cursor:pointer;font-size:14px;font-family:sans-serif;transition:.2s}
+.btn-start{background:#3a6a4a;color:#d0e8d8}
+.btn-pause{background:#6a5a3a;color:#e8dcc0}
+.btn-reset{background:#5a3a3a;color:#e8d0d0}
+.btn-start:hover{background:#4a7a5a}
+.btn-pause:hover{background:#7a6a4a}
+.btn-reset:hover{background:#6a4a4a}
+.breath-circle-wrap{display:flex;flex-direction:column;align-items:center;margin:16px 0}
+.breath-circle{width:150px;height:150px;border-radius:50%;border:2px solid #7eb8da;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform 4s ease-in-out,background 4s ease-in-out;background:rgba(126,184,218,0.05);font-size:16px;color:#7eb8da;text-align:center}
+.breath-circle.inhale{transform:scale(1.25);background:rgba(126,184,218,0.15)}
+.breath-circle.exhale{transform:scale(0.85);background:rgba(126,184,218,0.03)}
+.breath-phase{font-size:18px;margin-top:6px;color:#7eb8da}
+.breath-count{font-size:13px;color:#8a94a6;margin-top:2px}
+.step{background:#232a3a;border-left:2px solid #7eb8da;padding:8px 12px;margin:6px 0;border-radius:0 6px 6px 0}
+.step-num{color:#7eb8da;font-weight:bold}
+.notes-block{margin-top:12px}
+.notes-block textarea{width:100%;min-height:60px;padding:10px;border:1px solid #2f3849;border-radius:8px;font-size:15px;background:#232a3a;color:#c8d0dc;font-family:Georgia,serif;resize:vertical}
+.saved-indicator{font-size:12px;color:#6a9a7a;margin-top:4px;display:none}
+.wind-down-list{list-style:none;margin-left:0}
+.wind-down-list li{padding:8px 0;border-bottom:1px solid #2f3849;display:flex;align-items:flex-start;gap:10px}
+.wind-down-list li:last-child{border-bottom:none}
+.wind-down-list .num{display:inline-block;width:24px;height:24px;border-radius:50%;background:#232a3a;border:1px solid #2f3849;text-align:center;line-height:22px;font-size:12px;color:#7eb8da;flex-shrink:0;margin-top:2px}
+.note{background:rgba(232,200,124,0.05);border:1px solid rgba(232,200,124,0.2);border-radius:8px;padding:10px 14px;font-size:14px;color:#e8c87c;margin:10px 0}
+.mp3-section{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.mp3-btn{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#232a3a;border:1px solid #2f3849;border-radius:8px;cursor:pointer;font-family:Georgia,serif;font-size:15px;color:#c8d0dc;text-align:left;transition:.2s;width:100%}
+.mp3-btn:hover{background:#2a3248;border-color:#7eb8da}
+.mp3-btn.playing{background:rgba(126,184,218,0.15);border-color:#7eb8da}
+.mp3-btn .icon{width:28px;height:28px;border-radius:50%;background:#7eb8da;color:#12161f;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.mp3-btn .label{flex:1}
+.mp3-btn .status{font-size:12px;color:#8a94a6}
+.mp3-btn.playing .status{color:#7eb8da}
+.mp3-group-title{font-size:14px;color:#e8c87c;margin:14px 0 6px;font-weight:400}
+.mp3-group-title:first-child{margin-top:0}
+</style>
+</head>
+<body>
+<a href="../index.html" class="back-to-chat">← К чату</a>
+<h1>🌙 Рейки Бот — 7 дней глубокого сна</h1>
+<div class="tabs">
+<button class="tab-btn active" onclick="showTab(event,'plan')">📋 План</button>
+<button class="tab-btn" onclick="showTab(event,'ritual')">🕯️ Ритуал</button>
+<button class="tab-btn" onclick="showTab(event,'breath')">🌬️ Дыхание</button>
+<button class="tab-btn" onclick="showTab(event,'relax')">💆 Расслабление</button>
+<button class="tab-btn" onclick="showTab(event,'yoga')">🧘 Йога-нидра</button>
+<button class="tab-btn" onclick="showTab(event,'audio')">🎧 Аудио</button>
+<button class="tab-btn" onclick="showTab(event,'thoughts')">📝 Мысли</button>
+</div>
+
+<div id="plan" class="tab-content active">
+<h2>📋 План на 7 дней</h2>
+<p><b>Цель:</b> мягко перестроить вечерний ритуал, чтобы засыпание стало легче, а ночные пробуждения — реже.</p>
+<p><b>Каждый вечер 15–20 мин:</b> Ритуал → Дыхание → Расслабление или Йога-нидра → Мысли</p>
+
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 1 — Ритуал и дыхание</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Чек-лист ритуала (5 мин) → Дыхание 4–7–8 (5 мин) → Дневник мыслей (5 мин)</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 2 — Прогрессивная релаксация</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Дыхание 4–4–6 (5 мин) → Прогрессивная релаксация (10 мин) → Дневник</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 3 — Йога-нидра</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Дыхание 4–7–8 (5 мин) → Йога-нидра 7–10 мин → Дневник</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 4 — Аудио-практика</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Ритуал (5 мин) → Джекобсон (аудио) или Йога-нидра (аудио)</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 5 — Глубокое расслабление</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Дыхание 4–7–8 (5 мин) → Прогрессивная релаксация (10 мин) → Йога-нидра (10 мин)</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 6 — Сонное колесо Петухова</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Ритуал (5 мин) → Дыхание 4–4–6 (5 мин) → Аудио «Сонное колесо Петухова»</p>
+</div>
+</div>
+<div class="day-card" onclick="toggleDay(this)">
+<div class="day-title">День 7 — Итоги</div>
+<div class="day-detail">
+<p><b>Вечер:</b> Выбрать то, что лучше всего помогло → Дневник → Записать результаты</p>
+</div>
+</div>
+</div>
+
+<div id="ritual" class="tab-content">
+<h2>🕯️ Вечерний ритуал — 15 минут</h2>
+<p>Не нужно делать всё сразу. Выбери 2–3 пункта, которые сейчас по силам.</p>
+
+<h3>Чек-лист перед сном</h3>
+<ul class="wind-down-list">
+<li><span class="num">1</span> Приглуши свет за 1–2 часа до сна.</li>
+<li><span class="num">2</span> Убери телефон в другую комнату или в ящик.</li>
+<li><span class="num">3</span> Тёплый душ или умойся тёплой водой.</li>
+<li><span class="num">4</span> Проветри комнату. Прохладный воздух (18–20°) помогает засыпанию.</li>
+<li><span class="num">5</span> Зажги свечу или включи тёплый ночник.</li>
+<li><span class="num">6</span> Ляг, не пытайся «заставить» себя уснуть. Просто дай телу отдохнуть.</li>
+</ul>
+
+<h3>Таймер «выключения дня» — 3 минуты</h3>
+<p class="hint">Просто посиди в тишине. Ничего не делай. Позволь мыслям пройти мимо.</p>
+<div class="timer-box">
+<div class="timer-display" id="t_ritual">03:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_ritual" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn btn-start" onclick="startTimer('ritual',180)">▶ Старт</button>
+<button class="timer-btn btn-pause" onclick="pauseTimer('ritual')">⏸ Пауза</button>
+<button class="timer-btn btn-reset" onclick="resetTimer('ritual',180)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div id="breath" class="tab-content">
+<h2>🌬️ Дыхание 4–7–8</h2>
+<p>Вдох носом на 4 → задержка на 7 → выдох ртом на 8. Длинный выдох активирует парасимпатическую систему.</p>
+<div class="breath-circle-wrap">
+<div class="breath-circle" id="breathCircle478">Готов?</div>
+<div class="breath-phase" id="breathPhase478">Нажми «Старт»</div>
+<div class="breath-count" id="breathCount478"></div>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t_b478">05:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_b478" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn btn-start" onclick="startBreathing('478')">▶ Старт</button>
+<button class="timer-btn btn-pause" onclick="stopBreathing('478')">⏸ Пауза</button>
+<button class="timer-btn btn-reset" onclick="resetBreathing('478')">↺ Сброс</button>
+</div>
+</div>
+
+<h2>🌬️ Дыхание 4–4–6</h2>
+<p>Вдох на 4 → задержка на 4 → выдох на 6. Мягче, если 7 секунд тяжело.</p>
+<div class="breath-circle-wrap">
+<div class="breath-circle" id="breathCircle446">Готов?</div>
+<div class="breath-phase" id="breathPhase446">Нажми «Старт»</div>
+<div class="breath-count" id="breathCount446"></div>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t_b446">05:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_b446" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn btn-start" onclick="startBreathing('446')">▶ Старт</button>
+<button class="timer-btn btn-pause" onclick="stopBreathing('446')">⏸ Пауза</button>
+<button class="timer-btn btn-reset" onclick="resetBreathing('446')">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div id="relax" class="tab-content">
+<h2>💆 Прогрессивная релаксация — 10 минут</h2>
+<p>Метод Джекобсона: напрягаешь и расслабляешь группы мышц.</p>
+<div class="step" id="relaxContent"><b>Стопы и голени.</b> Напряги стопы: потяни носки на себя. Держи 5 секунд. Расслабь. Подыши 10 секунд.</div>
+<div class="step-num" id="relaxProgress">Шаг 1 из 8</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="timer-btn btn-pause" onclick="relaxStep(-1)">← Назад</button>
+<button class="timer-btn btn-start" onclick="relaxStep(1)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t_relax">10:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_relax" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn btn-start" onclick="startTimer('relax',600)">▶ Старт</button>
+<button class="timer-btn btn-pause" onclick="pauseTimer('relax')">⏸ Пауза</button>
+<button class="timer-btn btn-reset" onclick="resetTimer('relax',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div id="yoga" class="tab-content">
+<h2>🧘 Йога-нидра — 7–10 минут</h2>
+<p>Ляг, слушай текст. Если уснёшь — отлично.</p>
+<div class="step" id="nidraContent">Ляг на спину, руки вдоль тела. Глаза закрыты. Сделай 3 глубоких вдоха и выдоха.</div>
+<div class="step-num" id="nidraProgress">Шаг 1 из 10</div>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="timer-btn btn-pause" onclick="nidraStep(-1)">← Назад</button>
+<button class="timer-btn btn-start" onclick="nidraStep(1)">Дальше →</button>
+</div>
+<div class="timer-box">
+<div class="timer-display" id="t_nidra">10:00</div>
+<div class="timer-bar"><div class="timer-fill" id="f_nidra" style="width:100%"></div></div>
+<div class="timer-btns">
+<button class="timer-btn btn-start" onclick="startTimer('nidra',600)">▶ Старт</button>
+<button class="timer-btn btn-pause" onclick="pauseTimer('nidra')">⏸ Пауза</button>
+<button class="timer-btn btn-reset" onclick="resetTimer('nidra',600)">↺ Сброс</button>
+</div>
+</div>
+</div>
+
+<div id="audio" class="tab-content">
+<h2>🎧 Аудиозаписи</h2>
+<p>Все mp3-файлы положи в <b>ту же папку</b>, что и этот html. Переименуй файлы или кнопки, чтобы совпадали.</p>
+
+<div class="mp3-group-title">💆 Прогрессивная релаксация (Джекобсон)</div>
+<div class="mp3-section">
+<button type="button" class="mp3-btn" data-src="jackobson1.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Джекобсон — запись 1<br><span class="status">jackobson1.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="jackobson2.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Джекобсон — запись 2<br><span class="status">jackobson2.mp3</span></div></button>
+</div>
+
+<div class="mp3-group-title">🧘 Йога-нидра</div>
+<div class="mp3-section">
+<button type="button" class="mp3-btn" data-src="nidra1.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 1<br><span class="status">nidra1.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="nidra2.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 2<br><span class="status">nidra2.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="nidra3.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 3<br><span class="status">nidra3.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="nidra4.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 4<br><span class="status">nidra4.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="nidra5.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 5<br><span class="status">nidra5.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="nidra6.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 6<br><span class="status">nidra6.mp3</span></div></button>
+<button type="button" class="mp3-btn" data-src="nidra7.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Йога-нидра — запись 7<br><span class="status">nidra7.mp3</span></div></button>
+</div>
+
+<div class="mp3-group-title">🌙 На засыпание</div>
+<div class="mp3-section">
+<button type="button" class="mp3-btn" data-src="petuhov.mp3" onclick="toggleMp3(this)"><div class="icon">▶</div><div class="label">Сонное колесо Петухова<br><span class="status">petuhov.mp3</span></div></button>
+</div>
+
+<div class="timer-box" style="margin-top:14px">
+<div class="timer-display" id="t_mp3">00:00</div>
+<div class="timer-btns">
+<button class="timer-btn btn-pause" onclick="stopMp3()">⏸ Остановить всё</button>
+</div>
+</div>
+</div>
+
+<div id="thoughts" class="tab-content">
+<h2>📝 Выгрузка мыслей перед сном</h2>
+<p>Выпиши то, что крутится в голове. Ум перестаёт держать информацию, потому что она записана.</p>
+
+<h3>Что меня беспокоит сейчас?</h3>
+<div class="notes-block">
+<textarea id="notes_worry" placeholder="Например: завтра встреча..." oninput="saveNotes('notes_worry')"></textarea>
+<div class="saved-indicator" id="saved_notes_worry">✓ Сохранено</div>
+</div>
+
+<h3>Что я сделаю с этим завтра?</h3>
+<div class="notes-block">
+<textarea id="notes_action" placeholder="Например: утром напишу план..." oninput="saveNotes('notes_action')"></textarea>
+<div class="saved-indicator" id="saved_notes_action">✓ Сохранено</div>
+</div>
+
+<h3>За что я благодарен сегодня?</h3>
+<div class="notes-block">
+<textarea id="notes_grateful" placeholder="Например: за чашку чая..." oninput="saveNotes('notes_grateful')"></textarea>
+<div class="saved-indicator" id="saved_notes_grateful">✓ Сохранено</div>
+</div>
+
+<div class="note">
+<b>Если не спится 20+ минут:</b> не лежи в кровати и не заставляй себя. Встань, пройдись, почитай при тусклом свете. Вернись, когда почувствуешь сонливость.
+</div>
+</div>
+
+<script>
+function showTab(evt, tabId) {
+    var tabs = document.getElementsByClassName("tab-content");
+    for (var i = 0; i < tabs.length; i++) tabs[i].className = "tab-content";
+    var btns = document.getElementsByClassName("tab-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].className = "tab-btn";
+    document.getElementById(tabId).className = "tab-content active";
+    evt.currentTarget.className = "tab-btn active";
+    if (tabId !== 'breath') { stopBreathing('478'); stopBreathing('446'); }
+}
+
+function toggleDay(elem) {
+    var detail = elem.querySelector(".day-detail");
+    if (detail) {
+        if (detail.className.indexOf("show") >= 0) detail.className = "day-detail";
+        else detail.className = "day-detail show";
+    }
+}
+
+var timers = {};
+var audioCtx = null;
+function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
+function playTone(freq, duration, volume) {
+    try {
+        var ctx = getAudioCtx();
+        var osc = ctx.createOscillator(); var gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.frequency.value = freq; osc.type = 'sine';
+        gain.gain.setValueAtTime(volume || 0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.start(ctx.currentTime); osc.stop(ctx.currentTime + duration);
+    } catch(e) {}
+}
+function startBeep() { playTone(880, 0.15, 0.25); }
+function endBeep() { playTone(660,0.25,0.3); setTimeout(function(){playTone(880,0.25,0.3);},300); setTimeout(function(){playTone(1100,0.4,0.35);},600); }
+
+function startTimer(id, secs) {
+    if (timers[id]) clearInterval(timers[id]);
+    var remaining = secs;
+    var display = document.getElementById('t_' + id);
+    if (!display) return;
+    function upd() {
+        var m = Math.floor(remaining/60), s = remaining%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        var fill = document.getElementById('f_' + id);
+        if (fill) fill.style.width = (remaining/secs*100)+'%';
+    }
+    startBeep(); upd();
+    timers[id] = setInterval(function() {
+        remaining--;
+        if (remaining <= 0) { clearInterval(timers[id]); timers[id]=null; upd(); endBeep(); return; }
+        upd();
+    }, 1000);
+}
+function pauseTimer(id) { if (timers[id]) { clearInterval(timers[id]); timers[id]=null; } }
+function resetTimer(id, secs) {
+    if (timers[id]) { clearInterval(timers[id]); timers[id]=null; }
+    var display = document.getElementById('t_' + id);
+    if (display) {
+        var m = Math.floor(secs/60), s = secs%60;
+        display.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+        var fill = document.getElementById('f_' + id);
+        if (fill) fill.style.width = '100%';
+    }
+}
+
+var breathStates = {
+    '478': { running:false, phase:0, timer:null, phases:[
+        {name:'Вдох',duration:4,cls:'inhale'},{name:'Задержка',duration:7,cls:''},{name:'Выдох',duration:8,cls:'exhale'}]},
+    '446': { running:false, phase:0, timer:null, phases:[
+        {name:'Вдох',duration:4,cls:'inhale'},{name:'Задержка',duration:4,cls:''},{name:'Выдох',duration:6,cls:'exhale'}]}
+};
+
+function startBreathing(key) {
+    var st = breathStates[key];
+    if (st.running) return;
+    st.running = true; st.phase = 0;
+    if (!timers['b'+key]) timers['b'+key] = null;
+    var total = 300, rem = 300;
+    startBeep();
+    updateBreathDisplay(key, rem, total);
+    st.interval = setInterval(function() {
+        rem--;
+        updateBreathDisplay(key, rem, total);
+        if (rem <= 0) { stopBreathing(key); endBeep(); resetBreathing(key); }
+    }, 1000);
+    runBreathPhase(key);
+}
+
+function updateBreathDisplay(key, rem, total) {
+    var d = document.getElementById('t_b'+key);
+    if (d) {
+        var m = Math.floor(rem/60), s = rem%60;
+        d.innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+    }
+    var f = document.getElementById('f_b'+key);
+    if (f) f.style.width = (rem/total*100)+'%';
+}
+
+function runBreathPhase(key) {
+    var st = breathStates[key];
+    if (!st.running) return;
+    var phase = st.phases[st.phase];
+    var circle = document.getElementById('breathCircle'+key);
+    var phaseEl = document.getElementById('breathPhase'+key);
+    var countEl = document.getElementById('breathCount'+key);
+    if (!circle) return;
+    circle.className = 'breath-circle ' + phase.cls;
+    phaseEl.textContent = phase.name;
+    circle.textContent = phase.name;
+    var count = phase.duration;
+    countEl.textContent = count + ' сек';
+    st.timer = setInterval(function() {
+        count--; countEl.textContent = count + ' сек';
+        if (count <= 0) {
+            clearInterval(st.timer);
+            st.phase = (st.phase+1) % st.phases.length;
+            setTimeout(function(){ runBreathPhase(key); }, 200);
+        }
+    }, 1000);
+}
+
+function stopBreathing(key) {
+    var st = breathStates[key];
+    st.running = false;
+    if (st.timer) clearInterval(st.timer);
+    if (st.interval) clearInterval(st.interval);
+    var circle = document.getElementById('breathCircle'+key);
+    var phaseEl = document.getElementById('breathPhase'+key);
+    var countEl = document.getElementById('breathCount'+key);
+    if (circle) { circle.className='breath-circle'; circle.textContent='Пауза'; }
+    if (phaseEl) phaseEl.textContent='Нажми «Старт»';
+    if (countEl) countEl.textContent='';
+}
+
+function resetBreathing(key) {
+    stopBreathing(key);
+    updateBreathDisplay(key, 300, 300);
+}
+
+var relaxData = [
+    '<b>Стопы и голени.</b> Напряги стопы: потяни носки на себя. Держи 5 сек. Расслабь. Подыши 10 сек.',
+    '<b>Бёдра.</b> Сожми мышцы бёдер. Держи 5 сек. Расслабь. Подыши.',
+    '<b>Живот.</b> Втяни живот. Держи 5 сек. Расслабь. Подыши.',
+    '<b>Руки.</b> Сожми кулаки. Держи 5 сек. Расслабь. Подыши.',
+    '<b>Плечи и шея.</b> Подними плечи к ушам. Держи 5 сек. Расслабь. Подыши.',
+    '<b>Лицо.</b> Сожми глаза, нахмурь лоб, сожми челюсти. Держи 5 сек. Расслабь. Подыши.',
+    '<b>Всё тело.</b> Напряги всё сразу. Держи 5 сек. Расслабь. Полежи 30 сек.',
+    '<b>Завершение.</b> Полежи ещё минуту. Если хочется спать — усни.'
+];
+var relaxIndex = 0;
+function relaxStep(dir) {
+    relaxIndex += dir;
+    if (relaxIndex < 0) relaxIndex = 0;
+    if (relaxIndex >= relaxData.length) relaxIndex = relaxData.length - 1;
+    document.getElementById('relaxContent').innerHTML = relaxData[relaxIndex];
+    document.getElementById('relaxProgress').textContent = 'Шаг ' + (relaxIndex+1) + ' из ' + relaxData.length;
+}
+
+var nidraData = [
+    'Ляг на спину, руки вдоль тела, ладони вверх. Глаза закрыты. Сделай 3 глубоких вдоха и выдоха.',
+    'Почувствуй, как тело касается поверхности. Затылок, лопатки, ягодицы, бёдра, икры, пятки. Тело уже отдыхает.',
+    'Перенеси внимание в правую стопу. Потом в левую. Почувствуй их.',
+    'Внимание в правую голень, левую голень. Правое бедро, левое. Ягодицы. Таз.',
+    'Внимание в живот. Почувствуй, как он поднимается на вдохе и опускается на выдохе. Дыши естественно.',
+    'Внимание в правую руку, левую. Плечи. Шею. Затылок. Тело становится тяжёлым.',
+    'Внимание в лицо. Лоб. Глаза. Челюсти. Расслабь челюсти. Расслабь язык.',
+    'Замечай всё тело целиком. Тепло. Тяжесть. Покой. Мысли могут проходить — не борись с ними.',
+    'Если слышишь звуки — просто замечай, не называй. Ты в безопасности.',
+    'Останься в этом состоянии сколько нужно. Если уснёшь — отлично. Ты отдохнул.'
+];
+var nidraIndex = 0;
+function nidraStep(dir) {
+    nidraIndex += dir;
+    if (nidraIndex < 0) nidraIndex = 0;
+    if (nidraIndex >= nidraData.length) nidraIndex = nidraData.length - 1;
+    document.getElementById('nidraContent').innerHTML = nidraData[nidraIndex];
+    document.getElementById('nidraProgress').textContent = 'Шаг ' + (nidraIndex+1) + ' из ' + nidraData.length;
+}
+
+var currentMp3 = null;
+var currentMp3Btn = null;
+function toggleMp3(btn) {
+    var src = btn.getAttribute('data-src');
+    if (currentMp3Btn === btn && currentMp3) {
+        if (currentMp3.paused) { currentMp3.play(); btn.classList.add('playing'); btn.querySelector('.icon').textContent='⏸'; }
+        else { currentMp3.pause(); btn.classList.remove('playing'); btn.querySelector('.icon').textContent='▶'; }
+        return;
+    }
+    if (currentMp3) {
+        currentMp3.pause();
+        if (currentMp3Btn) { currentMp3Btn.classList.remove('playing'); currentMp3Btn.querySelector('.icon').textContent='▶'; }
+    }
+    currentMp3 = new Audio(src);
+    currentMp3Btn = btn;
+    currentMp3.onerror = function() {
+        btn.querySelector('.status').textContent = '⚠ файл не найден: ' + src;
+        btn.classList.remove('playing');
+        btn.querySelector('.icon').textContent = '▶';
+    };
+    currentMp3.onended = function() { btn.classList.remove('playing'); btn.querySelector('.icon').textContent='▶'; };
+    currentMp3.play().then(function() {
+        btn.classList.add('playing'); btn.querySelector('.icon').textContent='⏸';
+    }).catch(function() {
+        btn.querySelector('.status').textContent = '⚠ не удалось запустить';
+    });
+}
+function stopMp3() {
+    if (currentMp3) { currentMp3.pause(); currentMp3.currentTime=0; }
+    if (currentMp3Btn) { currentMp3Btn.classList.remove('playing'); currentMp3Btn.querySelector('.icon').textContent='▶'; }
+    currentMp3 = null; currentMp3Btn = null;
+}
+
+function saveNotes(id) {
+    var ta = document.getElementById(id);
+    if (!ta) return;
+    localStorage.setItem('reiki_sleep_' + id, ta.value);
+    var ind = document.getElementById('saved_' + id);
+    if (ind) {
+        ind.style.display = 'block';
+        clearTimeout(ind._t);
+        ind._t = setTimeout(function(){ ind.style.display='none'; }, 2000);
+    }
+}
+function loadNotes() {
+    document.querySelectorAll('textarea[id^="notes_"]').forEach(function(ta) {
+        var v = localStorage.getItem('reiki_sleep_' + ta.id);
+        if (v) ta.value = v;
+    });
+}
+document.addEventListener('DOMContentLoaded', loadNotes);
+</script>
+</body>
+</html>
