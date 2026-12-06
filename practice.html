@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Практика Рэйки — Таймеры</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f7f5f0; color: #3a3a3a; text-align: center; padding: 20px; }
+  .container { max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+  h1 { color: #6b8e7b; margin-bottom: 20px; font-size: 1.8em; }
+  .btn-group { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; flex-wrap: wrap; }
+  button { padding: 12px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 1em; background: #e8f0eb; color: #6b8e7b; font-weight: bold; transition: 0.2s; }
+  button:hover { background: #6b8e7b; color: white; }
+  button.active { background: #6b8e7b; color: white; }
+  .timer-display { font-size: 72px; font-weight: bold; color: #3a4a40; margin: 20px 0; font-variant-numeric: tabular-nums; }
+  .step-name { font-size: 1.4em; color: #6b8e7b; margin-bottom: 10px; min-height: 30px; font-weight: 600; }
+  .step-info { color: #888; margin-bottom: 20px; min-height: 20px; }
+  .controls { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+  .controls button { background: #6b8e7b; color: white; width: 120px; }
+  .controls button:disabled { background: #ccc; cursor: not-allowed; }
+  .back-link { display: inline-block; margin-top: 20px; color: #6b8e7b; text-decoration: none; font-weight: 600; }
+  .back-link:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Кнопка возврата на главную -->
+  <div style="margin-bottom: 20px; text-align: center;">
+    <a href="about.html" class="btn-primary" style="background: #e8f0eb; color: #3a4a40; border: 1px solid #ccc; padding: 8px 16px; text-decoration: none; border-radius: 8px;">← Вернуться на главную</a>
+</div>
+  <h1 style="clear: both; padding-top: 20px;">🧘 Практика Рэйки</h1>
+  
+  <div class="btn-group">
+    <button id="btn-hatsu" onclick="selectPractice('hatsu')" class="active">Хацу Рей Хо</button>
+    <button id="btn-usui" onclick="selectPractice('usui')">8 позиций Усуи</button>
+  </div>
+
+  <div class="step-name" id="step-name">Выберите практику</div>
+  <div class="step-info" id="step-info"></div>
+  <div class="timer-display" id="timer-display">00:00</div>
+  <div style="text-align: center; margin: 20px 0; font-style: italic; color: #6b8e7b; font-size: 0.95em;">
+    🧘 Проживите эту медитацию от и до, как будто перед ней ничего не было и за ней ничего не ждет.
+</div>
+
+  <div class="controls">
+    <button id="btn-start" onclick="startTimer()">▶ Старт</button>
+    <button id="btn-pause" onclick="pauseTimer()" disabled>⏸ Пауза</button>
+    <button id="btn-reset" onclick="resetTimer()" disabled>↺ Сброс</button>
+  </div>
+  
+  <!-- Кнопка возврата к мастеру -->
+  <div style="margin-top: 20px;">
+    <a href="about.html" class="back-link">← К странице мастера</a>
+  </div>
+</div>
+
+<script>
+  // Алгоритм взят из практик "Путь Мастера"
+  const practices = {
+    hatsu: [
+      { name: "Гассё (Сложить руки)", desc: "Соедините ладони перед грудью. Почувствуйте центр.", time: 60 },
+      { name: "Кенкё (Поклон)", desc: "Сделайте легкий поклон, выражая уважение традиции.", time: 30 },
+      { name: "Рэйдзи-хо (Призыв)", desc: "Призовите энергию Рэйки. Попросите направить поток.", time: 60 },
+      { name: "Хацу Рей Хо (Поток)", desc: "Позвольте энергии течь через ладони в пространство.", time: 120 },
+      { name: "Канся (Благодарность)", desc: "Поблагодарите энергию и завершите практику.", time: 30 }
+    ],
+    usui: [
+      { name: "Позиция 1: Голова", desc: "Ладони на макушке.", time: 180 },
+      { name: "Позиция 2: Лицо", desc: "Ладони на глазах (не касаясь).", time: 180 },
+      { name: "Позиция 3: Уши", desc: "Ладони на ушах.", time: 180 },
+      { name: "Позиция 4: Сердце", desc: "Ладони на груди (или чуть выше).", time: 180 },
+      { name: "Позиция 5: Живот", desc: "Ладони на солнечном сплетении/животе.", time: 180 },
+      { name: "Позиция 6: Спина", desc: "Положите руки на поясницу или мысленно направьте в спину.", time: 180 },
+      { name: "Позиция 7: Бедра", desc: "Ладони на бедрах.", time: 180 },
+      { name: "Позиция 8: Ступни", desc: "Ладони на ступнях или коленях.", time: 180 }
+    ]
+  };
+
+  let currentPractice = 'hatsu';
+  let currentStep = 0;
+  let remainingSeconds = 0;
+  let timerInterval = null;
+  let isPaused = false;
+
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playTone(freq, duration) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.start(); osc.stop(audioCtx.currentTime + duration);
+  }
+
+  function selectPractice(type) {
+    document.getElementById('btn-hatsu').classList.remove('active');
+    document.getElementById('btn-usui').classList.remove('active');
+    document.getElementById(`btn-${type}`).classList.add('active');
+    currentPractice = type;
+    resetTimer();
+  }
+
+  function updateDisplay() {
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+    document.getElementById('timer-display').textContent = 
+      `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+    const step = practices[currentPractice][currentStep];
+    if (step) {
+      document.getElementById('step-name').textContent = step.name;
+      document.getElementById('step-info').textContent = step.desc;
+    }
+  }
+
+  function startTimer() {
+    if (timerInterval) return;
+    const step = practices[currentPractice][currentStep];
+    if (!step) return;
+    if (remainingSeconds === 0) remainingSeconds = step.time;
+    isPaused = false;
+    
+    document.getElementById('btn-start').disabled = true;
+    document.getElementById('btn-pause').disabled = false;
+    document.getElementById('btn-reset').disabled = false;
+
+    playTone(880, 0.2);
+    timerInterval = setInterval(() => {
+      if (isPaused) return;
+      remainingSeconds--;
+      updateDisplay();
+      if (remainingSeconds <= 0) {
+        playTone(440, 0.5);
+        currentStep++;
+        if (currentStep < practices[currentPractice].length) {
+          remainingSeconds = practices[currentPractice][currentStep].time;
+          setTimeout(() => playTone(880, 0.2), 600);
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          document.getElementById('step-name').textContent = "Практика завершена! 🙏";
+          document.getElementById('step-info').textContent = "Поблагодарите энергию.";
+          document.getElementById('timer-display').textContent = "00:00";
+          document.getElementById('btn-start').disabled = false;
+          document.getElementById('btn-pause').disabled = true;
+          playTone(660, 0.4); setTimeout(() => playTone(880, 0.4), 400); setTimeout(() => playTone(1100, 0.6), 800);
+        }
+      }
+    }, 1000);
+  }
+
+  function pauseTimer() {
+    isPaused = !isPaused;
+    document.getElementById('btn-pause').textContent = isPaused ? "▶ Продолжить" : "⏸ Пауза";
+  }
+
+  function resetTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = null;
+    currentStep = 0;
+    remainingSeconds = practices[currentPractice][0].time;
+    isPaused = false;
+    document.getElementById('btn-start').disabled = false;
+    document.getElementById('btn-pause').disabled = true;
+    document.getElementById('btn-reset').disabled = true;
+    document.getElementById('btn-pause').textContent = "⏸ Пауза";
+    updateDisplay();
+  }
+
+  window.onload = () => {
+    resetTimer();
+  };
+</script>
+</body>
+</html>
