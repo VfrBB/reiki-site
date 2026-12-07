@@ -713,51 +713,28 @@
         }
     }
 
-    // Функция для стихов и карт
     function loadDailyMessage() {
-        const poems = [
-            { id: 1, title: "Луна", text: "Глубокие изменения происходят..." },
-            { id: 2, title: "Небо", text: "Слегка зеленоватое И безоблачное..." }
-        ];
-        const cards = [
-            { id: 1, name: "Вдохновение", meaning: "Откройся новому." },
-            { id: 2, name: "Гармония", meaning: "Найди баланс." }
-        ];
+    // Берем случайный стих из глобального массива poems
+    const poem = poems[Math.floor(Math.random() * poems.length)];
+    // Берем случайную карту из глобального массива cards
+    const card = cards[Math.floor(Math.random() * cards.length)];
 
-        const poem = poems[Math.floor(Math.random() * poems.length)];
-        const card = cards[Math.floor(Math.random() * cards.length)];
+    // Выводим стих
+    const poemTitle = document.getElementById('poem-title');
+    if (poemTitle && poem) poemTitle.textContent = poem.title;
+    const poemText = document.getElementById('poem-text');
+    if (poemText && poem) poemText.textContent = poem.text;
 
-        const poemTitle = document.getElementById('poem-title');
-        if (poemTitle) poemTitle.textContent = poem.title;
-        const poemText = document.getElementById('poem-text');
-        if (poemText) poemText.textContent = poem.text;
-
-        const poemImgContainer = document.getElementById('poem-image-container');
-        if (poemImgContainer) {
-            poemImgContainer.innerHTML = '';
-            const img = document.createElement('img');
-            img.src = `images/poems/poem_${poem.id}.jpeg`;
-            img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
-            img.onerror = () => { img.style.display = 'none'; };
-            img.onclick = () => openModal(img.src);
-            poemImgContainer.appendChild(img);
-        }
-
-        const cardName = document.getElementById('card-name');
-        if (cardName) cardName.textContent = card.name;
-        const cardMeaning = document.getElementById('card-meaning');
-        if (cardMeaning) cardMeaning.textContent = card.meaning;
-
-        const cardImgContainer = document.getElementById('card-image-container');
-        if (cardImgContainer) {
-            cardImgContainer.innerHTML = '';
-            const img = document.createElement('img');
-            img.src = `images/cards/card_${card.id}.jpg`;
-            img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
-            img.onerror = () => { img.style.display = 'none'; };
-            img.onclick = () => openModal(img.src);
-            cardImgContainer.appendChild(img);
-        }
+    // Выводим картинку стиха
+    const poemImgContainer = document.getElementById('poem-image-container');
+    if (poemImgContainer && poem) {
+        poemImgContainer.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = `images/poems/poem_${poem.id}.jpeg`;
+        img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
+        img.onerror = () => { img.style.display = 'none'; };
+        img.onclick = () => openModal(img.src);
+        poemImgContainer.appendChild(img);
     }
 
     // Выводим карту
@@ -766,7 +743,7 @@
     const cardMeaning = document.getElementById('card-meaning');
     if (cardMeaning && card) cardMeaning.textContent = card.meaning || card.principle;
 
-    // Выводим картинку карты (если она есть)
+    // Выводим картинку карты
     const cardImgContainer = document.getElementById('card-image-container');
     if (cardImgContainer && card) {
         cardImgContainer.innerHTML = '';
@@ -777,6 +754,7 @@
         img.onclick = () => openModal(img.src);
         cardImgContainer.appendChild(img);
     }
+}
     // Функция для быстрых кнопок
     function setSearchQuery(query) {
         document.getElementById('symbol-search-input').value = query;
@@ -812,7 +790,8 @@
             resultDiv.innerHTML = `<p style="color: #d32f2f;">⚠️ Сервер не отвечает.</p>`;
         }
     }
-
+<script src="poems.js"></script>
+<script src="cards.js"></script>
     // ==========================================
     // 3. ВЫЗОВЫ И АККОРДЕОН (в самом конце)
     // ==========================================
