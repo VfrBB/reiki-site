@@ -713,40 +713,50 @@
         }
     }
 
-// Функция для стихов и карт
+// Функция для стихов и карт (берет данные из poems.js и cards.js)
 function loadDailyMessage() {
-    // 1. Берем случайный стих из глобального массива poems (из poems.js)
-    const randomPoem = poems[Math.floor(Math.random() * poems.length)];
-    
-    // 2. Берем случайную карту из глобального массива cards (из cards.js)
-    const randomCard = cards[Math.floor(Math.random() * cards.length)];
+    // Берем случайный стих из глобального массива poems
+    const poem = poems[Math.floor(Math.random() * poems.length)];
+    // Берем случайную карту из глобального массива cards
+    const card = cards[Math.floor(Math.random() * cards.length)];
 
-    // 3. Выводим стих
+    // Выводим стих
     const poemTitle = document.getElementById('poem-title');
-    if (poemTitle) poemTitle.textContent = randomPoem.title;
+    if (poemTitle && poem) poemTitle.textContent = poem.title;
     const poemText = document.getElementById('poem-text');
-    if (poemText) poemText.textContent = randomPoem.text;
+    if (poemText && poem) poemText.textContent = poem.text;
 
-    // 4. Выводим карту
+    // Выводим картинку стиха (если она есть)
+    const poemImgContainer = document.getElementById('poem-image-container');
+    if (poemImgContainer && poem) {
+        poemImgContainer.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = `images/poems/poem_${poem.id}.jpeg`;
+        img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
+        img.onerror = () => { img.style.display = 'none'; };
+        img.onclick = () => openModal(img.src);
+               cardImgContainer.appendChild(img);
+    }
+}
+
+    // Выводим карту
     const cardName = document.getElementById('card-name');
-    if (cardName) cardName.textContent = randomCard.name;
+    if (cardName && card) cardName.textContent = card.name;
     const cardMeaning = document.getElementById('card-meaning');
-    if (cardMeaning) cardMeaning.textContent = randomCard.meaning;
+    if (cardMeaning && card) cardMeaning.textContent = card.meaning || card.principle;
 
-    // 5. Выводим картинку карты
+    // Выводим картинку карты (если она есть)
     const cardImgContainer = document.getElementById('card-image-container');
-    if (cardImgContainer) {
+    if (cardImgContainer && card) {
         cardImgContainer.innerHTML = '';
         const img = document.createElement('img');
-        // Теперь randomCard.id будет правильным (1, 2, 3... 22)
-        img.src = `images/cards/card_${randomCard.id}.jpg`; 
+        img.src = `images/cards/card_${card.id}.jpg`;
         img.style.cssText = 'max-width: 100%; max-height: 200px; border-radius: 8px; margin: 10px 0; cursor: pointer;';
-        img.onerror = () => { img.style.display = 'none'; }; // Скрываем, если картинки нет
+        img.onerror = () => { img.style.display = 'none'; };
         img.onclick = () => openModal(img.src);
         cardImgContainer.appendChild(img);
     }
 }
-
     // Функция для быстрых кнопок
     function setSearchQuery(query) {
         document.getElementById('symbol-search-input').value = query;
@@ -807,5 +817,7 @@ function loadDailyMessage() {
     <div id="imageModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); z-index:9999; justify-content:center; align-items:center; cursor:pointer;" onclick="closeModal()">
       <img id="modalImage" src="" style="max-width:90%; max-height:90%; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.5);">
     </div>
+	   <script src="poems.js"></script>
+       <script src="cards.js"></script>
 </body>
 </html>
